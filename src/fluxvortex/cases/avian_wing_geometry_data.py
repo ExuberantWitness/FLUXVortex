@@ -191,11 +191,144 @@ ROBOFALCON2_EQS1 = RoboFalcon2EqS1KinematicsData(
 )
 
 
+@dataclass(frozen=True)
+class DigitizedTailSpec:
+    """Verified ground-truth digitized tail geometry from peer-reviewed drawings & videos.
+
+    Coordinates are in meters in the tail-local frame with apex at ``(a=0, s=0, z=0)``:
+      - ``s`` : spanwise distance from centerline (half-span stations >= 0 for symmetric planforms)
+      - ``a`` : aftward coordinate (+x body direction from tail apex)
+      - ``z`` : upward coordinate (+z body direction)
+    """
+
+    tail_id: str
+    source_note: str
+    # Symmetric half-span stations (s_m >= 0) with leading/trailing aft positions [m]
+    h_s_m: tuple[float, ...]
+    h_a_le_m: tuple[float, ...]
+    h_a_te_m: tuple[float, ...]
+    projected_area_m2: float
+    # Optional 3D V-dihedral angle [deg] (e.g. RoboFalcon 2.0: 37.6 deg, included V-angle 104.7 deg)
+    dihedral_deg: float = 0.0
+    # Optional horizontal elevator hinge line aft position [m]
+    hinge_a_m: float | None = None
+    # Optional morphing fan tail endpoints (NPU-Sparrow 30..107 deg)
+    morph_tucked_span_m: float | None = None
+    morph_extended_span_m: float | None = None
+    morph_tucked_area_m2: float | None = None
+    morph_extended_area_m2: float | None = None
+    morph_length_m: float | None = None
+    # Optional vertical fin side-view polygon [(a_m, z_m), ...] closed loop around exposed fin
+    vfin_az_m: tuple[tuple[float, float], ...] = ()
+    vfin_area_m2: float = 0.0
+
+
+DIGITIZED_TAILS: dict[str, DigitizedTailSpec] = {
+    "cloud_owl": DigitizedTailSpec(
+        tail_id="cloud_owl",
+        source_note=(
+            "Meng et al. (2023) Sec. 2.3, Fig. 3 & Fig. 8a: inverted-T tail, H-span 500 mm, "
+            "inner chord 350 mm, outer chord 250 mm (straight TE, S_h = 0.150 m^2, -4 deg), "
+            "13-pt vertical fin height 250 mm (root 312.9 mm, top 128.7 mm)"
+        ),
+        h_s_m=(0.0, 0.050, 0.100, 0.150, 0.200, 0.250),
+        h_a_le_m=(0.0, 0.020, 0.040, 0.060, 0.080, 0.100),
+        h_a_te_m=(0.350, 0.350, 0.350, 0.350, 0.350, 0.350),
+        projected_area_m2=0.150,
+        dihedral_deg=0.0,
+        vfin_az_m=(
+            (0.31287, 0.0),
+            (0.33234, 0.25000),
+            (0.20359, 0.25000),
+            (0.10928, 0.08533),
+            (0.08832, 0.04790),
+            (0.07635, 0.03293),
+            (0.06737, 0.02545),
+            (0.05689, 0.01796),
+            (0.04192, 0.01048),
+            (0.02994, 0.00599),
+            (0.01946, 0.00299),
+            (0.01048, 0.00150),
+            (0.0, 0.0),
+        ),
+        vfin_area_m2=0.0485,
+    ),
+    "robofalcon_2": DigitizedTailSpec(
+        tail_id="robofalcon_2",
+        source_note=(
+            "Chen et al. (2025) Fig. 3A top view + Movie S2 frames 160/162/166 3D skeleton: "
+            "two-panel V-dihedral kite tail, projected span 211.3 mm, length 321.5 mm, "
+            "widest at a=186.7 mm, dihedral 37.6 deg (included V-angle 104.7 deg, rise 81.5 mm, "
+            "slanted half-width 133.4 mm, S_proj = 0.035507 m^2)"
+        ),
+        h_s_m=(0.0, 0.0082, 0.0325, 0.0569, 0.0813, 0.1057),
+        h_a_le_m=(0.0, 0.0, 0.0465, 0.0933, 0.1400, 0.1867),
+        h_a_te_m=(0.3215, 0.3110, 0.2801, 0.2490, 0.2179, 0.1867),
+        projected_area_m2=0.035507,
+        dihedral_deg=37.6,
+    ),
+    "npu_sparrow": DigitizedTailSpec(
+        tail_id="npu_sparrow",
+        source_note=(
+            "Cao et al. (2026) Fig. 2a/2b/6B/8: 5-feather morphing fan tail, length 118.3 mm, "
+            "tucked 30 deg (width 98.0 mm, S = 0.00813 m^2) to extended 107 deg "
+            "(width 229.8 mm, S = 0.01775 m^2), installation incidence -10 deg"
+        ),
+        h_s_m=(0.0, 0.016, 0.032, 0.048, 0.064, 0.082),
+        h_a_le_m=(0.0, 0.008, 0.022, 0.038, 0.056, 0.075),
+        h_a_te_m=(0.1183, 0.1176, 0.1156, 0.1120, 0.1060, 0.0940),
+        projected_area_m2=0.0128,
+        dihedral_deg=0.0,
+        morph_tucked_span_m=0.0980,
+        morph_extended_span_m=0.2298,
+        morph_tucked_area_m2=0.00813,
+        morph_extended_area_m2=0.01775,
+        morph_length_m=0.1183,
+    ),
+    "dove_highspeed_2024": DigitizedTailSpec(
+        tail_id="dove_highspeed_2024",
+        source_note=(
+            "Liang et al. (2020) Fig. 5 (B = 180.0 mm, center chord 80.2 mm, hinge 53.86 mm, "
+            "elevator chord 26.6 mm, S_h = 0.01105 m^2) + Xue et al. (2024) Fig. 3/14a "
+            "vertical fin (exposed height 66.53 mm, mid-chord 64.28 mm, root chord 58.81 mm)"
+        ),
+        h_s_m=(0.0, 0.010, 0.020, 0.030, 0.040, 0.050, 0.060, 0.070, 0.078, 0.084, 0.088, 0.090),
+        h_a_le_m=(0.0, 0.00328, 0.00780, 0.01186, 0.01532, 0.01963, 0.02430, 0.02847, 0.03204, 0.03570, 0.04151, 0.04865),
+        h_a_te_m=(0.08020, 0.08049, 0.08074, 0.08080, 0.08078, 0.08082, 0.08079, 0.08064, 0.07960, 0.07579, 0.06924, 0.05900),
+        projected_area_m2=0.01105,
+        dihedral_deg=0.0,
+        hinge_a_m=0.05386,
+        vfin_az_m=(
+            (0.0, 0.0),
+            (0.00070, 0.00783),
+            (0.00406, 0.01826),
+            (0.01066, 0.02870),
+            (0.01750, 0.03783),
+            (0.02562, 0.04762),
+            (0.03825, 0.05727),
+            (0.05715, 0.06262),
+            (0.06955, 0.06510),
+            (0.07744, 0.06653),
+            (0.07883, 0.06484),
+            (0.07987, 0.04592),
+            (0.07894, 0.02870),
+            (0.07570, 0.01826),
+            (0.07048, 0.01279),
+            (0.06851, 0.01044),
+            (0.05881, 0.0),
+        ),
+        vfin_area_m2=0.003801,
+    ),
+}
+
+
 __all__ = [
     "AIRFOIL_CAMBER_PROFILES",
     "AirfoilCamberProfile",
     "DIGITIZED_PLANFORMS",
+    "DIGITIZED_TAILS",
     "DigitizedPlanformSpec",
+    "DigitizedTailSpec",
     "ROBOFALCON2_EQS1",
     "RoboFalcon2EqS1KinematicsData",
 ]

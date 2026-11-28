@@ -39,6 +39,9 @@ class FirstOrderMotorSpec:
     propeller_pitch_m: float | None = None
     regenerative_braking: bool = False
     mechanism_mode: str = "crank_rocker"  # "crank_rocker" | "direct_reciprocating"
+    # Motor rotor + high-speed gearbox rotational inertia reflected to motor shaft [kg*m^2].
+    # When > 0 on crank_rocker drives, solves the coupled 2-state constant-throttle flywheel ODE.
+    rotor_inertia_kg_m2: float = 0.0
 
     @property
     def kt_nm_per_a(self) -> float:
@@ -169,38 +172,93 @@ def evaluate_flapping_motor_cycle(
     eta_g = max(float(motor.gear_efficiency), 1.0e-6)
     p_shaft_inst = p_pos_load / eta_g
 
-    if motor.mechanism_mode == "crank_rocker":
-        # Continuous unidirectional rotation at crank speed 2*pi*f -> motor speed 2*pi*N*f
-        omega_m = np.full_like(phidot, 2.0 * math.pi * motor.gear_ratio * frequency_hz)
-        tau_m = p_shaft_inst / np.maximum(omega_m, 1.0e-9)
-    elif motor.mechanism_mode == "direct_reciprocating":
-        omega_m = np.abs(motor.gear_ratio * phidot)
-        tau_m = np.where(omega_m > 1.0e-6, p_shaft_inst / np.maximum(omega_m, 1.0e-6), 0.0)
-    else:
-        raise ValueError(f"unknown mechanism_mode {motor.mechanism_mode!r}")
-
     kt = motor.kt_nm_per_a
     ke = motor.ke_vs_per_rad
     r = motor.resistance_ohm
     i0 = motor.no_load_current_a
+    j_m = float(getattr(motor, "rotor_inertia_kg_m2", 0.0))
 
-    # Target current for required shaft torque + no-load current
-    i_target = i0 + tau_m / kt
-    di_dt = np.gradient(i_target, dt, edge_order=2)
-    back_emf = ke * omega_m
-    v_cmd = back_emf + r * i_target + motor.inductance_h * di_dt
+    if motor.mechanism_mode == "crank_rocker" and j_m > 0.0:
+        # Coupled 2-state constant-throttle periodic electro-mechanical BLDC flywheel ODE:
+        #   J_m * d(omega_m)/dt = K_t * (i - i_0) - tau_l(t, omega_m)
+        #   i(t) = max((V_cmd - K_e * omega_m(t)) / R, 0)
+        # where load torque scales linearly with speed (tau_l = c_norm * tau_nom * omega_m / om_nom)
+        # and c_norm enforces EXACT cycle-average shaft energy conservation:
+        #   mean(tau_l * omega_m) == mean(p_shaft_inst).
+        om_nom = max(2.0 * math.pi * motor.gear_ratio * frequency_hz, 1.0e-6)
+        p_shaft_target = float(np.mean(p_shaft_inst))
+        tau_nom = p_shaft_inst / om_nom
+        n_k = len(t_s)
 
-    # Solve exact 1st-order electrical ODE for current response (preserves exact energy balance)
-    i_act = _solve_periodic_first_order_current(dt, motor.inductance_h, r, back_emf, v_cmd)
-    i_act = np.maximum(i_act, 0.0)
+        def _integrate_periodic(v_val: float, c_scale: float) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+            om = om_nom
+            om_h = np.empty(n_k, dtype=np.float64)
+            i_h = np.empty(n_k, dtype=np.float64)
+            psh_h = np.empty(n_k, dtype=np.float64)
+            n_cycs = 10
+            for cyc in range(n_cycs):
+                for k_idx in range(n_k):
+                    tau_coeff = c_scale * tau_nom[k_idx] / om_nom
+                    alpha_imp = (dt / j_m) * (kt * ke / r + tau_coeff)
+                    om = max((om + (dt / j_m) * (kt * (v_val / r - i0))) / (1.0 + alpha_imp), 0.15 * om_nom)
+                    if cyc == n_cycs - 1:
+                        om_h[k_idx] = om
+                        i_h[k_idx] = max((v_val - ke * om) / r, 0.0)
+                        psh_h[k_idx] = tau_coeff * om * om
+            return om_h, i_h, psh_h
 
-    p_motor_in_inst = np.maximum(v_cmd, 0.0) * i_act
-    p_esc_in_inst = p_motor_in_inst / max(motor.esc_efficiency, 1.0e-6)
-    p_total_inst = p_esc_in_inst + motor.avionics_power_w
+        v_scalar = ke * om_nom + r * (i0 + float(np.mean(tau_nom)) / kt)
+        c_scale = 1.0
+        for _ in range(10):
+            om_h, i_h, psh_h = _integrate_periodic(v_scalar, c_scale)
+            err_om = float(np.mean(om_h)) - om_nom
+            p_deliv = float(np.mean(psh_h))
+            if p_shaft_target > 1.0e-9 and p_deliv > 1.0e-9:
+                c_scale = float(np.clip(c_scale * (p_shaft_target / p_deliv), 0.5, 2.5))
+            if abs(err_om) / om_nom < 2.0e-4 and abs(p_deliv - p_shaft_target) <= max(1.0e-3 * p_shaft_target, 1.0e-5):
+                break
+            v_scalar = max(v_scalar - ke * err_om * 1.10, 0.05)
+
+        omega_m, i_act, p_shaft_deliv = _integrate_periodic(v_scalar, c_scale)
+        back_emf = ke * omega_m
+        v_cmd = np.full_like(omega_m, v_scalar)
+        # Apply 1st-order inductance filter to periodic current for electrical consistency
+        if motor.inductance_h > 0.0:
+            i_act = _solve_periodic_first_order_current(dt, motor.inductance_h, r, back_emf, v_cmd)
+            i_act = np.maximum(i_act, 0.0)
+        p_motor_in_inst = np.maximum(v_cmd, 0.0) * i_act
+        p_esc_in_inst = p_motor_in_inst / max(motor.esc_efficiency, 1.0e-6)
+        p_total_inst = p_esc_in_inst + motor.avionics_power_w
+        p_shaft_eval = p_shaft_deliv
+    else:
+        if motor.mechanism_mode == "crank_rocker":
+            # Continuous unidirectional rotation at crank speed 2*pi*f -> motor speed 2*pi*N*f
+            omega_m = np.full_like(phidot, 2.0 * math.pi * motor.gear_ratio * frequency_hz)
+            tau_m = p_shaft_inst / np.maximum(omega_m, 1.0e-9)
+        elif motor.mechanism_mode == "direct_reciprocating":
+            omega_m = np.abs(motor.gear_ratio * phidot)
+            tau_m = np.where(omega_m > 1.0e-6, p_shaft_inst / np.maximum(omega_m, 1.0e-6), 0.0)
+        else:
+            raise ValueError(f"unknown mechanism_mode {motor.mechanism_mode!r}")
+
+        # Target current for required shaft torque + no-load current
+        i_target = i0 + tau_m / kt
+        di_dt = np.gradient(i_target, dt, edge_order=2)
+        back_emf = ke * omega_m
+        v_cmd = back_emf + r * i_target + motor.inductance_h * di_dt
+
+        # Solve exact 1st-order electrical ODE for current response (preserves exact energy balance)
+        i_act = _solve_periodic_first_order_current(dt, motor.inductance_h, r, back_emf, v_cmd)
+        i_act = np.maximum(i_act, 0.0)
+
+        p_motor_in_inst = np.maximum(v_cmd, 0.0) * i_act
+        p_esc_in_inst = p_motor_in_inst / max(motor.esc_efficiency, 1.0e-6)
+        p_total_inst = p_esc_in_inst + motor.avionics_power_w
+        p_shaft_eval = p_shaft_inst
 
     aero_mech_w = float(np.mean(p_aero_inst))
-    shaft_mech_w = float(np.mean(p_shaft_inst))
-    gearbox_loss_w = float(np.mean(p_shaft_inst - p_pos_load))
+    shaft_mech_w = float(np.mean(p_shaft_eval))
+    gearbox_loss_w = float(max(shaft_mech_w - float(np.mean(p_pos_load)), 0.0))
     copper_loss_w = float(np.mean((i_act ** 2) * r))
     iron_loss_w = float(np.mean(i0 * back_emf))
     p_motor_in_w = float(np.mean(p_motor_in_inst))

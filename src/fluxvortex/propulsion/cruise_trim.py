@@ -312,6 +312,11 @@ def _make_rigid_stepper(
         RigidV5MSurface,
     )
 
+    if str(device).startswith("cuda") and torch.cuda.is_available():
+        free_bytes, _ = torch.cuda.mem_get_info(torch.device(device))
+        if free_bytes < 4 * 1024 * 1024 * 1024:
+            native.Q16NativeV5MSolver._RING_TILE_BYTES = 1
+
     surface = RigidV5MSurface(chordwise_panels=nc, spanwise_panels=ns, device=device)
     settings = native.NativeV5MConfig(
         chordwise_panels=nc,
@@ -346,6 +351,8 @@ def evaluate_flapping_operating_point(
     cfl_target: float = 0.85,
     wing_profile_cd0: float = 0.045,
     use_flexible_fsi: bool | None = None,
+    sweep_amplitude_scale_override: float | None = None,
+    tail_morph_spread_override: float | None = None,
     device: str = "cuda:0",
 ) -> OperatingPointResult:
     """Run multi-cycle 3D GPU UVLM + Hirato v2 LEV (with optional 2-way FSI & FSF wrist) and motor."""
@@ -374,7 +381,7 @@ def evaluate_flapping_operating_point(
         v_tip = omega * math.radians(spec.flap_amplitude_half_deg) * (0.5 * spec.span_m)
         u_rel_tip = math.hypot(u_inf, v_tip)
         spc_cfl = int(math.ceil(u_rel_tip / max(cfl_target * freq * dx_tip, 1.0e-9)))
-        spc = max(int(spec.steps_per_cycle), min(spc_cfl, 192))
+        spc = max(int(spec.steps_per_cycle), min(spc_cfl, 112))
         # Round up to multiple of 8 for clean quarter-cycle alignment
         spc = int(math.ceil(spc / 8.0) * 8)
     dt = (1.0 / freq) / spc
@@ -384,8 +391,9 @@ def evaluate_flapping_operating_point(
     cd0_total = float(spec.cd0_body_and_profile if cd0_override is None else cd0_override)
     cd0_wing = min(float(wing_profile_cd0), 0.55 * cd0_total)
     cd0_body = max(cd0_total - cd0_wing, 0.015)
+    sep_drag_k = float(getattr(spec, "wing_sep_drag_k", 0.0))
     q_dyn = 0.5 * spec.rho_kg_m3 * u_inf * u_inf
-    d_body_tail = q_dyn * spec.area_m2 * cd0_body
+    d_fuselage = q_dyn * spec.area_m2 * cd0_body
 
     fsi_active = bool(spec.flexibility.enabled) if use_flexible_fsi is None else bool(use_flexible_fsi)
     use_articulated = fsi_active or bool(spec.fsf.enabled) or (spec.planform_kind != "tapered")
@@ -395,6 +403,7 @@ def evaluate_flapping_operating_point(
             span_m=spec.span_m,
             area_m2=area_eff,
             alpha_deg=alpha_deg,
+            wing_incidence_deg=float(getattr(spec, "wing_incidence_deg", 0.0)),
             taper_ratio=spec.taper_ratio,
             quarter_chord_sweep_deg=spec.quarter_chord_sweep_deg,
             camber_zero_lift_deg=spec.camber_zero_lift_deg,
@@ -407,6 +416,7 @@ def evaluate_flapping_operating_point(
             omega_rad_s=omega,
             start_ramp_s=0.20 / freq,
             fsf=spec.fsf,
+            sweep_amplitude_scale_override=sweep_amplitude_scale_override,
             prescribed_twist_tip_deg=0.0 if fsi_active else spec.twist_tip_deg,
             chordwise_panels=spec.chordwise_panels,
             spanwise_panels=spec.spanwise_panels,
@@ -481,7 +491,8 @@ def evaluate_flapping_operating_point(
                 v_inf_t=v_inf_t,
                 rho=spec.rho_kg_m3,
                 cd0_wing=cd0_wing,
-                max_subiters=3,
+                sep_drag_k=sep_drag_k,
+                max_subiters=4,
                 tol=1.0e-3,
             )
             panel_f = proposal.load.panel_forces
@@ -492,12 +503,9 @@ def evaluate_flapping_operating_point(
             proposal = stepper.propose(owner, (frame,), dt)
             stepper.commit(owner, proposal)
             panel_f = proposal.load.panel_forces
-            panel_v = frame.collocation_velocity_I
             panel_r = frame.collocation_I
-            v_rel = v_inf_t[None, :] - panel_v
-            v_rel_mag = torch.linalg.vector_norm(v_rel, dim=1, keepdim=True)
-            f_visc = (
-                0.5 * spec.rho_kg_m3 * cd0_wing * frame.areas[:, None] * v_rel_mag * v_rel
+            f_visc = TwoWayNewmarkAitkenFSI._compute_viscous_panel_forces(
+                frame, v_inf_t, spec.rho_kg_m3, cd0_wing, sep_drag_k
             )
             f_total_panel = panel_f + f_visc
             v_rigid_panel = None
@@ -554,11 +562,13 @@ def evaluate_flapping_operating_point(
         rho=spec.rho_kg_m3,
         wing_cl_mean=mean_wing_lift / q_s,
         wing_ar=spec.aspect_ratio,
+        morph_spread_fraction=tail_morph_spread_override,
     )
     mean_lift = mean_wing_lift + float(tail_aero["lift_n"])
     mean_invisc_t = float(np.mean(wing_thrust_invisc_hist[sl]))
     mean_visc_d = float(np.mean(visc_drag_hist[sl]))
     mean_wing_t = mean_invisc_t - mean_visc_d
+    d_body_tail = d_fuselage + float(tail_aero["drag_n"])
     net_thrust = mean_wing_t - d_body_tail
     mean_my = float(np.mean(my_hist[sl])) + float(tail_aero["moment_y_nm"])
 
@@ -632,10 +642,14 @@ def solve_flapping_cruise_trim(
     a_lo, a_hi = spec.alpha_bounds_deg
     f_lo, f_hi = spec.frequency_bounds_hz
 
+    alpha_steady = math.degrees(cl_req / cl_alpha) - spec.camber_zero_lift_deg
+    if spec.fsf.enabled:
+        # Upstroke span-folding ornithopters generate significant positive lift at alpha = 0 deg
+        alpha_steady *= 0.35
     alpha = (
         float(alpha_init_deg)
         if alpha_init_deg is not None
-        else float(np.clip(math.degrees(cl_req / cl_alpha) - spec.camber_zero_lift_deg, a_lo + 0.5, a_hi - 0.5))
+        else float(np.clip(alpha_steady, a_lo + 0.5, a_hi - 0.5))
     )
     freq = (
         float(freq_init_hz)
@@ -644,25 +658,38 @@ def solve_flapping_cruise_trim(
     )
 
     def eval_res(
-        a_val: float, f_val: float, *, n_cyc: int = 2
+        a_val: float, f_val: float, *, n_cyc: int = 2, spc_override: int | None = None
     ) -> tuple[OperatingPointResult, np.ndarray]:
-        op = evaluate_flapping_operating_point(
-            spec,
-            alpha_deg=a_val,
-            frequency_hz=f_val,
-            airspeed_m_s=u_inf,
-            cd0_override=cd0_override,
-            area_override=area_override,
-            cycles=n_cyc,
-            wing_profile_cd0=0.045,
-            device=device,
-        )
+        spc_try = spc_override
+        for attempt in range(2):
+            try:
+                op = evaluate_flapping_operating_point(
+                    spec,
+                    alpha_deg=a_val,
+                    frequency_hz=f_val,
+                    airspeed_m_s=u_inf,
+                    cd0_override=cd0_override,
+                    area_override=area_override,
+                    cycles=n_cyc,
+                    steps_per_cycle=spc_try,
+                    wing_profile_cd0=0.045,
+                    device=device,
+                )
+                break
+            except (FloatingPointError, RuntimeError):
+                if attempt == 0:
+                    base_spc = int(spec.steps_per_cycle if spc_try is None else spc_try)
+                    spc_try = min(int(math.ceil(base_spc * 1.5 / 8.0) * 8), 192)
+                else:
+                    raise
         t_scale = max(op.body_tail_drag_n + op.mean_viscous_wing_drag_n, 0.08 * op.weight_n)
         res = np.array(
             [(op.mean_lift_n - op.weight_n) / op.weight_n, op.net_thrust_n / t_scale],
             dtype=np.float64,
         )
         return op, res
+
+    search_spc = int(spec.steps_per_cycle)
 
     def compute_fd_jacobian(a_c: float, f_c: float, r_c: np.ndarray) -> np.ndarray:
         da = 2.0 if a_c + 2.0 <= a_hi else -2.0
@@ -671,8 +698,8 @@ def solve_flapping_cruise_trim(
             df = -df
         a_p = float(np.clip(a_c + da, a_lo, a_hi))
         f_p = float(np.clip(f_c + df, f_lo, f_hi))
-        _, r_a = eval_res(a_p, f_c, n_cyc=2)
-        _, r_f = eval_res(a_c, f_p, n_cyc=2)
+        _, r_a = eval_res(a_p, f_c, n_cyc=2, spc_override=search_spc)
+        _, r_f = eval_res(a_c, f_p, n_cyc=2, spc_override=search_spc)
         da_eff = a_p - a_c
         df_eff = f_p - f_c
         # Enforce physically sane sign floor on diagonal sensitivities so noisy
@@ -685,40 +712,43 @@ def solve_flapping_cruise_trim(
         j11 = max(j11, 0.05)
         return np.array([[j00, j01], [j10, j11]], dtype=np.float64)
 
-    op, r = eval_res(alpha, freq, n_cyc=2)
+    op, r = eval_res(alpha, freq, n_cyc=2, spc_override=search_spc)
     best_op, best_r = op, r
     converged = bool(max(abs(r[0]), abs(r[1])) <= tol_rel)
     J = None
     iters = 0
     if not converged:
         J = compute_fd_jacobian(alpha, freq, r)
-        for it in range(1, min(max_iters, 5) + 1):
+        for it in range(1, max(min(max_iters, 8), 5) + 1):
             iters = it
-            if it == 3 and max(abs(r[0]), abs(r[1])) > 0.06:
+            if it in (3, 6) and max(abs(r[0]), abs(r[1])) > 0.05:
                 J = compute_fd_jacobian(alpha, freq, r)
             jtj = J.T @ J + 2.0e-3 * np.eye(2)
             step = -np.linalg.solve(jtj, J.T @ r)
+            # If frequency is pinned at a bound and step pushes further out, solve 1D alpha step cleanly
+            if (freq <= f_lo + 1.0e-4 and step[1] < 0.0) or (freq >= f_hi - 1.0e-4 and step[1] > 0.0):
+                step = np.array([-r[0] / max(J[0, 0], 0.03), 0.0], dtype=np.float64)
             max_da, max_df = 4.5, max(2.2, 0.30 * freq)
             scale = max(1.0, abs(step[0]) / max_da, abs(step[1]) / max_df)
             step = step / scale
 
             norm_cur = float(np.linalg.norm(r))
             accepted = False
-            for damp in (1.0, 0.5):
+            for damp in (1.0, 0.5, 0.25):
                 a_try = float(np.clip(alpha + damp * step[0], a_lo, a_hi))
                 f_try = float(np.clip(freq + damp * step[1], f_lo, f_hi))
                 s_vec = np.array([a_try - alpha, f_try - freq], dtype=np.float64)
                 if np.linalg.norm(s_vec) < 1.0e-4:
                     continue
                 try:
-                    op_try, r_try = eval_res(a_try, f_try, n_cyc=2)
+                    op_try, r_try = eval_res(a_try, f_try, n_cyc=2, spc_override=search_spc)
                 except (FloatingPointError, RuntimeError):
                     continue
                 if not np.all(np.isfinite(r_try)):
                     continue
                 if float(np.linalg.norm(r_try)) < float(np.linalg.norm(best_r)):
                     best_op, best_r = op_try, r_try
-                if float(np.linalg.norm(r_try)) < norm_cur or damp == 0.5:
+                if float(np.linalg.norm(r_try)) < norm_cur or damp == 0.25:
                     alpha, freq, op, r = a_try, f_try, op_try, r_try
                     accepted = True
                     break
@@ -732,17 +762,18 @@ def solve_flapping_cruise_trim(
         best_op.alpha_deg,
         best_op.frequency_hz,
         n_cyc=max(int(verify_cycles), spec.trim_cycles),
+        spc_override=search_spc,
     )
-    # Up to two full-cycle polish corrections so lift and thrust converge cleanly on cycle 3
-    for _ in range(2):
-        if max(abs(final_r[0]), abs(final_r[1])) <= 0.04 or J is None:
+    # Up to three full-cycle polish corrections so lift and thrust converge cleanly on cycle 3
+    for _ in range(3):
+        if max(abs(final_r[0]), abs(final_r[1])) <= max(tol_rel, 0.03) or J is None:
             break
         try:
             step = -np.linalg.solve(J.T @ J + 2e-3 * np.eye(2), J.T @ final_r)
             a_pol = float(np.clip(final_op.alpha_deg + np.clip(step[0], -3.5, 3.5), a_lo, a_hi))
             f_pol = float(np.clip(final_op.frequency_hz + np.clip(step[1], -1.8, 1.8), f_lo, f_hi))
             pol_op, pol_r = eval_res(
-                a_pol, f_pol, n_cyc=max(int(verify_cycles), spec.trim_cycles)
+                a_pol, f_pol, n_cyc=max(int(verify_cycles), spec.trim_cycles), spc_override=search_spc
             )
             if float(np.linalg.norm(pol_r)) < float(np.linalg.norm(final_r)):
                 final_op, final_r = pol_op, pol_r

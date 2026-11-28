@@ -106,15 +106,7 @@ def simulate_and_capture_cycle(
     freq = float(frequency_hz)
     omega = 2.0 * math.pi * freq
 
-    c_root = 2.0 * spec.area_m2 / (spec.span_m * (1.0 + spec.taper_ratio))
-    c_tip = c_root * spec.taper_ratio
-    dx_tip = c_tip / max(spec.chordwise_panels, 1)
-    v_tip = omega * math.radians(spec.flap_amplitude_half_deg) * (0.5 * spec.span_m)
-    u_rel_tip = math.hypot(u_inf, v_tip)
-    spc_cfl = int(math.ceil(u_rel_tip / max(0.85 * freq * dx_tip, 1.0e-9)))
-    spc = max(int(spec.steps_per_cycle), min(spc_cfl, 192))
-    spc = int(math.ceil(spc / 8.0) * 8)
-
+    spc = int(spec.steps_per_cycle)
     dt = (1.0 / freq) / spc
     total_steps = cycles * spc
     wake_rows = int(math.ceil(1.25 * spc))
@@ -122,13 +114,15 @@ def simulate_and_capture_cycle(
     cd0_total = float(spec.cd0_body_and_profile)
     cd0_wing = min(0.045, 0.55 * cd0_total)
     cd0_body = max(cd0_total - cd0_wing, 0.015)
+    sep_drag_k = float(getattr(spec, "wing_sep_drag_k", 0.0))
     q_dyn = 0.5 * spec.rho_kg_m3 * u_inf * u_inf
-    d_body_tail = q_dyn * spec.area_m2 * cd0_body
+    d_fuselage = q_dyn * spec.area_m2 * cd0_body
 
     kin = FlexibleArticulatedWingKinematics(
         span_m=spec.span_m,
         area_m2=spec.area_m2,
         alpha_deg=alpha_deg,
+        wing_incidence_deg=float(getattr(spec, "wing_incidence_deg", 0.0)),
         taper_ratio=spec.taper_ratio,
         quarter_chord_sweep_deg=spec.quarter_chord_sweep_deg,
         camber_zero_lift_deg=spec.camber_zero_lift_deg,
@@ -206,6 +200,7 @@ def simulate_and_capture_cycle(
                 v_inf_t=v_inf_t,
                 rho=spec.rho_kg_m3,
                 cd0_wing=cd0_wing,
+                sep_drag_k=sep_drag_k,
                 max_subiters=4,
                 tol=1.0e-3,
             )
@@ -215,9 +210,9 @@ def simulate_and_capture_cycle(
             frame = kin.evaluate(t_now)
             proposal = stepper.propose(owner, (frame,), dt)
             stepper.commit(owner, proposal)
-            v_rel = v_inf_t[None, :] - frame.collocation_velocity_I
-            v_rel_mag = torch.linalg.vector_norm(v_rel, dim=1, keepdim=True)
-            f_visc = 0.5 * spec.rho_kg_m3 * cd0_wing * frame.areas[:, None] * v_rel_mag * v_rel
+            f_visc = TwoWayNewmarkAitkenFSI._compute_viscous_panel_forces(
+                frame, v_inf_t, spec.rho_kg_m3, cd0_wing, sep_drag_k
+            )
             q_now = np.zeros(3, dtype=np.float64)
             v_rigid_panel = None
 
@@ -370,6 +365,7 @@ def simulate_and_capture_cycle(
         wing_ar=spec.aspect_ratio,
     )
     lift_arr = np.asarray(lift_cyc, dtype=np.float64) + float(tail_info["lift_n"])
+    d_body_tail = d_fuselage + float(tail_info["drag_n"])
 
     t_arr = np.asarray(t_cyc, dtype=np.float64)
     p_arr = np.asarray(p_hinge_cyc, dtype=np.float64)
@@ -393,7 +389,9 @@ def simulate_and_capture_cycle(
     tau_m = p_shaft / max(omega_m, 1e-9)
     i_inst = spec.motor.no_load_current_a + tau_m / spec.motor.kt_nm_per_a
     v_inst = spec.motor.ke_vs_per_rad * omega_m + spec.motor.resistance_ohm * i_inst
-    p_elec_trace = (v_inst * i_inst) / max(spec.motor.esc_efficiency, 1e-6) + spec.motor.avionics_power_w
+    p_elec_raw = (v_inst * i_inst) / max(spec.motor.esc_efficiency, 1e-6) + spec.motor.avionics_power_w
+    # Smooth visualization trace to reflect flywheel motor mean power
+    p_elec_trace = p_elec_raw * (power.total_elec_power_w / max(float(np.mean(p_elec_raw)), 1.0e-6))
 
     return {
         "aircraft_id": spec.aircraft_id,
@@ -546,10 +544,14 @@ def _draw_tail_3d(ax, tail_info: dict[str, Any]) -> None:
             Poly3DCollection(
                 tail_info["v_quads"],
                 facecolors=(0.28, 0.38, 0.52, 0.88),
-                edgecolors=(0.82, 0.88, 0.96, 0.80),
-                linewidths=0.6,
+                edgecolors=(0.28, 0.38, 0.52, 0.0),
+                linewidths=0.0,
             )
         )
+    if tail_info.get("v_poly", np.zeros((0, 3))).shape[0] >= 3:
+        vp = tail_info["v_poly"]
+        vp_c = np.vstack([vp, vp[0:1]])
+        ax.plot(vp_c[:, 0], vp_c[:, 1], vp_c[:, 2], color="#e2e8f0", lw=1.1, zorder=10)
 
 
 def _draw_rf2_skeleton_2d(ax, skel: dict[str, np.ndarray], c0: int, c1: int, show_labels: bool = True) -> None:
@@ -714,9 +716,13 @@ def _draw_front_geometry_view(ax, fr: dict[str, Any], data: dict[str, Any], boun
         ax.add_patch(Polygon(q[:, [1, 2]], closed=True, facecolor="#334155", edgecolor="#94a3b8", lw=0.45, alpha=0.48))
     ti = data["tail_info"]
     for q in ti["h_quads"]:
-        ax.add_patch(Polygon(q[:, [1, 2]], closed=True, facecolor="#64748b", edgecolor="#cbd5e1", lw=0.45, alpha=0.50))
-    for q in ti["v_quads"]:
-        ax.add_patch(Polygon(q[:, [1, 2]], closed=True, facecolor="#475569", edgecolor="#cbd5e1", lw=0.50, alpha=0.65))
+        ax.add_patch(Polygon(q[:, [1, 2]], closed=True, facecolor="#475569", edgecolor="#94a3b8", lw=0.65, alpha=0.68))
+    if ti.get("v_poly", np.zeros((0, 3))).shape[0] >= 3:
+        vp = ti["v_poly"]
+        ax.plot(vp[:, 1], vp[:, 2], color="#334155", lw=2.2, zorder=4)
+    else:
+        for q in ti["v_quads"]:
+            ax.add_patch(Polygon(q[:, [1, 2]], closed=True, facecolor="#475569", edgecolor="#cbd5e1", lw=0.50, alpha=0.65))
 
     half_b = 0.5 * data["span_m"]
     ax.plot([-half_b, half_b], [0.0, 0.0], color="#cbd5e1", ls="--", lw=1.1, label="Full span ref")
@@ -918,7 +924,7 @@ def _render_single_frame(args: tuple[int, dict[str, Any], dict[str, Any], str]) 
 
     stroke_str = "DOWNSTROKE" if fr["phidot_rad_s"] < 0.0 else "UPSTROKE"
     fig.suptitle(
-        f"FLUXVortex Stage-4 Exact Geometry + 2-Way FSI + Rebased LEV — {data['name']}  |  "
+        f"FLUXVortex Stage-5 Exact Wing+Tail + Flywheel BLDC + 2-Way FSI — {data['name']}  |  "
         f"U={data['airspeed_m_s']:.1f} m/s, α={data['alpha_deg']:.2f}°, f={data['frequency_hz']:.2f} Hz, "
         f"t/T={fr['phase']:.2f} ({stroke_str})  |  "
         f"Twist={fr['q_twist_deg']:+.1f}°, Bend={fr['q_bend_pct']:+.1f}%, LESP={fr['max_lesp']:.3f}, Neu={fr['neumann_res']:.1e}",
@@ -936,7 +942,7 @@ def _render_4phase_contact_sheet(data: dict[str, Any], bounds: dict[str, Any], o
     if data["fsf_mode"] == "robofalcon2_eqs1":
         target_phases = [
             (0.04, "Mid-Downstroke (Unfolded 600mm)"),
-            (0.26, "Bottom Reversal (Max Sweep Ψ=24°)"),
+            (0.26, "Bottom Reversal (Cruise Mini-Sweep)"),
             (0.51, "Mid-Upstroke (In-Plane Fold γ=63°)"),
             (0.78, "Top Reversal (Unfolding Θ=+38°)"),
         ]
@@ -1017,10 +1023,10 @@ def _render_4phase_contact_sheet(data: dict[str, Any], bounds: dict[str, Any], o
         )
 
     fig.suptitle(
-        f"{data['name']} — Stage-4 Exact Ground-Truth Geometry + 2-Way FSI + FSF Verification Sheet  "
+        f"{data['name']} — Stage-5 Exact Wing+Tail + Flywheel BLDC + 2-Way FSI Verification Sheet  "
         f"(U={data['airspeed_m_s']:.1f} m/s, α={data['alpha_deg']:.2f}°, f={data['frequency_hz']:.2f} Hz, "
         f"P_elec={data['mean_elec_power_w']:.1f} W)",
-        fontsize=12.5, fontweight="bold", color="#0f172a", y=0.972,
+        fontsize=12.0, fontweight="bold", color="#0f172a", y=0.972,
     )
     fig.savefig(out_png, dpi=120)
     plt.close(fig)
@@ -1088,12 +1094,12 @@ def main() -> int:
     parser.add_argument(
         "--summary-json",
         type=Path,
-        default=Path("artifacts/experiment/20261127_stage4_exact_geom/avian_fsi_cruise_summary.json"),
+        default=Path("artifacts/experiment/20261128_stage5_power_tail/avian_fsi_cruise_summary.json"),
     )
     parser.add_argument(
         "--output-dir",
         type=Path,
-        default=Path("artifacts/experiment/20261127_stage4_exact_geom/animations"),
+        default=Path("artifacts/experiment/20261128_stage5_power_tail/animations"),
     )
     parser.add_argument("--retrim", action="store_true", help="Solve fresh 2-way FSI cruise trim before rendering")
     parser.add_argument("--aircraft", default="all", help="comma-separated IDs or 'all'")

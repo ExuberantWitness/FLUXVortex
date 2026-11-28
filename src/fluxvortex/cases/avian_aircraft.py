@@ -58,6 +58,8 @@ class TailGeometrySpec:
     tail_arm_m: float = 0.0
     vertical_fin_height_m: float = 0.0
     incidence_deg: float = 0.0
+    dihedral_deg: float = 0.0
+    tail_id: str | None = None
 
 
 @dataclass(frozen=True)
@@ -68,6 +70,9 @@ class ArticulatedFSFSpec:
     fsf_mode: Literal["none", "wrist_hinge", "robofalcon2_eqs1"] = "none"
     wrist_eta: float = 0.50
     wrist_tilt_deg: float = 0.0            # optional RoboFalcon-1 anatomical wrist axis tilt
+    # Reconfigurable sweep decoupler amplitude scale (Science Advances Fig. 3J):
+    # 0.15 = Mini amplitude (3..5.5 deg, cruise), 1.0 = Max amplitude (3..23.6 deg, self-takeoff)
+    sweep_amplitude_scale: float = 1.0
     # Legacy single-hinge fields (kept for backward compatibility when fsf_mode == "wrist_hinge")
     wrist_fold_downstroke_deg: float = 8.0
     wrist_fold_upstroke_deg: float = -55.0
@@ -108,7 +113,9 @@ class AvianAircraftSpec:
     planform_id: str | None = None
     airfoil_camber_id: str | None = None
     airfoil_camber_scale: float = 0.50
-    cd0_body_and_profile: float = 0.045  # parasitic fuselage + tail + viscous profile drag ref S
+    cd0_body_and_profile: float = 0.045  # parasitic fuselage + viscous profile drag ref S (tail drag added explicitly)
+    wing_sep_drag_k: float = 0.0         # thin single-surface membrane viscous form drag k * sin^2(alpha_loc)
+    wing_incidence_deg: float = 0.0      # wing root mounting incidence relative to fuselage axis (body AoA)
     cruise_speed_m_s: float = 8.0
     rho_kg_m3: float = 1.225
     # Flapping-wing parameters (ignored for fixed_prop)
@@ -182,8 +189,10 @@ def build_avian_aircraft_registry() -> dict[str, AvianAircraftSpec]:
             planform_id="cloud_owl",
             airfoil_camber_id="e378",
             airfoil_camber_scale=0.28,      # Smooth E378 thin-linen membrane camber (~2.2% c)
-            # Ornithopter total parasitic + flexible membrane + 0.50m H-tail + 0.25m V-tail drag
-            cd0_body_and_profile=0.092,
+            # Fuselage + viscous wing profile drag ref S (tail drag added explicitly via exact inverted-T)
+            cd0_body_and_profile=0.108,
+            wing_sep_drag_k=0.72,           # single-surface linen membrane + 8 mm LE tube form drag
+            wing_incidence_deg=0.0,
             cruise_speed_m_s=7.5,
             flap_amplitude_half_deg=22.5,   # Table 5: 45 deg peak-to-peak (+30 deg / -15 deg)
             flap_dihedral_deg=7.5,          # Table 5 mean dihedral (+30 - 15)/2 = +7.5 deg
@@ -191,27 +200,28 @@ def build_avian_aircraft_registry() -> dict[str, AvianAircraftSpec]:
             flexibility=WingFlexibilitySpec(
                 enabled=True,
                 spar_ei_root_nm2=34.0,      # 3K carbon-fiber LE spar (Table 2)
-                torsion_gj_nm2=5.80,        # 6 carbon ribs + diagonal spar + linen skin
+                torsion_gj_nm2=1.35,        # open thin carbon-plate ribs + diagonal rod + linen film (Zhu Fig. 3)
                 membrane_pretension_n_m=24.0,
                 membrane_eh_n_m=5200.0,
-                wing_areal_density_kg_m2=0.18,
-                structural_damping_ratio=0.16,
+                wing_areal_density_kg_m2=0.20,  # Fig. 20a: 100-110 g wings (including EPP inner ribs)
+                structural_damping_ratio=0.18,
             ),
             tail=TailGeometrySpec(
                 tail_kind="inverted_t",
                 span_m=0.50,                # Section 2.3: 500 mm horizontal stabilizer
                 chord_m=0.35,               # Section 2.3: 350 mm inner chord
                 tip_chord_m=0.25,           # Section 2.3: 250 mm outer chord
-                area_m2=0.150,              # 0.50 * 0.5*(0.35+0.25) = 0.150 m^2 horiz (+0.075 vert = 0.225 m^2!)
+                area_m2=0.150,              # straight-TE trapezoid S_h = 0.150 m^2 (+0.0485 m^2 13-pt fin)
                 tail_arm_m=0.60,            # Fig. 3 side view longitudinal arm
-                vertical_fin_height_m=0.25, # Section 2.3: 250 mm vertical fin
+                vertical_fin_height_m=0.25, # Section 2.3: 250 mm vertical fin exposed height
                 incidence_deg=-4.0,         # Section 2.3: exact -4 deg tail incidence
+                tail_id="cloud_owl",
             ),
             nominal_frequency_hz=3.5,
             frequency_bounds_hz=(2.2, 6.0),
             alpha_bounds_deg=(0.0, 16.0),
-            wing_inertia_kg_m2=0.022,
-            inertial_elastic_recovery=0.55,
+            wing_inertia_kg_m2=0.016,       # 105 g wings with inboard EPP fairing concentration
+            inertial_elastic_recovery=0.70, # crank-rocker + carbon spar elastic kinetic exchange
             chordwise_panels=5,
             spanwise_panels=20,
             steps_per_cycle=64,
@@ -223,23 +233,34 @@ def build_avian_aircraft_registry() -> dict[str, AvianAircraftSpec]:
                 resistance_ohm=0.068,
                 no_load_current_a=0.70,
                 bus_voltage_v=14.8,         # 4S LiPo nominal (16.8V max)
-                gear_ratio=37.0,            # 15:99 x 11:61 two-stage gearbox
-                gear_efficiency=0.74,       # 0.81 two-stage gear x ~0.91 crank-rocker linkage
+                gear_ratio=37.0,            # 15:99 x 11:61 two-stage gearbox (Meng Sec. 2.4)
+                gear_efficiency=0.81,       # Exact Meng Sec. 2.4 two-stage transmission efficiency (81%)
                 esc_efficiency=0.94,
                 inductance_h=2.2e-5,
                 avionics_power_w=2.5,
                 battery_capacity_wh=155.4,  # 4S 10.5Ah
                 battery_usable_fraction=0.90,
                 mechanism_mode="crank_rocker",
+                rotor_inertia_kg_m2=7.5e-6, # AT2312 outrunner bell + high-speed spur stage inertia
             ),
             published_cruise=PublishedPowerPoint(
                 airspeed_m_s=7.5,
                 power_w=54.5,
-                power_range_w=(51.5, 60.5),
+                power_range_w=(51.5, 65.0),
                 endurance_min=154.0,
                 provenance="endurance_derived",
-                note="154 min no-load max endurance on 4S 10.5Ah (~155 Wh) battery; motor rated 104 W max",
+                note="154 min no-load endurance on 4S 10.5Ah (~54.5-60.5 W avg); Fig. 21 plain flight 65 W at 4 Hz, 7 m/s",
             ),
+            extra_benchmarks={
+                "plain_flight_fig21": {
+                    "airspeed_m_s": 7.0,
+                    "frequency_hz": 4.0,
+                    "alpha_deg": 8.0,
+                    "published_lift_n": 9.81,
+                    "published_thrust_n": 1.57,
+                    "published_power_w": 65.0,
+                }
+            },
         ),
         # 2. RoboFalcon 2.0 (Science Advances 2025, 10.1126/sciadv.adx0465)
         AvianAircraftSpec(
@@ -257,7 +278,9 @@ def build_avian_aircraft_registry() -> dict[str, AvianAircraftSpec]:
             planform_kind="digitized",
             planform_id="robofalcon_2",
             airfoil_camber_id=None,
-            cd0_body_and_profile=0.115,     # fuselage + conical-rocker FSF mechanism + kite tail + fabric
+            cd0_body_and_profile=0.148,     # 731g body + metal conical-rocker/sweeping decoupler + landing legs
+            wing_sep_drag_k=1.22,           # articulated bat-style slack polyester membrane + linkage joints
+            wing_incidence_deg=0.0,
             cruise_speed_m_s=8.0,
             flap_amplitude_half_deg=42.4,   # Exact Eq. S1: -46.45 deg .. +38.30 deg (84.8 deg peak-to-peak)
             flap_dihedral_deg=-4.1,         # Exact Eq. S1 mean flap offset
@@ -268,61 +291,66 @@ def build_avian_aircraft_registry() -> dict[str, AvianAircraftSpec]:
                 fsf_mode="robofalcon2_eqs1",  # Exact Eq. S1 in-plane 3-segment Humerus-Radius-Manus FSF
                 wrist_eta=0.50,               # j_wrist = 5/10 half-span node (exact 2-bar Humerus+Radius wrist)
                 wrist_tilt_deg=0.0,           # pure in-plane matching Science Advances Fig. S1 & Fig. 8A CFD
+                sweep_amplitude_scale=0.15,   # Fig. 3J Mini-amplitude cruise (Psi in [3, 5.5] deg; takeoff=1.0)
             ),
             flexibility=WingFlexibilitySpec(
                 enabled=True,
                 spar_ei_root_nm2=22.0,      # rigid carbon Humerus/Radius/Manus/Fingers skeleton
-                torsion_gj_nm2=5.80,        # articulated falcon fingers + polyester membrane
+                torsion_gj_nm2=0.92,        # bat-style polyester membrane + carbon fingers behind articulated LE
                 membrane_pretension_n_m=24.0,
                 membrane_eh_n_m=5600.0,
-                wing_areal_density_kg_m2=0.20,
-                structural_damping_ratio=0.18,
+                wing_areal_density_kg_m2=0.285, # Fig. 8D exact wing mass: 2*(10+15+8) = 66 g / 0.231 m^2
+                structural_damping_ratio=0.20,
             ),
             tail=TailGeometrySpec(
-                tail_kind="kite_tail",      # Exact Fig. 3A diamond/kite tail
-                span_m=0.218,               # Fig. 3A measured max span 218 mm at a=405 mm
-                chord_m=0.286,              # Fig. 3A measured length 286 mm (a=244..530 mm)
-                area_m2=0.0312,             # 0.5 * 0.218 * 0.286 = 0.0312 m^2
+                tail_kind="v_tail",         # Exact Fig. 3A + Movie S2 3D two-panel V-dihedral kite tail
+                span_m=0.2113,              # Fig. 3A measured horizontal projected span 211.3 mm
+                chord_m=0.3215,             # Fig. 3A measured centerline length 321.5 mm (widest at 186.7 mm)
+                area_m2=0.035507,           # Exact top-view projected area (3D surface area 0.0448 m^2)
                 tail_arm_m=0.244,           # Fig. 3A apex 244 mm aft of wing LE
                 incidence_deg=-2.0,
+                dihedral_deg=37.6,          # Movie S2 frames 160/162/166: 37.6 deg dihedral (104.7 deg V-angle)
+                tail_id="robofalcon_2",
             ),
-            nominal_frequency_hz=5.0,
-            frequency_bounds_hz=(3.0, 7.5),
-            alpha_bounds_deg=(-2.0, 18.0),
-            wing_inertia_kg_m2=0.0080,
-            inertial_elastic_recovery=0.55,
+            nominal_frequency_hz=3.5,
+            frequency_bounds_hz=(2.6, 7.5),
+            alpha_bounds_deg=(-3.0, 18.0),
+            wing_inertia_kg_m2=0.0038,      # Exact Fig. 8D: 2*(10g H + 15g R + 8g M) = 66 g, cycle-folded I_flap
+            inertial_elastic_recovery=0.70,
             chordwise_panels=5,
             spanwise_panels=20,             # 10 strips/half-span: 1 body + 4 inner arm + 5 outer Manus
-            steps_per_cycle=96,
+            steps_per_cycle=128,
             trim_cycles=3,
-            lesp_crit=0.220,                # Rounded 3D-printed airfoil LE support (RoboFalcon Fig. 3f)
+            lesp_crit=0.165,                # Thin carbon-rod Manus + polyester fabric leading edge
             motor=FirstOrderMotorSpec(
-                name="SunnySky X2216 KV1400 (N=24)",
+                name="SunnySky X2216 KV1400 (N=34)",
                 kv_rpm_per_v=1400.0,
                 resistance_ohm=0.045,
                 no_load_current_a=0.90,
                 bus_voltage_v=14.8,         # 4S LiPo
-                gear_ratio=24.0,
-                gear_efficiency=0.74,       # two-stage gear x conical-rocker FSF mechanism
+                gear_ratio=34.0,            # Sized for 7.5 Hz max frequency on 4S (15,300 rpm loaded)
+                gear_efficiency=0.78,       # CNC aluminum/metal two-stage gear + conical-rocker drive
                 esc_efficiency=0.94,
                 inductance_h=1.8e-5,
-                avionics_power_w=3.5,       # FC + GDW RS0708 servos
+                avionics_power_w=3.5,       # STM32 F765 FC + GDW RS0708 servos
                 battery_capacity_wh=16.3,   # 4S 1100 mAh
                 battery_usable_fraction=0.85,
                 mechanism_mode="crank_rocker",
+                rotor_inertia_kg_m2=8.5e-6, # X2216 outrunner bell + metal gearbox flywheel inertia
             ),
             published_cruise=PublishedPowerPoint(
                 airspeed_m_s=8.0,
                 power_w=None,
                 power_range_w=(65.0, 110.0),
                 provenance="design_envelope",
-                note="Cruise U=8 m/s (f~5-5.5 Hz); Fig. 6F reports self-takeoff peak power up to 400 W at 7 Hz",
+                note="Cruise U=8 m/s (Mini-sweep, f~3.5-4.5 Hz, 65-110 W); Fig. 6F Max-sweep takeoff up to 400 W at 7 Hz",
             ),
             extra_benchmarks={
                 "takeoff_check": {
-                    "airspeed_m_s": 5.5,    # self-takeoff climb transition at 7 Hz (Fig. 6F)
+                    "airspeed_m_s": 5.5,    # self-takeoff climb transition at 7 Hz (Fig. 6F, Max-sweep)
                     "frequency_hz": 7.0,
                     "alpha_deg": 8.0,
+                    "sweep_amplitude_scale": 1.0,
                     "published_peak_power_w": 400.0,
                 }
             },
@@ -344,8 +372,10 @@ def build_avian_aircraft_registry() -> dict[str, AvianAircraftSpec]:
             planform_id="npu_sparrow",
             airfoil_camber_id="goe225",     # GOE225 on inner 2 ribs, smoothly flattening outboard (Fig. 2)
             airfoil_camber_scale=0.30,
-            # Anchored to NPU-Sparrow Fig. 5 wind-tunnel net thrust (CT=+0.049 @ 10 deg, 8 Hz, 7 m/s)
-            cd0_body_and_profile=0.098,
+            # Fuselage + exposed linkage/servos + profile drag ref S (morphing tail drag added explicitly)
+            cd0_body_and_profile=0.118,
+            wing_sep_drag_k=0.88,           # ultra-thin polyurethane membrane + 2 mm carbon spar form drag
+            wing_incidence_deg=0.0,
             cruise_speed_m_s=7.0,
             flap_amplitude_half_deg=40.0,   # Phi = 80 deg peak-to-peak (Fig. 2)
             flap_dihedral_deg=4.0,
@@ -353,25 +383,26 @@ def build_avian_aircraft_registry() -> dict[str, AvianAircraftSpec]:
             flexibility=WingFlexibilitySpec(
                 enabled=True,
                 spar_ei_root_nm2=0.24,      # 2.0 mm carbon LE spar
-                torsion_gj_nm2=0.065,       # 5 carbon ribs + polyurethane film membrane
+                torsion_gj_nm2=0.0155,      # 2 inner GOE225 + 3 flat thin carbon ribs + polyurethane film
                 membrane_pretension_n_m=12.0,
                 membrane_eh_n_m=2600.0,
-                wing_areal_density_kg_m2=0.11,
-                structural_damping_ratio=0.16,
+                wing_areal_density_kg_m2=0.13,  # ~5.5 g total wings on 90 g micro ornithopter
+                structural_damping_ratio=0.18,
             ),
             tail=TailGeometrySpec(
                 tail_kind="morphing_fan_tail",
-                span_m=0.165,               # 5-feather morphing fan tail (30..107 deg, Fig. 2 & Fig. 8)
-                chord_m=0.125,
-                area_m2=0.0115,             # cruise fan state between 0.00813 (tucked) & 0.01775 (extended)
+                span_m=0.162,               # 5-feather morphing fan tail: 98.0 mm (30 deg) .. 229.8 mm (107 deg)
+                chord_m=0.1183,             # Exact Fig. 2a digitized root-to-tip length 118.3 mm
+                area_m2=0.0128,             # Fig. 6B cruise area at 7 m/s (lambda_t = 0.48 between 0.00813 & 0.01775)
                 tail_arm_m=0.135,           # Fig. 2a: total length 0.33 m
                 incidence_deg=-10.0,        # Exact Fig. 8 flight verification tail incidence -10 deg
+                tail_id="npu_sparrow",
             ),
             nominal_frequency_hz=8.0,
             frequency_bounds_hz=(4.5, 16.0),
-            alpha_bounds_deg=(-1.0, 26.0),
-            wing_inertia_kg_m2=2.2e-4,      # carbon-frame wings + crank-rocker pushrods
-            inertial_elastic_recovery=0.55,
+            alpha_bounds_deg=(0.0, 26.0),
+            wing_inertia_kg_m2=6.5e-5,      # Physical sum(m_p * y_p^2) for 5.5 g 0.45 m carbon-film wings
+            inertial_elastic_recovery=0.70,
             chordwise_panels=5,
             spanwise_panels=20,
             steps_per_cycle=64,
@@ -384,20 +415,21 @@ def build_avian_aircraft_registry() -> dict[str, AvianAircraftSpec]:
                 no_load_current_a=0.22,
                 bus_voltage_v=7.4,          # 2S LiPo
                 gear_ratio=22.0,
-                gear_efficiency=0.74,       # mini spur gearbox x crank-rocker linkage
+                gear_efficiency=0.78,       # precision micro spur gearbox + crank-rocker linkage
                 esc_efficiency=0.92,
                 inductance_h=1.5e-5,
-                avionics_power_w=0.95,
+                avionics_power_w=0.80,
                 battery_capacity_wh=3.33,   # 2S 450 mAh
                 battery_usable_fraction=0.85,
                 mechanism_mode="crank_rocker",
+                rotor_inertia_kg_m2=8.0e-7, # micro BLDC rotor + pinion flywheel inertia
             ),
             published_cruise=PublishedPowerPoint(
                 airspeed_m_s=7.0,
                 power_w=8.285,
                 power_std_w=0.423,
                 provenance="direct_measured",
-                note="Exact Nature Communications Source Data Fig. 6A (morphing tail): 8.285 +/- 0.423 W at 7.0 m/s",
+                note="Exact Nature Communications Source Data Fig. 6A (morphing tail): 8.285 +/- 0.423 W at 7.0 m/s, Fig. 6B AoA ~ 11.4 deg",
             ),
             extra_benchmarks={
                 # Exact Fig. 6A Source Data curve. Above AoA=13 deg (U<=5.4 m/s), the extended
@@ -430,7 +462,8 @@ def build_avian_aircraft_registry() -> dict[str, AvianAircraftSpec]:
             planform_id="dove_2018",
             airfoil_camber_id="e378",       # Exact Fig. 9 E378 semi-convex ribs + Mylar film
             airfoil_camber_scale=0.30,
-            cd0_body_and_profile=0.098,
+            cd0_body_and_profile=0.092,
+            wing_sep_drag_k=0.35,
             cruise_speed_m_s=9.5,           # cruise envelope 8-12 m/s
             flap_amplitude_half_deg=27.0,   # Phi ~ 54 deg
             flap_dihedral_deg=4.0,
@@ -439,10 +472,10 @@ def build_avian_aircraft_registry() -> dict[str, AvianAircraftSpec]:
                 enabled=True,
                 # Calibrated to Fig. 9 published wingtip deformation (+15 mm down / -21 mm up)
                 spar_ei_root_nm2=0.36,      # carbon-fiber LE spar (7 g single wing)
-                torsion_gj_nm2=0.065,       # carbon ribs + tear-resistant Mylar membrane
+                torsion_gj_nm2=0.042,       # carbon ribs + tear-resistant Mylar membrane
                 membrane_pretension_n_m=14.0,
                 membrane_eh_n_m=3200.0,
-                wing_areal_density_kg_m2=0.14,
+                wing_areal_density_kg_m2=0.20,  # Yang 2018: 7 g/wing = 14 g total
                 structural_damping_ratio=0.16,
             ),
             tail=TailGeometrySpec(
@@ -457,8 +490,8 @@ def build_avian_aircraft_registry() -> dict[str, AvianAircraftSpec]:
             nominal_frequency_hz=10.5,      # 8-12 Hz
             frequency_bounds_hz=(8.0, 13.0),
             alpha_bounds_deg=(2.0, 18.0),
-            wing_inertia_kg_m2=7.5e-4,      # carbon-framed wings + crank-rocker arms
-            inertial_elastic_recovery=0.55,
+            wing_inertia_kg_m2=2.2e-4,      # Physical I_flap for 14 g 0.50 m carbon-Mylar wings
+            inertial_elastic_recovery=0.70,
             chordwise_panels=5,
             spanwise_panels=20,
             steps_per_cycle=80,
@@ -471,13 +504,14 @@ def build_avian_aircraft_registry() -> dict[str, AvianAircraftSpec]:
                 no_load_current_a=0.35,
                 bus_voltage_v=11.1,         # 3S LiPo
                 gear_ratio=32.0,
-                gear_efficiency=0.72,       # 2-stage gear x crank-rocker linkage
+                gear_efficiency=0.76,       # 2-stage gear x crank-rocker linkage
                 esc_efficiency=0.93,
                 inductance_h=1.8e-5,
                 avionics_power_w=1.2,
                 battery_capacity_wh=11.1,   # 3S 1000 mAh
                 battery_usable_fraction=0.85,
                 mechanism_mode="crank_rocker",
+                rotor_inertia_kg_m2=2.0e-6, # 1806 outrunner + 2-stage spur inertia
             ),
             published_cruise=PublishedPowerPoint(
                 airspeed_m_s=9.5,
@@ -505,7 +539,8 @@ def build_avian_aircraft_registry() -> dict[str, AvianAircraftSpec]:
             planform_id="dove_highspeed_2024",
             airfoil_camber_id="e378",
             airfoil_camber_scale=0.28,
-            cd0_body_and_profile=0.095,
+            cd0_body_and_profile=0.110,
+            wing_sep_drag_k=0.72,
             cruise_speed_m_s=13.3,          # published high-speed flight 13.3 m/s
             flap_amplitude_half_deg=27.0,
             flap_dihedral_deg=3.0,
@@ -513,26 +548,27 @@ def build_avian_aircraft_registry() -> dict[str, AvianAircraftSpec]:
             flexibility=WingFlexibilitySpec(
                 enabled=True,
                 spar_ei_root_nm2=0.95,      # reinforced carbon LE spar for 60 cm 15 Hz flight
-                torsion_gj_nm2=0.22,        # stiffer carbon-rib layup for 14.5-15 Hz driven system
+                torsion_gj_nm2=0.16,        # stiffer carbon-rib layup for 14.5-15 Hz driven system
                 membrane_pretension_n_m=20.0,
                 membrane_eh_n_m=4200.0,
-                wing_areal_density_kg_m2=0.16,
-                structural_damping_ratio=0.14,
+                wing_areal_density_kg_m2=0.22,
+                structural_damping_ratio=0.15,
             ),
             tail=TailGeometrySpec(
-                tail_kind="pigeon_tail",
-                span_m=0.170,
-                chord_m=0.110,
-                area_m2=0.0130,
+                tail_kind="pigeon_tail",    # Exact Liang 2020 Fig. 5 (180 mm) + Xue 2024 Fig. 3/14a V-fin (66.5 mm)
+                span_m=0.180,               # User-specified exact horizontal tail full span 180.0 mm
+                chord_m=0.0802,             # Exact digitized center chord 80.2 mm (hinge 53.86 mm, flap 26.6 mm)
+                area_m2=0.01105,            # Exact digitized planform area
                 tail_arm_m=0.230,
-                vertical_fin_height_m=0.080,
+                vertical_fin_height_m=0.06653,  # Exact Fig. 14a exposed fin height 66.53 mm
                 incidence_deg=-1.5,
+                tail_id="dove_highspeed_2024",
             ),
             nominal_frequency_hz=14.5,      # Table 9: 14.5-14.9 Hz flight spectrum
             frequency_bounds_hz=(9.5, 17.0),
             alpha_bounds_deg=(0.5, 14.0),
-            wing_inertia_kg_m2=1.4e-3,      # 60 cm reinforced high-speed carbon wing + upgraded rocker
-            inertial_elastic_recovery=0.55,
+            wing_inertia_kg_m2=5.5e-4,      # Physical I_flap for 24 g 60 cm reinforced high-speed wings
+            inertial_elastic_recovery=0.70,
             chordwise_panels=5,
             spanwise_panels=20,
             steps_per_cycle=80,
@@ -545,13 +581,14 @@ def build_avian_aircraft_registry() -> dict[str, AvianAircraftSpec]:
                 no_load_current_a=0.45,
                 bus_voltage_v=11.1,
                 gear_ratio=22.0,
-                gear_efficiency=0.75,       # upgraded bearing/rocking-arm drive
+                gear_efficiency=0.78,       # upgraded bearing/rocking-arm drive
                 esc_efficiency=0.94,
                 inductance_h=1.6e-5,
                 avionics_power_w=1.5,
                 battery_capacity_wh=11.1,
                 battery_usable_fraction=0.85,
                 mechanism_mode="crank_rocker",
+                rotor_inertia_kg_m2=2.8e-6, # high-speed BLDC rotor + bearing gearbox flywheel inertia
             ),
             published_cruise=PublishedPowerPoint(
                 airspeed_m_s=13.3,

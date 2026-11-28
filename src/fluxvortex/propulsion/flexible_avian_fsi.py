@@ -35,6 +35,7 @@ import torch
 from fluxvortex.cases.avian_wing_geometry_data import (
     AIRFOIL_CAMBER_PROFILES,
     DIGITIZED_PLANFORMS,
+    DIGITIZED_TAILS,
     ROBOFALCON2_EQS1,
 )
 from fluxvortex.kinematics.frames import SurfaceFrame
@@ -146,6 +147,7 @@ class FlexibleArticulatedWingKinematics:
         span_m: float,
         area_m2: float,
         alpha_deg: float,
+        wing_incidence_deg: float = 0.0,
         taper_ratio: float = 0.60,
         quarter_chord_sweep_deg: float = 4.0,
         camber_zero_lift_deg: float = 2.0,
@@ -158,6 +160,7 @@ class FlexibleArticulatedWingKinematics:
         omega_rad_s: float = 0.0,
         start_ramp_s: float = 0.0,
         fsf: ArticulatedFSFSpec | None = None,
+        sweep_amplitude_scale_override: float | None = None,
         prescribed_twist_tip_deg: float = 0.0,
         chordwise_panels: int = 5,
         spanwise_panels: int = 20,
@@ -189,6 +192,11 @@ class FlexibleArticulatedWingKinematics:
             self._fsf_mode = "none"
         self._wrist_eta = float(fsf.wrist_eta) if (self._fsf_enabled and fsf is not None) else 0.40
         self._wrist_tilt_rad = math.radians(float(getattr(fsf, "wrist_tilt_deg", 0.0))) if fsf is not None else 0.0
+        self._sweep_scale = (
+            float(sweep_amplitude_scale_override)
+            if sweep_amplitude_scale_override is not None
+            else (float(getattr(fsf, "sweep_amplitude_scale", 1.0)) if fsf is not None else 1.0)
+        )
 
         y0_np, xle_np, chord_np = build_planform_distribution(
             span_m=span_m,
@@ -293,7 +301,9 @@ class FlexibleArticulatedWingKinematics:
             self._u_out_t = torch.tensor(u_out_np, device=self._device, dtype=dtype).reshape(1, ns + 1)
             self._is_outer_rf2_t = torch.tensor(idx_rel > self._j_wrist_half, device=self._device).reshape(1, ns + 1)
 
-        self._alpha_geom = math.radians(float(alpha_deg))
+        self._alpha_body = math.radians(float(alpha_deg))
+        self._wing_incidence = math.radians(float(wing_incidence_deg))
+        self._alpha_geom = self._alpha_body + self._wing_incidence
         self._alpha = self._alpha_geom
         self._phi0 = math.radians(float(flap_dihedral_deg))
         self._phi1 = math.radians(float(flap_amplitude_half_deg))
@@ -367,10 +377,16 @@ class FlexibleArticulatedWingKinematics:
         gamma_raw, _, _ = rf2.eval_fourier_with_derivs(rf2.manus_gamma_deg, phase, self._omega)
 
         psi_init = math.radians(5.60)  # Fig. 3A bench unfolded reference offset
+        psi_min = math.radians(3.50)   # Fig. 3J Mini-amplitude baseline (~3.5 deg)
+        # Reconfigurable sweep decoupler (Science Advances Fig. 3J):
+        # sweep_scale = 1.0 -> Max amplitude (3..23.6 deg, bird-style self-takeoff)
+        # sweep_scale ~ 0.12 -> Mini amplitude (3..5.5 deg, level cruise)
+        psi_scaled = psi_min + self._sweep_scale * (psi_raw - psi_min)
         gamma_min = math.radians(rf2.gamma_min_deg)
         gamma_max = math.radians(rf2.gamma_max_deg)
 
-        psi = psi_init + r * (psi_raw - psi_init)
+        psi_ref = psi_min + self._sweep_scale * (psi_init - psi_min)
+        psi = psi_ref + r * (psi_scaled - psi_ref)
         gamma = gamma_min + r * (gamma_raw - gamma_min)
         alpha_eq = r * alpha_raw
         beta_eq = math.radians(10.20) + r * (beta_raw - math.radians(10.20))
@@ -832,6 +848,18 @@ def build_wing_structural_model(
     )
 
 
+def compute_wing_flapping_inertia(
+    kin: FlexibleArticulatedWingKinematics,
+    flex: WingFlexibilitySpec,
+) -> float:
+    """Compute physical flapping moment of inertia I_flap = sum(m_p * y_p^2) of both wings [kg*m^2]."""
+
+    fr0 = kin.evaluate(0.0)
+    panel_mass = float(flex.wing_areal_density_kg_m2) * fr0.areas
+    y_p = fr0.collocation_I[:, 1]
+    return float(torch.sum(panel_mass * (y_p ** 2)).item())
+
+
 class TwoWayNewmarkAitkenFSI:
     """Added-mass-preconditioned implicit Newmark-beta + Aitken 2-way FSI integrator."""
 
@@ -841,7 +869,7 @@ class TwoWayNewmarkAitkenFSI:
         struct: StructuralModalMatrices,
         *,
         dt: float,
-        q_limits: tuple[float, float, float] = (0.24, math.radians(28.0), 0.12),
+        q_limits: tuple[float, float, float] = (0.24, math.radians(45.0), 0.12),
     ) -> None:
         self.kin = kin
         self.struct = struct
@@ -887,8 +915,9 @@ class TwoWayNewmarkAitkenFSI:
 
         q_k = self.q.copy()
         k_b_nl = 12.0 * K[0, 0]
-        k_th_nl = 3.0 * K[1, 1]
-        for _ in range(6):
+        k_th_nl = 2.0 * K[1, 1]
+        max_dq = 0.5 * self.q_limits
+        for _ in range(8):
             qdd_k = c0 * (q_k - q_pred)
             qd_k = qd_pred + c1 * (q_k - q_pred)
             f_nl = np.array(
@@ -896,18 +925,44 @@ class TwoWayNewmarkAitkenFSI:
                 dtype=np.float64,
             )
             res = M_tot @ qdd_k + C @ qd_k + K @ q_k + f_nl - rhs_eff
-            if float(np.linalg.norm(res)) < 1.0e-12:
+            if not np.all(np.isfinite(res)) or float(np.linalg.norm(res)) < 1.0e-12:
                 break
             K_eff = c0 * M_tot + c1 * C + K
             K_eff[0, 0] += 3.0 * k_b_nl * (q_k[0] ** 2)
             K_eff[1, 1] += 3.0 * k_th_nl * (q_k[1] ** 2)
             K_eff[2, 2] += 3.0 * k_nl * (q_k[2] ** 2)
-            dq = -np.linalg.solve(K_eff, res)
+            try:
+                dq = -np.linalg.solve(K_eff, res)
+            except np.linalg.LinAlgError:
+                break
+            if not np.all(np.isfinite(dq)):
+                break
+            dq = np.clip(dq, -max_dq, max_dq)
             q_k = np.clip(q_k + dq, -self.q_limits, self.q_limits)
 
         qdd_k = c0 * (q_k - q_pred)
         qd_k = qd_pred + c1 * (q_k - q_pred)
         return q_k, qd_k, qdd_k
+
+    @staticmethod
+    def _compute_viscous_panel_forces(
+        frame: SurfaceFrame,
+        v_inf_t: torch.Tensor,
+        rho: float,
+        cd0_wing: float,
+        sep_drag_k: float = 0.0,
+    ) -> torch.Tensor:
+        """Compute local panel viscous + thin-membrane separation form drag (Hoerner/DeLaurier)."""
+
+        v_rel = v_inf_t[None, :] - frame.collocation_velocity_I
+        v_rel_mag = torch.linalg.vector_norm(v_rel, dim=1, keepdim=True)
+        if sep_drag_k > 0.0:
+            v_n = torch.sum(v_rel * frame.normals_I, dim=1, keepdim=True)
+            sin2_a = torch.clamp((v_n * v_n) / torch.clamp(v_rel_mag * v_rel_mag, min=1.0e-12), 0.0, 1.0)
+            cd_loc = float(cd0_wing) + float(sep_drag_k) * sin2_a
+        else:
+            cd_loc = float(cd0_wing)
+        return 0.5 * rho * cd_loc * frame.areas[:, None] * v_rel_mag * v_rel
 
     def step_coupled(
         self,
@@ -918,6 +973,7 @@ class TwoWayNewmarkAitkenFSI:
         v_inf_t: torch.Tensor,
         rho: float,
         cd0_wing: float,
+        sep_drag_k: float = 0.0,
         max_subiters: int = 4,
         tol: float = 1.0e-3,
     ) -> tuple[Any, SurfaceFrame, torch.Tensor, torch.Tensor, torch.Tensor, int]:
@@ -952,13 +1008,13 @@ class TwoWayNewmarkAitkenFSI:
             proposal = stepper.propose(owner, (frame,), dt)
 
             panel_f = proposal.load.panel_forces
-            v_rel = v_inf_t[None, :] - frame.collocation_velocity_I
-            v_rel_mag = torch.linalg.vector_norm(v_rel, dim=1, keepdim=True)
-            f_visc = 0.5 * rho * cd0_wing * frame.areas[:, None] * v_rel_mag * v_rel
+            f_visc = self._compute_viscous_panel_forces(frame, v_inf_t, rho, cd0_wing, sep_drag_k)
             f_total = panel_f + f_visc
 
             Q_ext = self._project_generalized_forces(jacs, a_rigid, f_total)
             q_struct, qd_struct, qdd_struct = self._solve_newmark_struct(Q_ext, qdd_cur)
+            if not np.all(np.isfinite(q_struct)):
+                q_struct = q_cur.copy()
 
             r_vec = q_struct - q_cur
             err = float(np.max(np.abs(r_vec) / np.maximum(self.q_limits, 1e-6)))
@@ -970,9 +1026,7 @@ class TwoWayNewmarkAitkenFSI:
                     pos, vel, _, _ = self.kin.positions_velocities_and_jacobians(t_now, q_new, qd_new)
                     frame = self.kin.build_surface_frame(pos, vel)
                     proposal = stepper.propose(owner, (frame,), dt)
-                    v_rel = v_inf_t[None, :] - frame.collocation_velocity_I
-                    v_rel_mag = torch.linalg.vector_norm(v_rel, dim=1, keepdim=True)
-                    f_visc = 0.5 * rho * cd0_wing * frame.areas[:, None] * v_rel_mag * v_rel
+                    f_visc = self._compute_viscous_panel_forces(frame, v_inf_t, rho, cd0_wing, sep_drag_k)
                 break
 
             if prev_r is not None:
@@ -980,7 +1034,7 @@ class TwoWayNewmarkAitkenFSI:
                 denom = float(np.dot(dr, dr))
                 if denom > 1.0e-18:
                     omega_aitken = -omega_aitken * float(np.dot(prev_r, dr)) / denom
-                    omega_aitken = float(np.clip(omega_aitken, 0.25, 0.85))
+                    omega_aitken = float(np.clip(omega_aitken, 0.20, 0.80))
             prev_r = r_vec.copy()
             q_cur = np.clip(q_cur + omega_aitken * r_vec, -self.q_limits, self.q_limits)
 
@@ -1004,17 +1058,22 @@ def build_tail_geometry_and_aero(
     rho: float,
     wing_cl_mean: float = 0.8,
     wing_ar: float = 6.0,
+    morph_spread_fraction: float | None = None,
 ) -> dict[str, Any]:
-    """Build 3D tail mesh quads (in inertial frame pitched by alpha) and compute tail L/D/M."""
+    """Build exact 3D tail mesh quads (including 3D V-dihedral & digitized V-fins) and compute L/D/M."""
 
     if tail is None or tail.tail_kind == "none" or tail.area_m2 <= 0.0:
         return {
             "h_quads": np.zeros((0, 4, 3), dtype=np.float64),
             "v_quads": np.zeros((0, 4, 3), dtype=np.float64),
+            "v_poly": np.zeros((0, 3), dtype=np.float64),
             "boom_xyz": np.zeros((0, 3), dtype=np.float64),
             "lift_n": 0.0,
             "drag_n": 0.0,
             "moment_y_nm": 0.0,
+            "alpha_tail_deg": 0.0,
+            "area_m2": 0.0,
+            "dihedral_deg": 0.0,
         }
 
     c_a = math.cos(math.radians(alpha_deg))
@@ -1028,70 +1087,140 @@ def build_tail_geometry_and_aero(
         return out
 
     x0 = float(tail.tail_arm_m)
+    inc = math.radians(float(tail.incidence_deg))
+    tail_id = getattr(tail, "tail_id", None)
+    dig = DIGITIZED_TAILS.get(tail_id) if tail_id else None
+    dihedral_deg = float(getattr(tail, "dihedral_deg", 0.0))
+    if dig is not None and abs(dihedral_deg) < 1e-6:
+        dihedral_deg = float(dig.dihedral_deg)
+    dihedral_rad = math.radians(dihedral_deg)
+
+    # Determine active horizontal planform & area (including NPU-Sparrow speed-coupled morphing)
+    area_proj = float(tail.area_m2)
     bt = float(tail.span_m)
     ct = float(tail.chord_m)
     ct_tip = float(tail.tip_chord_m) if tail.tip_chord_m is not None else ct
-    inc = math.radians(float(tail.incidence_deg))
 
-    ny = 6
-    ys = np.linspace(-0.5 * bt, 0.5 * bt, ny + 1)
-    abs_eta_t = np.abs(ys) / max(0.5 * bt, 1.0e-6)
-
-    if tail.tail_kind == "kite_tail":
-        # RoboFalcon 2.0 Fig. 3A diamond/kite tail: apex at x0, max span at x0 + 0.56*ct, rear tip at x0 + ct
-        le_x = x0 + 0.56 * ct * abs_eta_t
-        te_x = x0 + ct - 0.44 * ct * abs_eta_t
+    if dig is not None and dig.morph_tucked_span_m is not None and dig.morph_extended_span_m is not None:
+        # NPU-Sparrow exact 5-feather morphing fan tail (Cao 2026 Fig. 2a/2b & Fig. 6B)
+        if morph_spread_fraction is None:
+            # Speed-coupled cruise law from Fig. 6B Source Data:
+            # U <= 4.5 m/s -> 1.0 (extended 107 deg), U = 7.0 m/s -> 0.48, U >= 13.0 m/s -> 0.0 (tucked 30 deg)
+            lam = float(np.clip((13.0 - airspeed_m_s) / (13.0 - 4.5), 0.0, 1.0)) ** 1.25
+        else:
+            lam = float(np.clip(morph_spread_fraction, 0.0, 1.0))
+        bt = dig.morph_tucked_span_m + lam * (dig.morph_extended_span_m - dig.morph_tucked_span_m)
+        area_proj = float(dig.morph_tucked_area_m2) + lam * (
+            float(dig.morph_extended_area_m2) - float(dig.morph_tucked_area_m2)
+        )
+        ct = float(dig.morph_length_m)
+        half_ang = math.radians(0.5 * (30.0 + lam * (107.0 - 30.0)))
+        ny_half = 5
+        ang_s = np.linspace(-half_ang, half_ang, 2 * ny_half + 1)
+        r_root = 0.014
+        r_tip = ct
+        y_le = r_root * np.sin(ang_s)
+        le_x = x0 + r_root * (np.cos(ang_s) - 1.0) + 0.005 * np.abs(ang_s)
+        y_te = r_tip * np.sin(ang_s)
+        te_x = x0 + r_tip * np.cos(ang_s)
+        z_le = np.abs(y_le) * math.tan(dihedral_rad)
+        z_te = np.abs(y_te) * math.tan(dihedral_rad) - (te_x - le_x) * math.sin(inc)
+    elif dig is not None:
+        s_tab = np.asarray(dig.h_s_m, dtype=np.float64)
+        le_tab = np.asarray(dig.h_a_le_m, dtype=np.float64)
+        te_tab = np.asarray(dig.h_a_te_m, dtype=np.float64)
+        bt = 2.0 * float(s_tab[-1])
+        ct = float(te_tab[0] - le_tab[0])
+        area_proj = float(dig.projected_area_m2)
+        # Mirror symmetric half-span table to full span [-s_max, ..., 0, ..., +s_max]
+        ys = np.concatenate([-s_tab[:0:-1], s_tab])
+        le_x = x0 + np.concatenate([le_tab[:0:-1], le_tab])
+        te_x = x0 + np.concatenate([te_tab[:0:-1], te_tab])
         y_le = ys
         y_te = ys
-    elif tail.tail_kind in ("fan_tail", "morphing_fan_tail", "pigeon_tail"):
-        # Avian fan spread tail: narrow apex at x0 flaring to span bt at x0 + ct
-        le_x = x0 + 0.28 * ct * abs_eta_t
-        te_x = x0 + ct * (1.0 - 0.12 * (abs_eta_t ** 2))
-        y_le = 0.22 * ys
-        y_te = ys
+        z_base = np.abs(ys) * math.tan(dihedral_rad)
+        z_le = z_base
+        z_te = z_base - (te_x - le_x) * math.sin(inc)
     else:
-        # Cloud Owl Section 2.3 inverted-T trapezoidal horizontal stabilizer (c_in=350 mm, c_out=250 mm)
-        le_x = x0 + 0.35 * (ct - ct_tip) * abs_eta_t
-        te_x = le_x + (ct * (1.0 - abs_eta_t) + ct_tip * abs_eta_t)
-        y_le = ys
-        y_te = ys
+        ny = 6
+        ys = np.linspace(-0.5 * bt, 0.5 * bt, ny + 1)
+        abs_eta_t = np.abs(ys) / max(0.5 * bt, 1.0e-6)
+        if tail.tail_kind == "kite_tail":
+            le_x = x0 + 0.58 * ct * abs_eta_t
+            te_x = x0 + ct - 0.42 * ct * abs_eta_t
+            y_le, y_te = ys, ys
+        elif tail.tail_kind in ("fan_tail", "morphing_fan_tail", "pigeon_tail"):
+            le_x = x0 + 0.28 * ct * abs_eta_t
+            te_x = x0 + ct * (1.0 - 0.12 * (abs_eta_t ** 2))
+            y_le, y_te = 0.22 * ys, ys
+        else:
+            le_x = x0 + (ct - ct_tip) * abs_eta_t
+            te_x = np.full_like(ys, x0 + ct)
+            y_le, y_te = ys, ys
+        z_base = np.abs(ys) * math.tan(dihedral_rad)
+        z_le = z_base
+        z_te = z_base - (te_x - le_x) * math.sin(inc)
 
-    z_le = np.zeros_like(ys)
-    z_te = -(te_x - le_x) * math.sin(inc)
     p_le = np.stack([le_x, y_le, z_le], axis=-1)
     p_te = np.stack([te_x, y_te, z_te], axis=-1)
     h_quads = np.stack([p_le[:-1], p_le[1:], p_te[1:], p_te[:-1]], axis=1)
     h_quads = _rot_y(h_quads)
 
     v_quads = np.zeros((0, 4, 3), dtype=np.float64)
-    if tail.vertical_fin_height_m > 0.0:
+    v_poly = np.zeros((0, 3), dtype=np.float64)
+    vfin_area = 0.0
+    if dig is not None and len(dig.vfin_az_m) >= 3:
+        # Exact digitized side-view vertical fin polygon (Cloud Owl 13-pt / High-Speed Dove 17-pt)
+        pts_az = np.asarray(dig.vfin_az_m, dtype=np.float64)
+        # Align fin trailing root with horizontal tail aft zone
+        a_shift = x0 + (ct - float(np.max(pts_az[:, 0]))) * 0.85 if tail_id == "cloud_owl" else x0 + 0.10 * ct
+        vp = np.column_stack([a_shift + pts_az[:, 0], np.zeros(len(pts_az)), pts_az[:, 1]])
+        v_poly = _rot_y(vp)
+        # Fan-triangulate/quad from centroid for Poly3DCollection compatibility
+        ctr = np.mean(vp, axis=0)
+        q_list = []
+        for idx_p in range(len(vp)):
+            p0 = vp[idx_p]
+            p1 = vp[(idx_p + 1) % len(vp)]
+            q_list.append([ctr, p0, p1, ctr])
+        v_quads = _rot_y(np.asarray(q_list, dtype=np.float64))
+        vfin_area = float(dig.vfin_area_m2)
+    elif tail.vertical_fin_height_m > 0.0:
         hv = float(tail.vertical_fin_height_m)
-        vq = np.array(
-            [[[x0, 0.0, 0.0], [x0 + ct, 0.0, 0.0], [x0 + ct, 0.0, hv], [x0 + 0.35 * ct, 0.0, hv]]],
-            dtype=np.float64,
-        )
-        v_quads = _rot_y(vq)
+        vp = np.array([[x0, 0.0, 0.0], [x0 + ct, 0.0, 0.0], [x0 + ct, 0.0, hv], [x0 + 0.35 * ct, 0.0, hv]], dtype=np.float64)
+        v_poly = _rot_y(vp)
+        v_quads = _rot_y(vp[None, :, :])
+        vfin_area = 0.82 * ct * hv
 
-    boom = _rot_y(np.array([[-0.08 * x0, 0.0, 0.0], [x0 + 0.85 * ct, 0.0, 0.0]], dtype=np.float64))
+    boom = _rot_y(np.array([[-0.08 * x0, 0.0, 0.0], [x0 + 0.92 * ct, 0.0, 0.0]], dtype=np.float64))
 
+    # Aerodynamics: accounts for 3D V-dihedral projection cos^2(Gamma_v) and vertical fin wetted drag
     q_dyn = 0.5 * rho * airspeed_m_s * airspeed_m_s
-    ar_t = max((bt * bt) / max(tail.area_m2, 1e-6), 0.5)
-    cl_alpha_t = 2.0 * math.pi * ar_t / (ar_t + 2.0)
+    cos_d = math.cos(dihedral_rad)
+    area_wetted_h = area_proj / max(cos_d, 0.35)
+    ar_t = max((bt * bt) / max(area_proj, 1e-6), 0.5)
+    # V-tail effective lift slope in pitch scales by cos^2(dihedral) (Purser & Campbell / NACA TR-823)
+    cl_alpha_t = (2.0 * math.pi * ar_t / (ar_t + 2.0)) * (cos_d * cos_d)
     downwash_rad = 2.0 * max(wing_cl_mean, 0.0) / (math.pi * max(wing_ar, 1.5))
     alpha_t = math.radians(alpha_deg + tail.incidence_deg) - 0.65 * downwash_rad
-    cl_t = float(np.clip(cl_alpha_t * alpha_t, -0.8, 0.9))
-    cd_t = 0.025 + (cl_t * cl_t) / (math.pi * ar_t * 0.80)
-    lift_t = q_dyn * tail.area_m2 * cl_t
-    drag_t = q_dyn * tail.area_m2 * cd_t
+    cl_t = float(np.clip(cl_alpha_t * alpha_t, -0.85, 0.95))
+    cd_h_ind = (cl_t * cl_t) / (math.pi * ar_t * 0.80)
+    cd0_tail = 0.024
+    lift_t = q_dyn * area_proj * cl_t
+    drag_t = q_dyn * (area_wetted_h * cd0_tail + area_proj * cd_h_ind + vfin_area * 0.020)
     moment_y = -lift_t * (x0 + 0.35 * ct)
 
     return {
         "h_quads": h_quads,
         "v_quads": v_quads,
+        "v_poly": v_poly,
         "boom_xyz": boom,
         "lift_n": lift_t,
         "drag_n": drag_t,
         "moment_y_nm": moment_y,
+        "alpha_tail_deg": math.degrees(alpha_t),
+        "area_m2": area_proj,
+        "dihedral_deg": dihedral_deg,
     }
 
 
@@ -1102,4 +1231,5 @@ __all__ = [
     "build_planform_distribution",
     "build_tail_geometry_and_aero",
     "build_wing_structural_model",
+    "compute_wing_flapping_inertia",
 ]
