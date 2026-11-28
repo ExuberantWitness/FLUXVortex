@@ -1,0 +1,128 @@
+\begin{thebibliography}{21}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Meng et~al.(2023)Meng, Song, Xuan, and Yang]{meng2023cloudowl}
+Long Meng, Bifeng Song, Jianlin Xuan, and Wenqing Yang.
+\newblock Design and verification of a large-scaled flapping-wing aircraft named ``{Cloud Owl}''.
+\newblock \emph{Applied Sciences}, 13\penalty0 (9):\penalty0 5667, 2023.
+\newblock \doi{10.3390/app13095667}.
+
+\bibitem[Chen et~al.(2025)Chen, Song, Wang, Xue, and Liu]{chen2025robofalcon2}
+Ang Chen, Bifeng Song, Zhiwei Wang, Dong Xue, and Kuan Liu.
+\newblock Flapping-wing robot achieves bird-style self-takeoff by adopting reconfigurable mechanisms.
+\newblock \emph{Science Advances}, 11:\penalty0 eadx0465, 2025.
+\newblock \doi{10.1126/sciadv.adx0465}.
+
+\bibitem[Cao et~al.(2026)Cao, Song, Chen, and Ma]{cao2026npusparrow}
+Chengyu Cao, Bifeng Song, Ang Chen, and Jian Ma.
+\newblock Wing-tail coordination balances efficient cruising and maneuvering flight in an avian-inspired flapping robot.
+\newblock \emph{Nature Communications}, 17, 2026.
+\newblock \doi{10.1038/s41467-026-78005-x}.
+
+\bibitem[Yang et~al.(2018)Yang, Wang, and Song]{yang2018dove}
+Wenqing Yang, Liguang Wang, and Bifeng Song.
+\newblock Dove: A biomimetic flapping-wing micro air vehicle.
+\newblock \emph{International Journal of Micro Air Vehicles}, 10\penalty0 (1):\penalty0 70--84, 2018.
+\newblock \doi{10.1177/1756829317734837}.
+
+\bibitem[Xue et~al.(2024)Xue, Li, and Liu]{xue2024highspeeddove}
+Dong Xue, Jin Li, and Kuan Liu.
+\newblock Research on improvement methods for driven system of bio-inspired aircraft to increase flight speed.
+\newblock \emph{Drones}, 8\penalty0 (4):\penalty0 133, 2024.
+\newblock \doi{10.3390/drones8040133}.
+
+\bibitem[Shin et~al.(2024)Shin, Hoang, Stewart, and Floreano]{shin2024raven}
+Won~Dong Shin, Hoang-Vu Hoang, William Stewart, and Dario Floreano.
+\newblock Fast ground-to-air transition with avian-inspired multifunctional legs.
+\newblock \emph{Nature}, 636:\penalty0 86--91, 2024.
+\newblock \doi{10.1038/s41586-024-08228-9}.
+\newblock Also available as arXiv:2412.02389.
+
+\bibitem[Wuest et~al.(2024{\natexlab{a}})Wuest, Ajanic, and Floreano]{wuest2024morphing}
+Valentin Wuest, Enrico Ajanic, and Dario Floreano.
+\newblock Adaptive morphing of wing and tail for stable, resilient, and energy-efficient flight of avian-inspired drones.
+\newblock \emph{npj Robotics}, 2:\penalty0 18, 2024{\natexlab{a}}.
+\newblock \doi{10.1038/s44182-024-00015-y}.
+
+\bibitem[Wuest et~al.(2024{\natexlab{b}})Wuest, Floreano, et~al.]{wuest2024perching}
+Valentin Wuest, Dario Floreano, et~al.
+\newblock Agile perching maneuvers in birds and morphing-wing drones.
+\newblock \emph{Nature Communications}, 15:\penalty0 8684, 2024{\natexlab{b}}.
+\newblock \doi{10.1038/s41467-024-52369-4}.
+
+\bibitem[Drela(1989)]{drela1989xfoil}
+Mark Drela.
+\newblock {XFOIL}: An analysis and design system for low {Reynolds} number airfoils.
+\newblock In \emph{Low Reynolds Number Aerodynamics}, volume~54 of \emph{Lecture Notes in Engineering}, pages 1--12. Springer, 1989.
+
+\bibitem[Deperrois(2009)]{deperrois2009xflr5}
+Andr{\'e} Deperrois.
+\newblock {XFLR5}: Analysis tool for airfoils, wings and planes operating at low {Reynolds} numbers.
+\newblock \url{https://www.xflr5.tech/}, 2009.
+
+\bibitem[Ramesh et~al.(2014)Ramesh, Gopalarathnam, Granlund, Ol, and Edwards]{ramesh2014lesp}
+Kiran Ramesh, Ashok Gopalarathnam, Kenneth Granlund, Michael~V. Ol, and Jack~R. Edwards.
+\newblock Discrete-vortex method with novel shedding criterion for unsteady aerofoil flows with intermittent leading-edge vortex shedding.
+\newblock \emph{Journal of Fluid Mechanics}, 751:\penalty0 500--538, 2014.
+\newblock \doi{10.1017/jfm.2014.297}.
+
+\bibitem[Hirato et~al.(2019)Hirato, Shen, Gopalarathnam, and Edwards]{hirato2019lev}
+Yoshikazu Hirato, Mao Shen, Ashok Gopalarathnam, and Jack~R. Edwards.
+\newblock Vortex-sheet representation of leading-edge vortex shedding from finite wings.
+\newblock \emph{Journal of Aircraft}, 56\penalty0 (4):\penalty0 1626--1640, 2019.
+\newblock \doi{10.2514/1.C035124}.
+
+\bibitem[Rojratsirikul et~al.(2011)Rojratsirikul, Genc, Wang, and Gursul]{rojratsirikul2011jfs}
+Pisit Rojratsirikul, Mustafa~S. Genc, Zhijin Wang, and Ismet Gursul.
+\newblock Flow-induced vibrations of low aspect ratio rectangular membrane wings.
+\newblock \emph{Journal of Fluids and Structures}, 27\penalty0 (8):\penalty0 1296--1309, 2011.
+\newblock \doi{10.1016/j.jfluidstructs.2011.06.007}.
+
+\bibitem[Katz and Plotkin(2001)]{katz2001lowspeed}
+Joseph Katz and Allen Plotkin.
+\newblock \emph{Low-Speed Aerodynamics}.
+\newblock Cambridge University Press, 2nd edition, 2001.
+
+\bibitem[Squire(1965)]{squire1965growth}
+Herbert~B. Squire.
+\newblock The growth of a vortex in turbulent flow.
+\newblock \emph{Aeronautical Quarterly}, 16\penalty0 (3):\penalty0 302--306, 1965.
+
+\bibitem[Purser and Campbell(1945)]{purser1945vtail}
+Paul~E. Purser and John~P. Campbell.
+\newblock Experimental verification of a simplified vee-tail theory and analysis of available data on complete models with vee tails.
+\newblock Technical Report NACA TR-823, National Advisory Committee for Aeronautics, 1945.
+
+\bibitem[K{\"u}ttler and Wall(2008)]{kuttler2008aitken}
+Ulrich K{\"u}ttler and Wolfgang~A. Wall.
+\newblock Fixed-point fluid--structure interaction solvers with dynamic relaxation.
+\newblock \emph{Computational Mechanics}, 43\penalty0 (1):\penalty0 61--72, 2008.
+\newblock \doi{10.1007/s00466-008-0255-5}.
+
+\bibitem[DeLaurier(1993)]{delaurier1993aerodynamic}
+James~D. DeLaurier.
+\newblock An aerodynamic model for flapping-wing flight.
+\newblock \emph{The Aeronautical Journal}, 97\penalty0 (964):\penalty0 125--130, 1993.
+\newblock \doi{10.1017/S0001924000026002}.
+
+\bibitem[Izraelevitz et~al.(2017)Izraelevitz, Zhu, and Triantafyllou]{izraelevitz2017aiaa}
+Maor~S. Izraelevitz, Qiang Zhu, and Michael~S. Triantafyllou.
+\newblock State-space adaptation of unsteady lifting line theory: Twisting/flapping wings of finite span.
+\newblock \emph{AIAA Journal}, 55\penalty0 (4):\penalty0 1279--1294, 2017.
+\newblock \doi{10.2514/1.J055144}.
+
+\bibitem[Kumar et~al.(2026)Kumar, Padhee, and Samanta]{kumar2026sadhana}
+Vivek Kumar, S.~S. Padhee, and R.~Samanta.
+\newblock Computational study of aerodynamic characteristics in flapping {MAVs} at different angles of attack.
+\newblock \emph{Sadhana}, 51:\penalty0 103, 2026.
+
+\bibitem[Mart{\'i}nez-Carmena et~al.(2023)Mart{\'i}nez-Carmena, He, Mulleners, and Ramesh]{martinezcarmena2023aiaa}
+G.~Mart{\'i}nez-Carmena, X.~He, K.~Mulleners, and K.~Ramesh.
+\newblock Modulation of the leading-edge vortex shedding rate in discrete-vortex methods.
+\newblock In \emph{AIAA SCITECH Forum}, 2023.
+
+\end{thebibliography}

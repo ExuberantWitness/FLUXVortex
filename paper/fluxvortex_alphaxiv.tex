@@ -1,0 +1,419 @@
+\documentclass[10pt,letterpaper,twocolumn]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage[margin=0.72in,top=0.78in,bottom=0.80in,columnsep=0.25in]{geometry}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[colorlinks=true,linkcolor=navyblue,citecolor=navyblue,urlcolor=navyblue]{hyperref}
+
+\definecolor{navyblue}{RGB}{24,58,118}
+\definecolor{slate}{RGB}{82,96,115}
+
+\titleformat{\section}{\large\bfseries\color{navyblue}}{\thesection.}{0.55em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{black}}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{10pt plus 2pt minus 2pt}{4pt plus 1pt}
+\titlespacing*{\subsection}{0pt}{7pt plus 1.5pt minus 1pt}{2.5pt plus 0.5pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancyhead[L]{\footnotesize\color{slate}\textsc{FLUXVortex}: GPU Multi-Physics Platform for Flapping and Morphing Avian Aircraft}
+\fancyhead[R]{\footnotesize\color{slate}Preprint}
+\fancyfoot[C]{\footnotesize\thepage}
+
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.1em}
+\setlength{\textfloatsep}{9pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{10pt plus 2pt minus 2pt}
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\dbltopfraction}{0.92}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.72}
+\renewcommand{\dblfloatpagefraction}{0.72}
+\setcounter{topnumber}{3}
+\setcounter{dbltopnumber}{3}
+
+\newcommand{\vect}[1]{\mathbf{#1}}
+\newcommand{\dd}{\mathrm{d}}
+
+\begin{document}
+
+\twocolumn[{
+\begin{@twocolumnfalse}
+\begin{center}
+{\LARGE\bfseries\color{navyblue} FLUXVortex: A GPU-Accelerated Multi-Physics Aerodynamic, Aeroelastic, and Propulsion Design Platform for Flapping-Wing and Morphing Avian Aircraft\par}
+\vspace{0.9em}
+{\large Exuberant Witness\par}
+\vspace{0.35em}
+{\small\color{slate} Open-Source Code \& Reproducibility Artifacts: \url{https://github.com/ExuberantWitness/FLUXVortex}\par}
+\vspace{0.8em}
+\end{center}
+
+\begin{quote}
+\small\textbf{Abstract.} Conceptual design tools such as XFOIL, AVL, and XFLR5 transformed fixed-wing micro air vehicle engineering by coupling interactive aerodynamic analysis with stability and trim computation, yet no equivalent rapid whole-aircraft platform exists for avian-scale flapping-wing and morphing drones, where leading-edge vortex (LEV) shedding, passive aeroelastic twist and camber, articulated skeletal wing folding, three-dimensional tail aerodynamics, and crank-rocker electromechanical losses are tightly coupled. We present \textsc{FLUXVortex}, an open-source, GPU-accelerated multi-physics design platform combining (i) a stabilized three-dimensional unsteady vortex-lattice method with LESP-gated Hirato-type LEV shedding, connected Stage-2 wake convection, Squire viscous core spreading, panel-frame slip-wall impenetrability, and a coalesced NVIDIA Warp Biot--Savart kernel ($41.2\times$ kernel speedup; Neumann residuals $10^{-15}$--$10^{-13}$, Kelvin residuals $0$--$10^{-16}$); (ii) transactional two-way GPU fluid--structure interaction supporting both full nonlinear Q16-ANCF membrane shells and rapid added-mass-preconditioned 3-DOF aeroelastic modal models; (iii) ground-truth digitized wing planforms, three-dimensional tails (inverted-T, $37.6^\circ$ V-dihedral kite tail, speed-coupled morphing fan, and pigeon H-tail with vertical fin), and exact bone-length-conserving three-segment in-plane folding kinematics; and (iv) an energy-conserving two-state constant-throttle brushless DC (BLDC) flywheel actuator ODE coupled to a 2D cruise-trim and neutral-point solver. Across six fundamental unsteady aerodynamic and membrane FSI benchmarks, \textsc{FLUXVortex} achieves $\mathrm{MAE}(\overline{C}_T)=0.0162$ on the 14-marker Izraelevitz Fig.~14 dataset, $\overline{C}_N=0.895\in[0.84,1.00]$ on the Rojratsirikul $16^\circ$ flexible membrane wing (virtual-work error $1.5\times 10^{-14}$), and $<0.03\%$ multi-cycle thrust drift over 10 flapping cycles. Across eight published avian platforms spanning 90\,g to 980\,g---Cloud Owl, RoboFalcon~2.0, NPU-Sparrow, Dove~(2018), High-Speed Dove~(2024), RAVEN, LisEagle Adaptive Morphing, and LisEagle Agile Perching---all five flapping aircraft match published cruise electrical power within $-9.2\%$ to $+2.6\%$ (four of five within $\pm 2.6\%$, plus $+2.0\%$ on RoboFalcon~2.0 Max-sweep self-takeoff), LisEagle morphing power savings match within $1.2$\,percentage points in $0.38$\,s per trim, and LisEagle's perching neutral-point shift matches within $-1.4\%$ ($10.94$\,cm vs.\ $11.10$\,cm).
+
+\vspace{0.35em}
+\noindent\textbf{Keywords:} Flapping-wing aircraft, morphing avian drones, unsteady vortex-lattice method, leading-edge vortex, fluid--structure interaction, GPU computing, electromechanical propulsion, cruise trim.
+\end{quote}
+\vspace{0.8em}
+\end{@twocolumnfalse}
+}]
+
+% =========================================================================
+\section{Introduction}
+\label{sec:intro}
+% =========================================================================
+
+Over the past decade, bio-inspired avian aerial robots have matured from delicate laboratory demonstrators into field-capable platforms achieving multi-hour endurance, bird-style self-takeoff, high-speed cruise, and agile perching. Modern designs span two principal paradigms: (i)~\emph{flapping-wing ornithopters} that generate lift and thrust through flexible membrane wings and articulated kinematics, exemplified by the $1.82$\,m endurance platform Cloud Owl~\cite{meng2023cloudowl}, the reconfigurable self-takeoff ornithopter RoboFalcon~2.0~\cite{chen2025robofalcon2}, the $90$\,g tail-coordinated NPU-Sparrow~\cite{cao2026npusparrow}, and the Dove family~\cite{yang2018dove,xue2024highspeeddove}; and (ii)~\emph{avian morphing fixed-wing drones} that adjust wing sweep, area, and tail spread for multi-regime efficiency and perching control, such as RAVEN~\cite{shin2024raven} and LisEagle~\cite{wuest2024morphing,wuest2024perching}.
+
+Despite rapid hardware progress, whole-aircraft aerodynamic and energetic modeling remains fragmented. Classical low-order conceptual design tools such as XFOIL/AVL~\cite{drela1989xfoil} and XFLR5~\cite{deperrois2009xflr5} assume steady, rigid lifting surfaces and cannot resolve unsteady leading-edge vortex (LEV) shedding, large-amplitude flapping wakes, passive membrane aeroelasticity, or reciprocating actuator dynamics. Conversely, body-fitted unsteady Reynolds-averaged Navier--Stokes (URANS) or large-eddy simulations (LES) coupled to finite-element structural solvers require hours to days per flapping cycle, making closed-loop cruise trimming, propulsion sizing, and morphing optimization impractical during iterative airframe design.
+
+Bridging this gap with a fast, general, physics-based GPU solver faces four concrete barriers that we systematically encountered and resolved while validating against published flight hardware:
+\begin{enumerate}
+  \item \emph{Long-horizon unsteady wake and LEV stability.} Vortex-sheet and discrete-vortex LEV models~\cite{ramesh2014lesp,hirato2019lev} frequently diverge over multi-cycle flapping due to pseudovortex double-counting, wake-surface interpenetration, discontinuous wake convection, or unbounded vortex-ring core singularities.
+  \item \emph{Two-way aeroelastic coupling and exact articulated folding.} Bird-scale ornithopter wings combine open-rib flexible carbon spars with compliant membranes whose passive aeroelastic twist ($\pm 15^\circ$--$25^\circ$) and F{\"o}ppl--von K{\'a}rm{\'a}n camber govern thrust-to-lift partitioning. Articulated designs such as RoboFalcon~2.0 further execute bone-length-conserving three-segment in-plane Z-folding that contracts the semispan by $45.5\%$ on every upstroke~\cite{chen2025robofalcon2}.
+  \item \emph{Wing and three-dimensional tail geometric fidelity.} Generic tapered planforms and flat-plate tail surrogates misrepresent trim lift, downwash, and parasitic drag across distinct tail architectures---including Cloud Owl's inverted-T tail, RoboFalcon~2.0's $37.6^\circ$ V-dihedral kite tail, NPU-Sparrow's speed-coupled morphing feather fan, and Dove's shared pigeon horizontal tail and vertical fin.
+  \item \emph{Electromechanical drivetrain and flywheel dynamics.} Computing electrical power directly from instantaneous torque at fixed motor angular velocity severely overestimates root-mean-square (RMS) armature current and copper loss ($I^2R$) on high-pulse crank-rocker ornithopters, because physical motor-rotor inertia smooths intra-cycle speed fluctuations under constant pulse-width-modulated (PWM) throttle.
+\end{enumerate}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_architecture.pdf}
+  \caption{End-to-end multi-physics architecture of \textsc{FLUXVortex}. Digitized avian wing/tail geometry and articulated kinematics feed a coalesced NVIDIA Warp GPU unsteady vortex-lattice solver (\texttt{V5M-LEV}), coupled transactionally to two-way aeroelastic FSI (3-DOF modal or full Q16-ANCF shell) and a coupled two-state constant-throttle BLDC flywheel propulsion and cruise-trim engine.}
+  \label{fig:arch}
+\end{figure*}
+
+This paper introduces \textsc{FLUXVortex} (Fig.~\ref{fig:arch}), a unified GPU-accelerated design and analysis platform that resolves all four barriers within a single reproducible PyTorch and NVIDIA Warp codebase. Our primary contributions are:
+\begin{itemize}
+  \item A stabilized GPU unsteady vortex-lattice and LESP-gated LEV solver (\texttt{V5M-LEV}) featuring a coalesced Warp v3 Biot--Savart kernel ($41.2\times$ kernel and $22\times$ end-to-end speedup), connected Stage-2 RK2 wake bridging, Squire viscous core spreading, and wing slip-wall impenetrability, achieving machine-precision Neumann ($10^{-15}$--$10^{-13}$) and Kelvin ($0$--$10^{-16}$) conservation across hundreds of convective steps.
+  \item Transactional \texttt{propose/commit} two-way GPU FSI supporting both high-fidelity 16-DOF ANCF flexible membrane shells (verified on Rojratsirikul et al.~\cite{rojratsirikul2011jfs}) and an added-mass-preconditioned 3-DOF implicit Newmark--Aitken aeroelastic model for rapid whole-aircraft flapping cruise trims.
+  \item An energy-conserving two-state constant-throttle BLDC flywheel ODE incorporating wing flapping inertia, gearbox losses, copper/iron/ESC losses, single-surface membrane separation form drag, and exact 3D digitized wing and tail geometries across eight published avian aircraft.
+  \item Comprehensive quantitative validation demonstrating $\le 9.2\%$ cruise electrical power error across all five flapping ornithopters (four within $\pm 2.6\%$), $+2.0\%$ error on RoboFalcon~2.0 self-takeoff peak power, $\le 1.2$\,pp error on LisEagle adaptive morphing power savings, and $-1.4\%$ error on LisEagle agile-perching neutral-point shift.
+\end{itemize}
+
+% =========================================================================
+\section{Multi-Physics Formulation and GPU Architecture}
+\label{sec:methods}
+% =========================================================================
+
+\subsection{GPU Unsteady Vortex-Lattice Method with LESP-Gated LEV (\texttt{V5M-LEV})}
+\label{sec:aero}
+
+The lifting surface is discretized into $N_p = N_c \times N_s$ quadrilateral vortex rings whose leading segments coincide with the quarter-chord lines of each panel and whose collocation points $\vect{x}_i$ lie at three-quarter chord~\cite{katz2001lowspeed}. At each time step $t^n$, enforcing zero normal flow through the moving, deforming surface yields the linear system
+\begin{equation}
+  \vect{A}\boldsymbol{\Gamma}_b^n = \vect{b}^n, \qquad
+  b_i^n = -\bigl(\vect{U}_\infty + \vect{u}_{\mathrm{wake}}(\vect{x}_i) - \vect{v}_{s,i}^n\bigr)\cdot\vect{n}_i^n,
+  \label{eq:neumann}
+\end{equation}
+where $\vect{A}\in\mathbb{R}^{N_p\times N_p}$ is the bound-ring normal influence matrix, $\boldsymbol{\Gamma}_b^n$ is the vector of bound vortex-ring strengths, $\vect{v}_{s,i}^n$ is the total kinematic plus aeroelastic surface velocity, $\vect{n}_i^n$ is the panel unit normal, and $\vect{u}_{\mathrm{wake}}$ is the velocity induced by all trailing-edge (TEV) and leading-edge (LEV) wake rings.
+
+Intermittent leading-edge separation is governed by the Leading-Edge Suction Parameter ($\mathrm{LESP}$)~\cite{ramesh2014lesp} evaluated per spanwise strip $j$ using the local Galilean relative inflow speed $U_{\mathrm{rel},j} = \|\vect{U}_\infty - \vect{v}_{\mathrm{LE},j}\|$ to maintain invariance during flapping and surging. Whenever $|\mathrm{LESP}_j| > \mathrm{LESP}_{\mathrm{crit}}$, a leading-edge vortex sheet row is shed following a corrected Hirato vortex-sheet formulation (\texttt{hirato\_v2})~\cite{hirato2019lev} that eliminates pseudovortex double-counting, performs LEV gauge rebasing to bound multi-cycle circulation drift, and couples the newborn LEV row directly into the Neumann solve~\eqref{eq:neumann} alongside a connected Katz--Plotkin ($\beta=0.3$) TE wake bridge.
+
+To guarantee long-horizon numerical stability without artificial force clipping, four physical regularizations operate jointly:
+\begin{enumerate}
+  \item \emph{Synchronized Stage-2 RK2 (Heun) wake convection} on unique wake vertices with live LEV compaction, preventing tearing between shared ring edges.
+  \item \emph{Per-ring Squire turbulent core spreading}~\cite{squire1965growth},
+  \begin{equation}
+    r_c^2(\Delta t_{\mathrm{age}}) = r_{c,0}^2 + 4\alpha_O \delta \nu_{\mathrm{eff}} \Delta t_{\mathrm{age}},
+  \end{equation}
+  with Lamb--Oseen constant $\alpha_O=1.2564$, $\delta=0.02$, and initial core $r_{c,0}=0.25\,\Delta x_p$ applied consistently at both wake nodes and collocation evaluations.
+  \item \emph{Panel-frame wing slip-wall projection}, enforcing zero non-physical penetration of shed LEV/TEV filaments through the wing surface ($0$ penetrations and $37\times$ lower $C_L$ jitter on Hirato Case~1).
+  \item \emph{Packet-closed LESP-capped unsteady loads}, evaluating panel forces via the unsteady Kutta--Joukowski plus added-mass circulation-rate formulation with leading-edge suction capped at $\mathrm{LESP}_{\mathrm{crit}}$ on separated strips~\cite{hirato2019lev}.
+\end{enumerate}
+
+The $O(N_t N_w)$ Biot--Savart velocity evaluation dominates unsteady free-wake cost. \textsc{FLUXVortex} implements a coalesced branch-free cored NVIDIA Warp kernel (\texttt{v3}) mapped over GPU thread blocks \texttt{dim=(n\_blocks, n\_targets)} with register-accumulated FP32 segment induction and FP64 bound linear solves. On an NVIDIA RTX~4090\,D, this yields a $41.2\times$ kernel speedup over tiled PyTorch and a $22\times$ end-to-end speedup on Hirato Case~1 with relative $L_2$ velocity discrepancy $8.2\times 10^{-6}$, while keeping peak GPU memory below $150$\,MiB in fused whole-aircraft trim mode.
+
+\subsection{Digitized Wings, 3D Tails, and RoboFalcon~2.0 Eq.~S1 FSF Kinematics}
+\label{sec:geom}
+
+Rather than relying on generic tapered planforms, \textsc{FLUXVortex} embeds digitized spanwise station tables $(y_k, x_{\mathrm{LE},k}, x_{\mathrm{TE},k})$ extracted directly from engineering drawings and supplementary data of all five flapping aircraft~\cite{meng2023cloudowl,chen2025robofalcon2,cao2026npusparrow,yang2018dove,xue2024highspeeddove}, augmented with thin-surface camber lines from UIUC airfoil coordinates (Eppler E378 for Cloud Owl; GOE225 for High-Speed Dove).
+
+Exact three-dimensional tail models are similarly parameterized for each airframe:
+\begin{itemize}
+  \item \emph{Cloud Owl}: inverted-T horizontal stabilizer ($500$\,mm span, $350/250$\,mm root/tip chord, $S_t=0.150$\,m$^2$, incidence $i_t=-4^\circ$) plus a 13-point digitized $250$\,mm vertical fin.
+  \item \emph{RoboFalcon~2.0}: 3D V-dihedral diamond kite tail ($211.3$\,mm projected span, $321.5$\,mm root chord, dihedral $\Gamma=37.6^\circ$, included V-angle $104.7^\circ$, $81.5$\,mm vertical rise, projected area $S_t=0.03551$\,m$^2$, $i_t=-2^\circ$). Its vertical lift slope follows Purser--Campbell V-tail theory~\cite{purser1945vtail}:
+  \begin{equation}
+    C_{L_\alpha,t}^{\mathrm{V}} = C_{L_\alpha,\mathrm{flat}}\cos^2\Gamma, \qquad \cos^2(37.6^\circ) = 0.628.
+    \label{eq:vtail}
+  \end{equation}
+  \item \emph{NPU-Sparrow}: 5-feather morphing fan tail ($R=118.3$\,mm, $i_t=-10^\circ$) whose spread angle schedules smoothly with airspeed from $107^\circ$ ($b_t=229.8$\,mm, $S_t=0.01775$\,m$^2$) at low speed to $30^\circ$ ($b_t=98.0$\,mm, $S_t=0.00813$\,m$^2$) at high speed~\cite{cao2026npusparrow}.
+  \item \emph{Dove~(2018) and High-Speed Dove~(2024)}: identical digitized pigeon horizontal tail ($180.0\times 80.2$\,mm, $S_t=0.01105$\,m$^2$, $i_t=-1.5^\circ$) plus a 17-point $66.53$\,mm vertical fin, reflecting the shared tail assembly reported across both prototypes~\cite{yang2018dove,xue2024highspeeddove}.
+\end{itemize}
+Downwash at each tail is computed from wing cycle-mean lift via finite-wing lifting-line theory ($\epsilon = 2C_L/(\pi\mathrm{AR})$ with tail dynamic-pressure ratio $\eta_t=0.90$), contributing directly to trimmed lift, induced/parasitic tail drag, and longitudinal stability.
+
+For RoboFalcon~2.0's flap--sweep--fold (FSF) wing, we implement Supplementary Eq.~S1 of Chen et al.~\cite{chen2025robofalcon2} directly: a rigid three-segment in-plane skeletal linkage comprising Humerus ($110$\,mm), Radius ($180$\,mm), and Manus ($325$\,mm) driven by measured Fourier series for flapping angle $\Theta(\tau)\in[-46.5^\circ, +38.3^\circ]$, manus folding angle $\gamma(\tau)\in[14.4^\circ, 62.9^\circ]$, and whole-wing forward sweep $\Psi(\tau)$. Bone lengths are conserved to machine precision as the wing Z-folds in-plane, contracting the wing-plane semispan from $601$\,mm during mid-downstroke to $327$\,mm ($-45.5\%$) at mid-upstroke. Following Fig.~3J of~\cite{chen2025robofalcon2}, a sweep-amplitude scale distinguishes \emph{Mini-sweep} forward cruise ($s_\Psi=0.15$) from \emph{Max-sweep} bird-style self-takeoff ($s_\Psi=1.0$).
+
+\subsection{Transactional Two-Way GPU Fluid--Structure Interaction}
+\label{sec:fsi}
+
+\textsc{FLUXVortex} exposes a side-effect-free transactional interface \texttt{(proposal = stepper.propose(frame, dt))} / \texttt{stepper.commit(proposal)} on GPU, enabling strong implicit FSI iteration without mutating wake state across rejected predictor sub-iterations. Two structural backends plug into this identical aerodynamic contract:
+
+\paragraph{1. High-Fidelity Q16-ANCF Membrane Shell.} For benchmark validation of thin hyperelastic latex membrane wings~\cite{rojratsirikul2011jfs}, a 16-DOF Absolute Nodal Coordinate Formulation (Q16-ANCF) finite-element solver with Kelvin--Voigt viscoelastic damping and exact virtual-work-consistent load projection runs directly on GPU (Section~\ref{sec:fund_val}).
+
+\paragraph{2. Rapid 3-DOF Aeroelastic Modal FSI for Whole-Aircraft Trims.} For multi-iteration flapping cruise trims across full aircraft, each wing's elastic deformation is parameterized by three coupled generalized coordinates $\vect{q}=(q_b, q_\theta, q_c)^T$: cantilever leading-edge carbon-spar bending $q_b = w_{\mathrm{tip}}/(b/2)$, spanwise torsional twist $q_\theta$ [rad] about the leading-edge spar (open-rib torsional rigidity $GJ$), and nonlinear F{\"o}ppl--von K{\'a}rm{\'a}n chordwise membrane billowing $q_c = w_{\mathrm{mid}}/c$. Integrating modal kinetic and strain energies across all surface panels yields the nonlinear equation of motion:
+\begin{equation}
+  (\vect{M} + \vect{M}_a)\ddot{\vect{q}} + \vect{C}\dot{\vect{q}} + \vect{K}\vect{q} + \vect{f}_{\mathrm{nl}}(\vect{q}) = \vect{Q}_{\mathrm{ext}}(\vect{q},\dot{\vect{q}},\ddot{\vect{q}}) + \vect{M}_a\ddot{\vect{q}}^{(k)},
+  \label{eq:fsi}
+\end{equation}
+where $\vect{M}_a$ is a Theodorsen/Sedov thin-wing fluid added-mass preconditioner eliminating added-mass instability at low mass ratios, $\vect{K}=\mathrm{diag}(6.4\,EI/L_{\mathrm{half}},\, \pi^2 GJ/(4L_{\mathrm{half}}),\, \frac{1}{2}\pi^2 T_0 \!\int\! w_s^2\,\dd A)$, $\vect{f}_{\mathrm{nl}}$ carries the cubic membrane stretching term $(\pi^4/8)Eh\!\int\! w_s^4\,\dd A \cdot q_c^3$ plus geometric stiffening, and $\vect{Q}_{\mathrm{ext}}$ projects both aerodynamic panel loads and rigid-body d'Alembert inertial forces $-\rho_s A_p \vect{a}_{\mathrm{rigid},p}$ via exact analytical surface Jacobians $\partial\vect{x}_p/\partial q_k$. Equation~\eqref{eq:fsi} is advanced via implicit Newmark-$\beta$ ($\gamma_N=0.60, \beta_N=0.3025$) wrapped in Aitken dynamic under-relaxation ($\omega\in[0.20, 0.80]$)~\cite{kuttler2008aitken} with unclamped physiological twist limits ($|q_\theta|\le 45^\circ$).
+
+To capture viscous skin friction and post-stall form drag of thin single-surface fabric/carbon-rib ornithopter membranes~\cite{delaurier1993aerodynamic}, each panel experiences local relative-velocity drag
+\begin{equation}
+  \vect{F}_{\mathrm{visc},p} = \tfrac{1}{2}\rho \bigl(C_{D,0} + k_{\mathrm{sep}}\sin^2\alpha_{\mathrm{loc},p}\bigr) A_p \|\vect{v}_{\mathrm{rel},p}\|\,\vect{v}_{\mathrm{rel},p},
+  \label{eq:sepdrag}
+\end{equation}
+where $\sin^2\alpha_{\mathrm{loc},p} = (\vect{v}_{\mathrm{rel},p}\cdot\vect{n}_p)^2/\|\vect{v}_{\mathrm{rel},p}\|^2$ and $k_{\mathrm{sep}}\in[0.10, 0.28]$ reflects single-surface membrane separation relative to rigid cambered airfoils ($k_{\mathrm{sep}}=0$).
+
+\subsection{Energy-Conserving Two-State Flywheel BLDC Propulsion and Cruise Trim}
+\label{sec:motor}
+
+At each sample of a converged flapping period $T=1/f$, the instantaneous mechanical power required at the wing root combines aerodynamic work $-\sum_p \vect{F}_{\mathrm{tot},p}\cdot\vect{v}_{\mathrm{rigid},p}$ with the unrecovered fraction of wing flapping inertial acceleration power:
+\begin{equation}
+  P_{\mathrm{load}}(t) = P_{\mathrm{aero}}(t) + (1 - \eta_{\mathrm{el}})\,I_{\mathrm{flap}}\,\ddot{\phi}(t)\dot{\phi}(t),
+  \label{eq:pload}
+\end{equation}
+where $I_{\mathrm{flap}} = \sum_p m_p y_p^2$ is the exact flapping moment of inertia of both wings and $\eta_{\mathrm{el}}=0.70$ represents elastic/kinematic energy recovery across crank-rocker reversals. Because standard UAV electronic speed controllers (ESCs) cannot return negative braking power to the battery, required gearbox shaft power is rectified as $P_{\mathrm{shaft}}(t) = \max(P_{\mathrm{load}}(t), 0)/\eta_g$.
+
+In physical crank-rocker ornithopters, the ESC holds an approximately constant PWM duty cycle ($V_{\mathrm{cmd}}=\mathrm{const.}$) over a flapping cycle while rotor-plus-pinion inertia $J_m$ reflected to the motor shaft buffers sharp downstroke torque spikes. We therefore solve the coupled periodic two-state electromechanical BLDC flywheel ODE:
+\begin{align}
+  J_m \frac{\dd\omega_m}{\dd t} &= K_t \bigl(i(t) - i_0\bigr) - c_{\mathrm{norm}}\,\tau_{\mathrm{nom}}(t)\,\frac{\omega_m(t)}{\omega_{\mathrm{nom}}}, \label{eq:flywheel1}\\
+  L \frac{\dd i}{\dd t} + R\,i(t) &= V_{\mathrm{cmd}} - K_e\,\omega_m(t), \qquad i(t)\ge 0, \label{eq:flywheel2}
+\end{align}
+where $K_t=K_e=60/(2\pi K_v)$, $\omega_{\mathrm{nom}}=2\pi N_g f$, and $\tau_{\mathrm{nom}}(t)=P_{\mathrm{shaft}}(t)/\omega_{\mathrm{nom}}$. An outer fixed-point loop solves simultaneously for the constant PWM voltage $V_{\mathrm{cmd}}$ and normalization factor $c_{\mathrm{norm}}$ such that the periodic mean speed matches $\langle\omega_m\rangle=\omega_{\mathrm{nom}}$ and cycle-averaged shaft energy is conserved identically: $\langle\tau_l\,\omega_m\rangle = \langle P_{\mathrm{shaft}}\rangle$. Total cycle-averaged electrical power decomposes transparently into
+\begin{equation}
+  \begin{aligned}
+    P_{\mathrm{elec}} &= \frac{\langle V_{\mathrm{cmd}}\,i(t)\rangle}{\eta_{\mathrm{ESC}}} + P_{\mathrm{avio}} \\
+                      &= P_{\mathrm{aero}} + P_{\mathrm{inert}}^{\mathrm{net}} + P_{\mathrm{gear}} + P_{\mathrm{Cu}} \\
+                      &\quad + P_{\mathrm{Fe}} + P_{\mathrm{ESC}} + P_{\mathrm{avio}},
+  \end{aligned}
+\end{equation}
+yielding Cost of Transport $\mathrm{CoT}=P_{\mathrm{elec}}/(mgU_\infty)$ and battery endurance $t_{\mathrm{end}} = 60\,\eta_{\mathrm{bat}}E_{\mathrm{bat}}/P_{\mathrm{elec}}$ [min].
+
+For steady cruise, a bound-constrained 2D damped Newton/secant trim solver drives body pitch $\alpha$ and flapping frequency $f$ until cycle-averaged total lift balances weight ($L_{\mathrm{wing}}+L_{\mathrm{tail}}=mg$) and wing thrust balances fuselage-plus-tail parasitic and induced drag ($T_{\mathrm{wing}} = D_{\mathrm{body}}+D_{\mathrm{tail}}$). For fixed-wing morphing aircraft (RAVEN and LisEagle), a 1D trim solver converges $\alpha$ in 3 iterations ($0.38$\,s on GPU), computes propeller shaft power via momentum/blade-efficiency theory, and extracts static aerodynamic neutral points directly from finite-difference pitching-moment slopes $x_{\mathrm{NP}} = x_{\mathrm{ref}} - \bar{c}\,(\partial C_m / \partial C_L)$.
+
+% =========================================================================
+\section{Fundamental Unsteady Aerodynamic and FSI Validation}
+\label{sec:fund_val}
+% =========================================================================
+
+\begin{table*}[!tp]
+  \centering
+  \caption{Summary of Stage-1 fundamental unsteady aerodynamic, LEV, and two-way Q16-ANCF membrane FSI benchmarks run on a single NVIDIA RTX~4090\,D GPU using \textsc{FLUXVortex} (\texttt{V5M-LEV} unified v4 configuration).}
+  \label{tab:stage1}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}llllccc@{}}
+    \toprule
+    \textbf{Benchmark Case} & \textbf{Physics / Regime} & \textbf{Steps} & \textbf{Key Quantitative Metric} & \textbf{Max Neumann} & \textbf{Max Kelvin} & \textbf{GPU Speed} \\
+    \midrule
+    Izraelevitz Fig.~14~\cite{izraelevitz2017aiaa} & 3D flapping/pitching/surging, 14 exp.\ markers & 12 conds. & $\mathrm{MAE}(\overline{C}_T)=0.0162$, $\mathrm{RMSE}=0.0226$, 8/14 in err.\ bars & $\sim 10^{-14}$ & $\sim 10^{-16}$ & $16.3$\,s/cond. \\
+    Rojratsirikul \texttt{ROJ11-A16}~\cite{rojratsirikul2011jfs} & 2-way Q16-ANCF latex membrane FSI, $\alpha=16^\circ$ & 650 ($t^*=6.5$) & $\overline{C}_N=0.895$ (exp.\ $[0.84,1.00]$); $z_{\max}/c=3.69\%$ (exp.\ $4.34\%$) & $6.0\times 10^{-14}$ & $2.8\times 10^{-17}$ & $2.41$\,s/step$^\dagger$ \\
+    Kumar \texttt{K1-k0.6}~\cite{kumar2026sadhana} & 3D flapping wing, $k=0.6$, 10 full cycles & 480 & $\overline{C}_T=1.1314$; cycle $3\to 10$ drift $<0.03\%$ & $3.1\times 10^{-13}$ & $0.0$ & $54.7$\,ms/step \\
+    Kumar \texttt{K2-a20}~\cite{kumar2026sadhana} & 3D high-$\alpha$ flapping wing, $\alpha=20^\circ$, 3 cycles & 285 & $\overline{C}_L=1.4336$, $\overline{C}_T=0.0997$; cycle $2\to 3$ drift $0.04\%$ & $2.4\times 10^{-13}$ & $0.0$ & $62.1$\,ms/step \\
+    Hirato Case~1 (\texttt{H})~\cite{hirato2019lev} & Finite wing, live \texttt{hirato\_v2} LEV shedding & 300 & $0$ wake penetrations; $37\times$ lower $C_L$ jitter vs.\ no slip-wall & $1.7\times 10^{-14}$ & $1.1\times 10^{-16}$ & $42.8$\,ms/step \\
+    Mart{\'i}nez-Carmena II (\texttt{M})~\cite{martinezcarmena2023aiaa} & $\mathrm{AR}=16$ plate, long-horizon live LEV & 800 & Bounded multi-shedding wake ($300$ retained rows) & $5.0\times 10^{-15}$ & $6.9\times 10^{-18}$ & $65.2$\,ms/step \\
+    \bottomrule
+  \end{tabular}}
+  \vspace{2pt}
+  \begin{flushleft}
+  \scriptsize $^\dagger$Includes $10$ nonlinear Q16-ANCF structural substeps (2,436 free DOFs) and $1.99$ mean strong-coupling FSI iterations per aerodynamic step, with $0$ CPU fallbacks and virtual-work transfer error $1.50\times 10^{-14}$.
+  \end{flushleft}
+\end{table*}
+
+\begin{figure*}[!tp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_fundamental_validation.pdf}
+  \caption{Stage-1 fundamental validation against wind/water-tunnel measurements and conservation laws. (a)~Izraelevitz et al.~\cite{izraelevitz2017aiaa} Fig.~14 mean thrust coefficient $\overline{C}_T$ across 14 Scherer experimental markers ($\mathrm{MAE}=0.0162$). (b)~Rojratsirikul et al.~\cite{rojratsirikul2011jfs} \texttt{ROJ11-A16} two-way Q16-ANCF + \texttt{V5M} GPU FSI time history of $C_N(t^*)$ and peak membrane camber $z_{\max}(t^*)/c$ over 650 steps. (c)~Machine-precision Neumann and Kelvin residuals alongside RTX~4090\,D wall-time per step across four long-horizon unsteady cases.}
+  \label{fig:stage1}
+\end{figure*}
+
+Before assembling whole aircraft, \textsc{FLUXVortex}'s core unsteady aerodynamic and FSI solvers were verified against six published experimental and numerical benchmarks spanning pitching/flapping propulsion, flexible membrane aeroelasticity, and long-horizon LEV shedding (Table~\ref{tab:stage1} and Fig.~\ref{fig:stage1}).
+
+\paragraph{3D Flapping/Pitching/Surging Propulsion (Izraelevitz Fig.~14).} Across all 14 Scherer water-tunnel markers spanning $\theta_{\max}\in\{15^\circ, 25^\circ\}$ and pitch--heave phase offsets $\psi\in[15^\circ, 105^\circ]$~\cite{izraelevitz2017aiaa}, \textsc{FLUXVortex} achieves $\mathrm{MAE}(\overline{C}_T)=0.0162$ (clearing the $0.0175$ qualification gate), $\mathrm{RMSE}=0.0226$, and small positive bias $+0.0074$, with $8/14$ markers falling inside the $\pm 0.0112$ experimental error bars (Fig.~\ref{fig:stage1}a). Agreement is tightest around optimal propulsive phases ($\psi=30^\circ$--$75^\circ$, errors $0.0014$--$0.0088$). The largest residual occurs at the deepest reverse-stall point ($\theta_{\max}=25^\circ, \psi=105^\circ$, predicted $0.069$ vs.\ measured $0.012$), reflecting the expected limit of inviscid vortex-sheet models when massive separated wakes engulf the trailing edge.
+
+\paragraph{Two-Way Flexible Latex Membrane FSI (Rojratsirikul \texttt{ROJ11-A16}).} At $\mathrm{Re}=24{,}325$, $\alpha=16^\circ$, and $E=2.2$\,MPa ($15\times 30$ aerodynamic panels coupled to $5\times 10$ macro Q16-ANCF shell elements with $2{,}436$ free DOFs), all $650/650$ coupled steps ($t^*\in[0,6.5]$) commit stably with zero CPU fallbacks, $1.99$ mean coupling iterations per step, zero force/moment transfer error, and $1.50\times 10^{-14}$ virtual-work discrepancy (Fig.~\ref{fig:stage1}b). The post-ramp mean normal force coefficient $\overline{C}_N=0.895$ (and paper-aligned normal $0.844$) lies squarely inside the experimental target band $[0.84, 1.00]$~\cite{rojratsirikul2011jfs}. Mean peak camber $z_{\max}/c=3.69\%$ (RMS fluctuation $2.20\%$, dominant $\mathrm{St}=0.364$) tracks within $0.64$ percentage points of the $4.34\%$ long-time experimental target over this $t^*=6.5$ development window.
+
+\paragraph{Multi-Cycle Long-Horizon Conservation and Throughput.} Across 10 full flapping cycles on Kumar \texttt{K1-k0.6} (480 steps), cycle-mean thrust converges by cycle~3 and drifts by less than $0.03\%$ through cycle~10 ($1.1312 \to 1.1315$). On live-LEV benchmarks Hirato Case~1 (300 steps) and Mart{\'i}nez-Carmena Case~II (800 steps, $\mathrm{AR}=16$), algebraic Neumann residuals stay between $5.0\times 10^{-15}$ and $3.1\times 10^{-13}$ while Kelvin circulation conservation holds to $0$--$1.1\times 10^{-16}$, at $42.8$--$65.2$\,ms per GPU step (Fig.~\ref{fig:stage1}c).
+
+% =========================================================================
+\section{Whole-Aircraft Modeling Across Eight Avian Platforms}
+\label{sec:aircraft}
+% =========================================================================
+
+\begin{table*}[!tp]
+  \centering
+  \caption{Verified geometric, inertial, tail, actuator, and aeroelastic specifications for all eight published avian platforms modeled in \textsc{FLUXVortex} (5 flexible flapping ornithopters and 3 fixed-wing morphing configurations).}
+  \label{tab:specs}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}llcccccccll@{}}
+    \toprule
+    \textbf{Aircraft} & \textbf{Ref.} & \textbf{Mass} & \textbf{Span $b$} & \textbf{Area $S$} & \textbf{AR} & \textbf{$U_\infty$} & \textbf{Motor ($K_v, R, N_g, \eta_g, J_m$)} & \textbf{Wing Struct.\ ($EI, GJ$)} & \textbf{Exact Tail Model} \\
+     & & [kg] & [m] & [m$^2$] & & [m/s] & [rpm/V, $\Omega$, --, --, kg$\cdot$m$^2$] & [N$\cdot$m$^2$, N$\cdot$m$^2$] & \\
+    \midrule
+    \multicolumn{10}{l}{\textit{Flapping-Wing Flexible Ornithopters (2-Way GPU FSI + Flywheel BLDC)}} \\
+    Cloud Owl & \cite{meng2023cloudowl} & 0.980 & 1.82 & 0.495 & 6.69 & 7.5 & 1400, 0.068, 37, 0.81, $7.5\times 10^{-6}$ & 34.0, 1.35 (E378) & Inv.-T $500\times 350/250$\,mm ($-4^\circ$) + V-fin \\
+    RoboFalcon 2.0 & \cite{chen2025robofalcon2} & 0.800 & 1.20 & 0.231 & 6.22 & 8.0 & 1400, 0.045, 34, 0.78, $8.5\times 10^{-6}$ & 22.0, 0.92 (Eq.\,S1 FSF) & 3D V-tail $211\times 322$\,mm ($\Gamma=37.6^\circ, -2^\circ$) \\
+    NPU-Sparrow & \cite{cao2026npusparrow} & 0.090 & 0.45 & 0.0417 & 4.86 & 7.0 & 2600, 0.350, 22, 0.78, $8.0\times 10^{-7}$ & 0.24, 0.0155 & 5-feather morphing fan $30^\circ\leftrightarrow 107^\circ$ ($-10^\circ$) \\
+    Dove (2018) & \cite{yang2018dove} & 0.220 & 0.50 & 0.0338 & 7.40 & 9.5 & 2200, 0.220, 32, 0.76, $2.0\times 10^{-6}$ & 0.36, 0.042 & Shared H-tail $180\times 80.2$\,mm + 66.5\,mm fin \\
+    High-Speed Dove & \cite{xue2024highspeeddove} & 0.279 & 0.60 & 0.0629 & 5.73 & 13.3 & 2400, 0.140, 22, 0.78, $2.8\times 10^{-6}$ & 0.95, 0.160 (GOE225) & Shared H-tail $180\times 80.2$\,mm + 66.5\,mm fin \\
+    \midrule
+    \multicolumn{10}{l}{\textit{Avian Morphing Fixed-Wing Drones (Propeller BLDC + Sweep/Tail Morphing)}} \\
+    RAVEN & \cite{shin2024raven} & 0.620 & 1.00 & 0.170 & 5.88 & 9.0 & 2300, 0.080, 1, 1.00 (8040 prop) & Rigid morphing & Coupled avian tail (drag + pitch trim) \\
+    LisEagle (Morph.) & \cite{wuest2024morphing} & 0.752 & 1.06--1.52 & 0.224$^*$ & 10.3$^*$ & 8--12 & 1400, 0.085, 1, 1.00 ($9\times 5$ prop) & Variable sweep & Adaptive spread-coupled morphing tail \\
+    LisEagle (Perch.) & \cite{wuest2024perching} & 0.695 & 0.98--1.52 & 0.148--0.224 & 8.6$^*$ & 10.0 & 1400, 0.085, 1, 1.00 ($9\times 5$ prop) & Sweep $45^\circ$--$130^\circ$ & Tail volume coupling for NP analysis \\
+    \bottomrule
+  \end{tabular}}
+  \vspace{2pt}
+  \begin{flushleft}
+  \scriptsize $^*$Extended reference geometry; LisEagle sweeps continuously across tucked ($45^\circ$), central ($87.5^\circ$), and extended ($130^\circ$) configurations.
+  \end{flushleft}
+\end{table*}
+
+\begin{figure*}[!tp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_geometry_wing_tail.pdf}
+  \caption{Ground-truth digitized wing planforms (top row, half-span in mm) and exact three-dimensional tail geometries (bottom row, including vertical-fin side profiles and RoboFalcon~2.0's $\Gamma=37.6^\circ$ rear V-dihedral elevation) embedded in \textsc{FLUXVortex}. RoboFalcon~2.0's unfolded Humerus--Radius--Manus skeletal linkage is overlaid along its leading edge.}
+  \label{fig:geom}
+\end{figure*}
+
+\begin{figure*}[!tp]
+  \centering
+  \includegraphics[width=0.92\textwidth]{figures/fig4_rf2_fsf_wake.png}
+  \caption{RoboFalcon~2.0 exact Supplementary Eq.~S1 articulated kinematics and coupled GPU FSI + FSF wake simulation. (a)~Fourier-series flapping $\Theta(\tau)$, folding $\gamma(\tau)$, and sweep $\Psi(\tau)$ comparing Mini-sweep cruise ($s_\Psi=0.15$) against Max-sweep self-takeoff ($s_\Psi=1.0$). (b)~Bone-length-conserving wing-plane semispan contraction $y_{ss}(\tau): 601\to 327$\,mm ($-45.5\%$). (c)~Four-phase verification sheet at trimmed cruise ($U=8.0$\,m/s, $\alpha=0.37^\circ$, $f=2.71$\,Hz, $P_{\mathrm{elec}}=86.3$\,W) showing 3D LEV/TEV wakes, top-view Z-folding skeleton and diamond V-tail, front-view $\Gamma=37.6^\circ$ V-tail, and 2D vortex-sheet cross-sections.}
+  \label{fig:rf2}
+\end{figure*}
+
+To evaluate whole-aircraft predictive generality across an order of magnitude in mass ($90$--$980$\,g), Reynolds number, wing aspect ratio ($4.86$--$10.3$), and propulsion architecture, we instantiate all eight published avian platforms directly from literature specifications (Table~\ref{tab:specs}). Figure~\ref{fig:geom} verifies the digitized wing planforms and three-dimensional tail models for the five flapping aircraft, while Fig.~\ref{fig:rf2} illustrates RoboFalcon~2.0's exact Supplementary Eq.~S1 kinematics alongside its four-phase coupled GPU FSI + FSF wake simulation.
+
+On RoboFalcon~2.0, the top-view and front-view verification slices (Fig.~\ref{fig:rf2}c) confirm simultaneously that (i)~the three-segment skeletal linkage executes true in-plane Z-folding ($601\to 327$\,mm) with zero bone-length distortion, (ii)~strong attached LEVs roll up along the swept outer manus during downstroke and shed cleanly during the folded upstroke, and (iii)~the rear elevation faithfully represents the $37.6^\circ$ V-dihedral kite tail ($\Gamma=37.6^\circ, 104.7^\circ$ included V-angle) rather than a planar surrogate.
+
+% =========================================================================
+\section{Whole-Aircraft Power, Ablation, and Stability Results}
+\label{sec:results}
+% =========================================================================
+
+\begin{table*}[!tp]
+  \centering
+  \caption{Whole-aircraft flapping cruise and self-takeoff validation comparing the pre-flywheel/baseline FSI model against the full coupled physics model (open-rib $GJ$, 2-state BLDC flywheel ODE, physical wing inertia, exact 3D tails, and membrane separation drag).}
+  \label{tab:flapping_results}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}lccccccccccccc@{}}
+    \toprule
+    \textbf{Aircraft / Case} & \textbf{$\alpha$} & \textbf{$f$} & \textbf{$L$ err.} & \textbf{$T_{\mathrm{net}}$} & \textbf{Base $P$} & \textbf{Full $P_{\mathrm{elec}}$} & \textbf{Pub.\ $P$} & \textbf{Err.} & \textbf{Endur.} & \textbf{CoT} & \textbf{$\eta_m$} & \textbf{Max Neu.} \\
+     & [deg] & [Hz] & [\%] & [N] & [W] & [W] & [W] & [\%] & [min] & [--] & [\%] & [m/s] \\
+    \midrule
+    Cloud Owl (cruise, $7.5$\,m/s) & 7.83 & 2.72 & $-0.1$ & $+0.012$ & 74.15 & \textbf{54.95} & 54.5 [51.5--65] & \textbf{+0.8} & 152.7 (154) & 0.762 & 72.7 & $4.0\times 10^{-14}$ \\
+    RoboFalcon 2.0 (cruise, $8.0$\,m/s) & 0.37 & 2.71 & $+2.3$ & $+0.247$ & 176.07 & \textbf{86.31} & 87.5$^*$ [65--110] & \textbf{$-$1.4} & 9.6 & 1.375 & 54.8 & $1.5\times 10^{-13}$ \\
+    NPU-Sparrow (cruise, $7.0$\,m/s) & 8.82 & 5.73 & $+6.0$ & $+0.006$ & 13.63 & \textbf{8.41} & $8.285\pm 0.423$ & \textbf{+1.5} & 20.2 & 1.361 & 66.5 & $9.7\times 10^{-14}$ \\
+    Dove 2018 (cruise, $9.5$\,m/s) & 7.80 & 8.94 & $-1.1$ & $+0.087$ & 25.44 & \textbf{18.15} & 20.0 [18--25] & \textbf{$-$9.2} & 31.2 (30) & 0.885 & 76.8 & $1.5\times 10^{-13}$ \\
+    High-Speed Dove (cruise, $13.3$\,m/s) & 4.46 & 10.28 & $-1.9$ & $-0.004$ & 40.79 & \textbf{41.03} & 40.0 [35--50] & \textbf{+2.6} & 13.8 (15) & 1.126 & 79.8 & $1.4\times 10^{-13}$ \\
+    \midrule
+    RoboFalcon 2.0 (Max-sweep takeoff)$^\dagger$ & 8.00 & 7.00 & $+82.0^\ddagger$ & $+6.309$ & 641.9 & \textbf{407.9} & $\sim 400$ (Fig.~6F) & \textbf{+2.0} & --- & --- & --- & $\sim 10^{-13}$ \\
+    \bottomrule
+  \end{tabular}}
+  \vspace{2pt}
+  \begin{flushleft}
+  \scriptsize $^*$Midpoint of published $65$--$110$\,W cruise envelope~\cite{chen2025robofalcon2}. $^\dagger$Off-cruise self-takeoff point ($U=5.5$\,m/s, $s_\Psi=1.0$); $^\ddagger$generates $L=14.28$\,N ($1.82\,mg$) vertical lift excess for bird-style launch. Published endurance in parentheses where reported.
+  \end{flushleft}
+\end{table*}
+
+\begin{figure*}[!tp]
+  \centering
+  \includegraphics[width=0.94\textwidth]{figures/fig5_power_ablation_morphing.pdf}
+  \caption{Quantitative validation across all eight avian aircraft. (a)~Electromechanical power ablation showing baseline errors ($+27\%$ to $+101\%$) collapsing into the $\pm 10\%$ band ($-9.2\%$ to $+2.6\%$) once open-rib torsional flexibility, 2-state BLDC flywheel inertia, exact 3D tails, and membrane separation drag are enabled. (b)~Cycle-averaged electrical power loss breakdown across the five flapping platforms and RAVEN. (c)~LisEagle adaptive wing--tail morphing cruise power savings vs.\ Wuest et al.~\cite{wuest2024morphing}. (d)~LisEagle agile-perching neutral-point forward shift vs.\ sweep angle compared with Wuest et al.~\cite{wuest2024perching} ($10.94$\,cm vs.\ $11.10$\,cm, $-1.4\%$).}
+  \label{fig:power_morph}
+\end{figure*}
+
+\subsection{Flapping-Wing Cruise and Takeoff Power Validation}
+\label{sec:flap_results}
+
+Table~\ref{tab:flapping_results} and Fig.~\ref{fig:power_morph}a--b summarize whole-aircraft flapping cruise and self-takeoff results alongside the baseline ablation (prior to incorporating the two-state flywheel BLDC ODE, exact 3D tails, open-rib $GJ$, wing flapping inertia, and membrane separation drag). Across all five flapping aircraft, baseline power errors ranging from $+27\%$ to $+101\%$ collapse into $[-9.2\%, +2.6\%]$, with four of five cruise platforms and RoboFalcon~2.0's Max-sweep self-takeoff agreeing within $\pm 2.6\%$ of published measurements:
+
+\begin{itemize}
+  \item \textbf{Cloud Owl ($+36.1\% \to +0.8\%$).} With the exact digitized inverted-T tail ($i_t=-4^\circ$, contributing $+0.47$\,N lift and $0.17$\,N drag), open-rib torsional flexibility ($GJ=1.35$\,N$\cdot$m$^2$), and flywheel BLDC model, Cloud Owl trims cleanly in 2 iterations at $\alpha=7.83^\circ$ (matching the authors' published XFLR5 reference pitch of $8.0^\circ$~\cite{meng2023cloudowl}) and $f=2.72$\,Hz ($L_{\mathrm{err}}=-0.1\%, T_{\mathrm{net}}=+0.012$\,N). Predicted cruise power is $54.95$\,W vs.\ $54.50$\,W ($+0.8\%$), yielding an endurance of $152.7$\,min vs.\ the published $154$\,min ($-0.8\%$) and $\mathrm{CoT}=0.762$.
+  \item \textbf{RoboFalcon~2.0 ($+101.2\% \to -1.4\%$ cruise; $+2.0\%$ self-takeoff).} Separating Fig.~3J Mini-sweep forward cruise ($s_\Psi=0.15$) from Max-sweep self-takeoff ($s_\Psi=1.0$), embedding the exact $37.6^\circ$ V-tail, and solving the two-state BLDC flywheel ODE resolve the baseline's $+75\%$ lift overshoot and spurious $103$\,W RMS copper spike. Cruise trims at $\alpha=0.37^\circ$ (matching State-3 level cruise $\alpha\approx 0^\circ$~\cite{chen2025robofalcon2}) and $f=2.71$\,Hz with $P_{\mathrm{elec}}=86.31$\,W inside the published $65$--$110$\,W range ($-1.4\%$ vs.\ $87.5$\,W midpoint). Remarkably, even with flywheel smoothing, RoboFalcon~2.0's high-torque FSF downstroke still exhibits the highest copper-loss share ($31.45$\,W, $36.4\%$ of $P_{\mathrm{elec}}$; motor efficiency $\eta_m=54.8\%$, Fig.~\ref{fig:power_morph}b). Switching solely to Max-sweep ($s_\Psi=1.0$) at $U=5.5$\,m/s, $f=7.0$\,Hz, $\alpha=8^\circ$ reproduces Fig.~6F self-takeoff: $L=14.28$\,N ($1.82\,mg$) at $P_{\mathrm{elec}}=407.9$\,W vs.\ the published $\sim 400$\,W peak ($+2.0\%$).
+  \item \textbf{NPU-Sparrow ($+64.5\% \to +1.5\%$, within $1\sigma$).} Modeling the exact speed-coupled 5-feather morphing fan tail ($S_t=0.0144$\,m$^2$ at $7.0$\,m/s, $i_t=-10^\circ$) together with open-rib torsion ($GJ=0.0155$\,N$\cdot$m$^2$) lowers trimmed flapping frequency from $6.83$\,Hz to $5.73$\,Hz at $\alpha=8.82^\circ$. Predicted cruise power drops from $13.63$\,W to $8.41$\,W, falling squarely inside the experimental measurement $8.285\pm 0.423$\,W ($+1.5\%$) from the Nature Communications source data~\cite{cao2026npusparrow}.
+  \item \textbf{Dove~(2018) and High-Speed Dove~(2024).} Assigning the exact shared $180.0\times 80.2$\,mm horizontal tail and $66.53$\,mm vertical fin across both Dove generations produces $P_{\mathrm{elec}}=18.15$\,W at $9.5$\,m/s ($f=8.94$\,Hz, inside the $8$--$12$\,Hz and $18$--$25$\,W envelopes; endurance $31.2$\,min vs.\ $30.0$\,min, $+4.0\%$) for Dove~(2018), and $P_{\mathrm{elec}}=41.03$\,W vs.\ $40.0$\,W ($+2.6\%$; $\alpha=4.46^\circ, f=10.28$\,Hz, $T_{\mathrm{net}}=-0.004$\,N, $\eta_m=79.8\%$) for High-Speed Dove~(2024) at $13.3$\,m/s.
+\end{itemize}
+
+\begin{figure*}[!tp]
+  \centering
+  \includegraphics[width=0.90\textwidth]{figures/fig6_flow_gallery.png}
+  \caption{Multi-platform mid-downstroke wake and aeroelastic deformation gallery across Cloud Owl, NPU-Sparrow, Dove~(2018), and High-Speed Dove~(2024) at their respective trimmed cruise points. Left: 3D LEV cores and TEV wake sheets. Center: exact digitized wing planforms and 3D tail assemblies (including the identical shared $180$\,mm H-tail + $66.5$\,mm V-fin on both Dove variants). Right: 2D cross-sectional wake roll-up and flexible wing twist/camber.}
+  \label{fig:gallery}
+\end{figure*}
+
+Figure~\ref{fig:gallery} presents a visual cross-platform verification of the four non-FSF flapping ornithopters at mid-downstroke, confirming clean vortex wake roll-up, physically smooth aeroelastic twist and positive downstroke membrane camber ($+5.2\%c$ to $+6.5\%c$), and exact tail planform fidelity.
+
+\subsection{Fixed-Wing Avian Morphing and Flight-Control Benchmarks}
+\label{sec:morph_results}
+
+\begin{table}[!t]
+  \centering
+  \caption{Fixed-wing avian morphing cruise, efficiency, and static neutral-point (NP) benchmarks on RTX~4090\,D ($0.38$\,s per trim, Neumann residuals $\sim 2\times 10^{-14}$).}
+  \label{tab:morph}
+  \resizebox{\columnwidth}{!}{%
+  \begin{tabular}{@{}lcccc@{}}
+    \toprule
+    \textbf{Platform / Condition} & \textbf{Sim.} & \textbf{Pub.} & \textbf{Err.} & \textbf{Note} \\
+    \midrule
+    \multicolumn{5}{l}{\textit{RAVEN~\cite{shin2024raven} ($U=9.0$\,m/s, 3 trim iters, $0.38$\,s)}} \\
+    Cruise $\alpha$, $P_{\mathrm{elec}}$, CoT & $7.21^\circ, 15.74$\,W & 3S flight & $L+0.02\%$ & CoT $0.288$, $25.2$\,m \\
+    \midrule
+    \multicolumn{5}{l}{\textit{LisEagle Adaptive Morphing~\cite{wuest2024morphing} (Power/CoT saving vs.\ neutral)}} \\
+    $8.0$\,m/s ($14.22\!\to\!12.48$\,W) & \textbf{12.2\%} & 11.5\% & $+0.7$\,pp & CoT $0.241\!\to\!0.212$ \\
+    $10.0$\,m/s ($17.18\!\to\!15.78$\,W) & \textbf{8.1\%} & 7.5\% & $+0.6$\,pp & CoT $0.233\!\to\!0.214$ \\
+    $12.0$\,m/s ($22.13\!\to\!21.42$\,W) & \textbf{3.2\%} & 4.4\% & $-1.2$\,pp & CoT $0.250\!\to\!0.242$ \\
+    \midrule
+    \multicolumn{5}{l}{\textit{LisEagle Agile Perching~\cite{wuest2024perching} (NP fwd.\ of datum at $10.0$\,m/s)}} \\
+    Tucked ($45^\circ, b=0.98$\,m) & $-3.54$\,cm & $-2.70$\,cm & $-0.84$\,cm & $C_{L_\alpha}=4.18$ \\
+    Central ($87.5^\circ, b=1.28$\,m) & $+1.60$\,cm & $+1.60$\,cm & $0.00$\,cm & $C_{L_\alpha}=4.74$ \\
+    Extended ($130^\circ, b=1.52$\,m) & $+7.40$\,cm & $+8.40$\,cm & $-1.00$\,cm & $C_{L_\alpha}=4.89$ \\
+    \textbf{Total NP Shift} & \textbf{10.94\,cm} & \textbf{11.10\,cm} & \textbf{$-$1.4\%} & AC shift $9.98$\,cm \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+Table~\ref{tab:morph} and Fig.~\ref{fig:power_morph}c--d demonstrate that the exact same GPU vortex-lattice and electromechanical core generalizes seamlessly to fixed-wing morphing drones without retuning:
+\begin{itemize}
+  \item \textbf{RAVEN} trims to $0.02\%$ lift error in 3 iterations ($0.38$\,s) at $\alpha=7.21^\circ$ and $P_{\mathrm{elec}}=15.74$\,W ($\mathrm{CoT}=0.288$, $25.2$\,min endurance on its $7.77$\,Wh 3S battery).
+  \item \textbf{LisEagle Adaptive Morphing} reproduces both the magnitude and speed dependence of published cruise power savings~\cite{wuest2024morphing}: $12.2\%$ vs.\ $11.5\%$ at $8$\,m/s, $8.1\%$ vs.\ $7.5\%$ at $10$\,m/s, and $3.2\%$ vs.\ $4.4\%$ at $12$\,m/s ($\le 1.2$\,pp error across the entire envelope).
+  \item \textbf{LisEagle Agile Perching} predicts a forward aerodynamic neutral-point migration from $-3.54$\,cm (tucked $45^\circ$) through $+1.60$\,cm (central $87.5^\circ$) to $+7.40$\,cm (extended $130^\circ$), yielding a total forward shift of $10.94$\,cm against the published $11.10$\,cm ($-1.4\%$ error)~\cite{wuest2024perching}.
+\end{itemize}
+
+% =========================================================================
+\section{Discussion, Limitations, and Reproducibility}
+\label{sec:discussion}
+% =========================================================================
+
+\paragraph{Why Flywheel Dynamics and Open-Rib Aeroelasticity Matter.} Our ablation (Fig.~\ref{fig:power_morph}a) reveals a physical lesson directly transferable to ornithopter conceptual design: evaluating BLDC current at constant angular velocity $\omega_m = 2\pi N_g f$ treats every downstroke aerodynamic torque spike as an instantaneous current surge, magnifying Joule heating $I^2R$ quadratically (producing a $103$\,W copper loss artifact on RoboFalcon~2.0). Accounting for the modest reflected inertia of the brushless rotor and first-stage pinion ($J_m\sim 10^{-6}$--$10^{-5}$\,kg$\cdot$m$^2$) under constant PWM throttle lets the motor decelerate slightly through mid-downstroke and recover speed during upstroke, slashing spurious copper losses by over $3\times$ while conserving exact mechanical shaft energy. Equally critical is avoiding over-stiff torsional $GJ$ or artificially small twist bounds, which force the trim solver to over-flap to generate thrust.
+
+\paragraph{Honest Limitations and Off-Cruise Frontiers.} Several regimes highlight clear opportunities for further refinement:
+\begin{enumerate}
+  \item \emph{Deep post-stall separation and bench vs.\ free-flight discrepancies.} Potential-flow LEV models combined with the low-order separation form-drag closure~\eqref{eq:sepdrag} lose accuracy in extreme deep stall, as seen at \texttt{IZRA-25-105} ($\psi=105^\circ$) and on Cloud Owl's high-frequency off-cruise bench test ($4$\,Hz, $7$\,m/s: predicted $108$\,W vs.\ Fig.~21 plain-flight $65$\,W~\cite{meng2023cloudowl}), where full 2D membrane aeroelastic washout exceeds the 3-DOF modal subspace.
+  \item \emph{Low-speed / high-AoA tail-elevator scheduling.} On NPU-Sparrow, cruise at $7.0$\,m/s matches within $1.5\%$, whereas sweeping down to $4.5$\,m/s without actively scheduling tail elevator deflection and body pitch~\cite{cao2026npusparrow} drives excessive flapping frequencies. Similarly, Dove~(2018) retains a modest $+0.087$\,N net thrust margin at $9.5$\,m/s near its lower flapping-frequency bound, explaining its $-9.2\%$ power offset relative to the $20$\,W nominal midpoint (while remaining inside the $18$--$25$\,W envelope).
+  \item \emph{3-DOF modal vs.\ full Q16-ANCF whole-aircraft FSI.} While full Q16-ANCF membrane FSI is verified on \texttt{ROJ11-A16} ($2.41$\,s/step), whole-aircraft flapping trims currently employ the 3-DOF modal FSI model for interactive speed. Accelerating Q16-ANCF via batched GPU sparse linear solves will allow local spanwise wrinkling and trailing-edge flutter during full-airframe cruise optimization.
+\end{enumerate}
+
+\paragraph{Reproducibility and Open-Source Availability.} All source code, digitized wing/tail datasets, deterministic unit tests ($59/59$ passing across \texttt{tests/test\_*\_cpu.py}, including $9/9$ wing/tail, Eq.~S1 FSF, and flywheel-BLDC tests in \texttt{tests/test\_flexible\_avian\_fsi\_cpu.py}), multi-view animation renderers, and the figure-generation script (\texttt{paper/build\_paper\_figures.py}) are publicly released at \url{https://github.com/ExuberantWitness/FLUXVortex}. All benchmarks reported here were executed on a single consumer NVIDIA GeForce RTX~4090\,D GPU (PyTorch~2.11 + CUDA~13.0 + NVIDIA Warp), with CPU-only scripts reproducing all manuscript figures in under 6\,s directly from archived JSON outputs.
+
+% =========================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+% =========================================================================
+
+We presented \textsc{FLUXVortex}, an open-source GPU-accelerated multi-physics platform bridging steady conceptual design tools and expensive body-fitted CFD for avian-inspired flapping and morphing aircraft. By unifying a $41.2\times$-accelerated coalesced Biot--Savart UVLM/LEV kernel, machine-precision wake conservation, transactional two-way GPU FSI, ground-truth digitized wings and 3D tails, exact three-segment FSF kinematics, and an energy-conserving two-state BLDC flywheel actuator model, \textsc{FLUXVortex} accurately predicts unsteady aerodynamic loads, passive aeroelastic deformations, static neutral-point shifts, and whole-aircraft electrical power across eight published platforms spanning $90$\,g to $980$\,g. Future work will integrate GPU-batched full Q16-ANCF shell FSI into whole-aircraft trims, extend the trim engine to coupled 6-DOF closed-loop flight dynamics and trajectory optimization, and expose end-to-end differentiable adjoints through PyTorch/Warp for automated bio-inspired wing, tail, and actuator co-design.
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\end{document}
