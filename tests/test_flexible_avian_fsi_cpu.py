@@ -202,15 +202,20 @@ def test_exact_digitized_tails_and_flywheel_motor_conservation() -> None:
     assert math.isclose(t_low["area_m2"], 0.01775, rel_tol=1e-3)
     assert math.isclose(t_hi["area_m2"], 0.00813, rel_tol=1e-3)
 
-    # 3. Cloud Owl 13-pt V-fin (250 mm) & High-Speed Dove 180 mm H-tail + 66.5 mm V-fin
+    # 3. Cloud Owl 13-pt V-fin (250 mm) & identical Dove (2018) / High-Speed Dove 180 mm H-tail + 66.5 mm V-fin
     co = AVIAN_AIRCRAFT_REGISTRY["cloud_owl"]
     t_co = build_tail_geometry_and_aero(co.tail, alpha_deg=0.0, airspeed_m_s=7.5, rho=1.225)
     assert math.isclose(float(np.max(t_co["v_poly"][:, 2])), 0.250, abs_tol=1e-3)
     hs = AVIAN_AIRCRAFT_REGISTRY["dove_highspeed_2024"]
+    dv = AVIAN_AIRCRAFT_REGISTRY["dove_2018"]
     t_hs = build_tail_geometry_and_aero(hs.tail, alpha_deg=0.0, airspeed_m_s=13.3, rho=1.225)
+    t_dv = build_tail_geometry_and_aero(dv.tail, alpha_deg=0.0, airspeed_m_s=13.3, rho=1.225)
     span_hs = float(np.max(t_hs["h_quads"][:, :, 1]) - np.min(t_hs["h_quads"][:, :, 1]))
     assert math.isclose(span_hs, 0.180, abs_tol=1e-3)
     assert math.isclose(float(np.max(t_hs["v_poly"][:, 2])), 0.06653, abs_tol=1e-3)
+    assert np.allclose(t_dv["h_quads"], t_hs["h_quads"], atol=1e-12)
+    assert np.allclose(t_dv["v_poly"], t_hs["v_poly"], atol=1e-12)
+    assert math.isclose(t_dv["area_m2"], t_hs["area_m2"], rel_tol=1e-12)
 
     # 4. Flywheel BLDC motor model: strictly conserves cycle shaft energy and lowers RMS copper loss vs zero-inertia
     t_s = np.linspace(0.0, 0.25, 64, endpoint=False)

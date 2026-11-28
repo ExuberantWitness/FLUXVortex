@@ -479,13 +479,14 @@ def build_avian_aircraft_registry() -> dict[str, AvianAircraftSpec]:
                 structural_damping_ratio=0.16,
             ),
             tail=TailGeometrySpec(
-                tail_kind="pigeon_tail",    # Fig. 5 horizontal fan tail + vertical fin
-                span_m=0.145,
-                chord_m=0.095,
-                area_m2=0.0095,
-                tail_arm_m=0.195,
-                vertical_fin_height_m=0.070,
+                tail_kind="pigeon_tail",    # Identical Dove tail assembly shared with High-Speed Dove
+                span_m=0.180,               # Exact horizontal tail full span 180.0 mm (Liang 2020 Fig. 5)
+                chord_m=0.0802,             # Exact digitized center chord 80.2 mm (hinge 53.86 mm, flap 26.6 mm)
+                area_m2=0.01105,            # Exact digitized planform area
+                tail_arm_m=0.230,
+                vertical_fin_height_m=0.06653,  # Exact exposed fin height 66.53 mm
                 incidence_deg=-1.5,
+                tail_id="dove_2018",
             ),
             nominal_frequency_hz=10.5,      # 8-12 Hz
             frequency_bounds_hz=(8.0, 13.0),

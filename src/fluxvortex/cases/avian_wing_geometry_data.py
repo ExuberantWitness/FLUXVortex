@@ -320,6 +320,8 @@ DIGITIZED_TAILS: dict[str, DigitizedTailSpec] = {
         vfin_area_m2=0.003801,
     ),
 }
+# Dove (2018) and High-Speed Dove (2024) share the exact same tail assembly (180 mm H-tail + 66.5 mm V-fin)
+DIGITIZED_TAILS["dove_2018"] = DIGITIZED_TAILS["dove_highspeed_2024"]
 
 
 __all__ = [
