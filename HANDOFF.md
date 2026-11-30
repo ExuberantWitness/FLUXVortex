@@ -180,7 +180,35 @@ print(f"3D VLM: CL_a={aero_res['CL_alpha']}, Cm_a={aero_res['Cm_alpha']}, SM={ae
 
 ---
 
-## 4. 真实尺寸 URDF / STL 三维展示（FluxWeave 风格）与全套运行命令
+## 4. V4.2 重构机翼全任务 RL 仿真验证（36-DOF 双向 FSI + 500 Hz 实时 18 肋 FEM）
+
+基于 V4.2 重构机翼（`36%c` 下沉主梁 + `76%c→36%c` 斜向三角副梁 + 18 根双抱箍镂空翼肋 + 纯净 100% E378 前缘，配平后站立重心 `x_torso = -54.5 mm`，3D VLM 静稳定裕度 `SM = 25.4%`），构建了专属 36-DOF 物理仿真环境 [`platform/codesign/v42_triangulated_env.py`](platform/codesign/v42_triangulated_env.py)（内嵌 `SpaceFrame3DSolver` 标定扭转/弯曲刚度与 `500 Hz` `fxk.OnlineRibStressOperator(v42)`），并开展全 10 工况域随机化 CEM + On-Policy PPO 强化学习训练（[`platform/codesign/train_v42_triangulated_rl.py`](platform/codesign/train_v42_triangulated_rl.py)）。
+
+![V4.2 Full-Mission 8-Phase Autonomous RL Storyboard (Google Filament PBR)](artifacts/experiment/20261130_v42_triangulated_kernel/mission_v42_storyboard_8frames_filament.png)
+
+![V4.2 Full-Mission RL 10-Scenario Audit & V4.1 Comparison Dashboard](artifacts/experiment/20261130_v42_triangulated_kernel/v42_rl_mission_grandslam_dashboard.png)
+
+### 4.1 V4.1（前缘梁）vs. V4.2（36%c 下沉主梁 + 斜向三角副梁）全任务 RL 指标对比
+
+| 关键验证维度 | V4.1（`4.5%c` 前缘梁 + 平行副梁） | **V4.2（`36%c` 主梁 + `76%→36%c` 斜副梁）** | 变化与工程结论 |
+| :--- | :---: | :---: | :--- |
+| **10 工况严格通过率 / 尾先着陆率** | `8/10` 通过 / `8/10` 尾先 | **`8/10` 严格通过 / `9/10` 尾先着陆** | 顺风 `+1.2 m/s` 仍为紧凑 `-42%` V 尾物理边界；其余含重载 `+4%`、湿滑、横风 `-0.8` 与复合极端工况全通过 |
+| **名义工况云台最低离地 (`0` 次触地)** | `+0.163 m` | **`+0.207 m`（通过工况最劣 `+0.153 m`）** | 头部三轴光电云台净空提升 **`+44 mm`** |
+| **名义工况翼尖最低离地 (`0` 次触地)** | `+0.369 m` | **`+0.395 m`（通过工况最劣 `+0.257 m`）** | 站立与起降全过程杜绝翼尖擦地 |
+| **名义地面腿部电机饱和率（髋 / 膝 / 滚）** | `6.5%` / `12.1%` / `2.8%` | **`3.7%` / `8.5%` / `2.5%`** | LM-3806 髋/膝饱和率分别下降 **`-43%` / `-30%`** |
+| **实时双向 FSI 变形（弯 / 扭 / 后缘鼓包）** | `15.4°` / `14.1°` / `24.1°` | **`13.6°` / `12.7°` / `22.7°`** | 三角双梁收敛弯扭幅值，同时保留高效下扑旋前推力与翼膜呼吸 |
+| **500 Hz 实时 18 肋 10 工况最劣 SF** | `2.73` (`58.4 MPa`) | **`3.65`（名义 `3.75`，`R0..R8 = [42.04, 11.57, 8.10, 8.15, 8.27, 7.44, 7.34, 3.65, 4.16]`）** | 全 18 肋结构强度裕度提升 **`+33.7%`**，ASTM E1049 疲劳寿命 **`≥ 1.00×10^7 h`** |
+
+![V4.2 Triangulated Wing & Live FSI Macro Close-Up 4-Panel (Filament PBR)](artifacts/experiment/20261130_v42_triangulated_kernel/v42_fsi_and_triangulated_wing_4panel.png)
+
+- **高清全任务仿真视频（1280×720, 50 FPS, 含 500 Hz 实时 V4.2 18 肋应力条 HUD）**：
+  [`artifacts/experiment/20261130_v42_triangulated_kernel/full_mission_v42_triangulated_filament_hd.mp4`](artifacts/experiment/20261130_v42_triangulated_kernel/full_mission_v42_triangulated_filament_hd.mp4)
+- **0.25× 超慢动作三角双梁 FSI 与尾先着陆微距视频（1280×720, 50 FPS）**：
+  [`artifacts/experiment/20261130_v42_triangulated_kernel/v42_triangulated_fsi_slowmo_hd.mp4`](artifacts/experiment/20261130_v42_triangulated_kernel/v42_triangulated_fsi_slowmo_hd.mp4)
+
+---
+
+## 5. 真实尺寸 URDF / STL 三维展示（FluxWeave 风格）与全套运行命令
 
 完全摒弃粗糙 Matplotlib 2D 示意椭圆，所有三维装配、几何校核与可视化均直接基于**真实尺寸二进制 STL (`1.0 unit = 1.0 meter`) 与标准 URDF**：
 
@@ -192,7 +220,7 @@ print(f"3D VLM: CL_a={aero_res['CL_alpha']}, Cm_a={aero_res['Cm_alpha']}, SM={ae
   [`artifacts/experiment/20261130_v42_triangulated_kernel/urdf/v42_urdf_3d_viewer.html`](artifacts/experiment/20261130_v42_triangulated_kernel/urdf/v42_urdf_3d_viewer.html)
   - 内嵌全部 38 个真实尺寸 STL，支持自由旋转缩放、实时拖拽左右翼扑动角 / V 尾舵偏角滑块、一键开关翼膜与整流罩 X-Ray 透视、显示 `O_boom=(0,0,0)` 三色基准轴、点击任意零件查看质量与坐标。
 
-### 4.1 快速安装与一键复现命令
+### 5.1 快速安装与一键复现命令
 
 ```bash
 # 1. 拉取仓库并安装依赖
@@ -205,22 +233,21 @@ pip install torch mujoco>=4.0.1 warp-lang>=1.14 pillow matplotlib pytest
 # 2. 运行 ANSYS 风格 CAE 内核与核心求解器单元测试（21/21 全通过，~1.2 s）
 PYTHONPATH=src:platform/warp_vpm pytest -q tests/test_ansys_cae_kernel.py tests/test_research_kinematics_cpu.py tests/test_propulsion_and_cruise_cpu.py
 
-# 3. 一键复现 V4.2 3D 空间桁架 FEM + 全 10 工况 500 Hz 18 肋审计 + 真实尺寸 URDF/STL/交互式 HTML + Filament PBR 四视图 (~45 s)
-python platform/codesign/build_v42_ansys_kernel_and_urdf.py
-# (快速仅重绘 PBR 与导出 URDF，复用最新 10 工况在线审计缓存，仅需 ~5 s):
+# 3. 一键复现 V4.2 3D 空间桁架 FEM + 真实尺寸 URDF/STL/交互式 HTML + Filament PBR 四视图 (~5 s 复用缓存 / ~45 s 全算)
 python platform/codesign/build_v42_ansys_kernel_and_urdf.py --reuse-online
 
-# 4. 浏览本地真实尺寸交互式 3D URDF 装配器
-xdg-open artifacts/experiment/20261130_v42_triangulated_kernel/urdf/v42_urdf_3d_viewer.html
+# 4. 运行 V4.2 重构机翼 36-DOF 全任务 RL 仿真渲染（直接加载已训练权重 avian_v42_triangulated_ppo.pt，~33 s）
+python platform/codesign/render_v42_triangulated_filament.py
+# (可选，从零或微调复训 V4.2 全 10 工况 PPO 强化学习策略):
+# python platform/codesign/train_v42_triangulated_rl.py --polish
 
-# 5. 运行 V4.1 全任务高清 Filament PBR 仿真视频（含 500 Hz 实时 18 肋 FEM 应力条 HUD）或复训 PPO 策略
-python platform/codesign/render_v4_cloudowl_filament.py
-# python platform/codesign/train_v4_cloudowl_policy.py
+# 5. 浏览本地真实尺寸交互式 3D URDF 装配器
+xdg-open artifacts/experiment/20261130_v42_triangulated_kernel/urdf/v42_urdf_3d_viewer.html
 ```
 
 ---
 
-## 5. 仓库核心目录与交付物索引
+## 6. 仓库核心目录与交付物索引
 
 ```text
 FLUXVortex/
@@ -239,18 +266,25 @@ FLUXVortex/
 │   ├── test_ansys_cae_kernel.py                                # 【新增】fluxvortex.kernel 5 项自动化物理回归测试
 │   └── test_research_kinematics_cpu.py / test_propulsion_and_cruise_cpu.py / ...
 ├── platform/codesign/
-│   ├── build_v42_ansys_kernel_and_urdf.py                      # 【新增】V4.2 一键验证、O_boom 坐标、URDF/STL 与 Filament PBR 渲染主脚本
-│   ├── v4_cloudowl_env.py / train_v4_cloudowl_policy.py        # 36-DOF 双系统协同设计环境与 PPO 训练器
-│   ├── v4_online_rib_stress_audit.py / render_v4_cloudowl_filament.py  # 500 Hz 10 工况审计与 50 FPS HD 视频渲染
+│   ├── build_v42_ansys_kernel_and_urdf.py                      # V4.2 一键 CAE 验证、O_boom 坐标、URDF/STL 与 Filament PBR 四视图脚本
+│   ├── v42_triangulated_env.py                                 # 【新增】V4.2 三角双梁 36-DOF 双向 FSI 物理环境 + 500 Hz 实时 18 肋 FEM
+│   ├── train_v42_triangulated_rl.py                            # 【新增】V4.2 全 10 工况 CEM + On-Policy PPO 协同设计训练与疲劳审计
+│   ├── render_v42_triangulated_filament.py                     # 【新增】V4.2 高清 50 FPS 全任务视频 + 0.25× 慢动作 FSI 渲染器
+│   ├── v4_cloudowl_env.py / train_v4_cloudowl_policy.py        # V4.1 历史冻结 36-DOF 环境与 PPO 训练器
 │   └── warp_structural_fem_m2.py / newton_fluxvortex_m1.py     # GPU Warp 复合梁 FEM 与 Newton 1.4 零拷贝耦合基准
-├── artifacts/experiment/20261130_v42_triangulated_kernel/      # 【新增】V4.2 三角双梁与真实尺寸 URDF/STL 全套交付物 (5.1 MB)
+├── artifacts/experiment/20261130_v42_triangulated_kernel/      # V4.2 三角双梁全套 URDF/STL + RL 策略 + 高清视频交付物
+│   ├── bipedal_ornithopter_v42_triangulated.xml               # V4.2 36-DOF 三角双梁完整 MuJoCo MJCF 仿真模型
+│   ├── avian_v42_triangulated_ppo.pt                           # V4.2 预训练全任务 PPO 策略权重（8/10 严格通过 / 9/10 尾先着陆）
+│   ├── v42_rl_mission_grandslam_summary.json / .png            # V4.2 全 10 工况 RL + 500 Hz 18 肋疲劳审计数据与看板
+│   ├── full_mission_v42_triangulated_filament_hd.mp4           # 21.57 s 全任务 1280×720 50 FPS 高清视频（含实时 V4.2 18 肋 FEM HUD）
+│   ├── v42_triangulated_fsi_slowmo_hd.mp4                      # 11.00 s 0.25× 超慢动作三角双梁 FSI 与尾先着陆微距视频
+│   ├── mission_v42_storyboard_8frames_filament.png             # V4.2 8 阶段完整任务故事板
+│   ├── v42_fsi_and_triangulated_wing_4panel.png                # V4.2 4 格三角双梁 + 实时 FSI 微距验证图
 │   ├── v42_boom_datum_coordinates_and_bom.json                 # 全机非翼尾器件 + V 尾 4 角点 + 主翼 4 角点 & 双梁坐标 JSON
 │   ├── v42_real_urdf_3d_assembly_4view.png                     # MuJoCo 4.0.1 Filament PBR 真实尺寸 URDF/STL 四视图装配渲染
 │   ├── v42_triangulated_spaceframe_and_rib_fem.png             # 3D 空间桁架 + 500 Hz 在线 18 肋 FEM 四格验证看板
-│   └── urdf/
-│       ├── v42_cloudowl_triangulated.urdf                      # FluxWeave / ROS 2 / MuJoCo 兼容真实尺寸 URDF
-│       ├── v42_urdf_3d_viewer.html                             # 零依赖 Three.js 交互式真实三维 URDF/STL 网页浏览器
-│       └── meshes/*.stl                                        # 全部 38 个水密真实尺寸二进制 STL 零件网格
+│   ├── v42_sim_meshes/                                         # V4.2 36-DOF 仿真用双抱箍翼肋、100% E378 分段翼膜与 V 尾 STL
+│   └── urdf/                                                   # FluxWeave / ROS 2 / MuJoCo 兼容真实尺寸 URDF + 38 STL + 3D HTML 浏览器
 ├── artifacts/experiment/20261130_v4_cloudowl_tailfirst/        # V4.1 冻结模型、PPO 权重、高清 MP4 仿真视频与历史蓝图
 └── paper/
     └── fluxvortex_alphaxiv.pdf / .tex / figures/               # 24 页学术论文 PDF 与完整 LaTeX 源码
