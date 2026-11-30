@@ -44,3 +44,7 @@ researchpaper/
 !artifacts/experiment/20261130_v4_cloudowl_tailfirst/
 !artifacts/experiment/20261130_v4_cloudowl_tailfirst/**
 !artifacts/experiment/20261129_newton_fluxvortex_m1_m2/morphology_codesign_v21_m2.json
+
+# V4.2 Triangulated Cloud-Owl Real-Scale URDF/STL, Boom-Datum Coords & ANSYS-Style CAE Kernel Artifacts
+!artifacts/experiment/20261130_v42_triangulated_kernel/
+!artifacts/experiment/20261130_v42_triangulated_kernel/**

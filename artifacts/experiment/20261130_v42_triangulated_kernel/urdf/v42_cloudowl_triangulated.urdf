@@ -1,0 +1,265 @@
+<?xml version="1.0"?>
+<!-- FLUXVortex V4.2 Cloud-Owl 36-DOF Real-Scale URDF (FluxWeave / ROS 2 / RViz / MuJoCo Compatible) -->
+<!-- Coordinate Datum: base_link origin (0,0,0) = Foremost Tip of Fuselage Main Carbon Spine Boom! -->
+<!-- +X Forward (Nose), +Y Port (Left Wing), +Z Upward (Dorsal) | Real Scale: 1.0 unit = 1.0 meter -->
+<robot name="fluxvortex_v42_cloudowl_triangulated">
+  <mujoco>
+    <compiler discardvisual="false" strippath="false" meshdir="."/>
+  </mujoco>
+
+  <link name="base_link_o_boom">
+    <inertial>
+      <origin xyz="-0.21890 0.00000 0.01200" rpy="0 0 0"/>
+      <mass value="3.450"/>
+      <inertia ixx="0.044" ixy="0.0" ixz="0.0" iyy="0.115" iyz="0.0" izz="0.128"/>
+    </inertial>
+    <visual name="fuselage_fairing">
+      <origin xyz="-0.16000 0.00000 0.04600" rpy="0.00000 0.00000 0.00000"/>
+      <geometry><mesh filename="meshes/fuselage_fairing.stl" scale="1 1 1"/></geometry>
+      <material name="mat_fuselage_fairing"><color rgba="0.886 0.910 0.941 0.30"/></material>
+    </visual>
+    <visual name="central_spine_boom">
+      <origin xyz="0.00000 0.00000 0.00000" rpy="0.00000 0.00000 0.00000"/>
+      <geometry><mesh filename="meshes/central_spine_boom.stl" scale="1 1 1"/></geometry>
+      <material name="mat_central_spine_boom"><color rgba="0.118 0.161 0.231 1.00"/></material>
+    </visual>
+    <visual name="nose_gimbal">
+      <origin xyz="0.08500 0.00000 -0.00400" rpy="0.00000 0.00000 0.00000"/>
+      <geometry><mesh filename="meshes/nose_gimbal.stl" scale="1 1 1"/></geometry>
+      <material name="mat_nose_gimbal"><color rgba="0.059 0.090 0.165 1.00"/></material>
+    </visual>
+    <visual name="battery_48v">
+      <origin xyz="-0.20690 0.00000 0.03400" rpy="0.00000 0.00000 0.00000"/>
+      <geometry><mesh filename="meshes/battery_48v.stl" scale="1 1 1"/></geometry>
+      <material name="mat_battery_48v"><color rgba="0.918 0.702 0.031 1.00"/></material>
+    </visual>
+    <visual name="flight_controller">
+      <origin xyz="-0.23500 0.00000 0.07200" rpy="0.00000 0.00000 0.00000"/>
+      <geometry><mesh filename="meshes/flight_controller.stl" scale="1 1 1"/></geometry>
+      <material name="mat_flight_controller"><color rgba="0.055 0.647 0.914 1.00"/></material>
+    </visual>
+    <visual name="datalink_3in1">
+      <origin xyz="-0.30000 0.00000 0.06600" rpy="0.00000 0.00000 0.00000"/>
+      <geometry><mesh filename="meshes/datalink_3in1.stl" scale="1 1 1"/></geometry>
+      <material name="mat_datalink_3in1"><color rgba="0.957 0.247 0.369 1.00"/></material>
+    </visual>
+    <visual name="lumos_motor">
+      <origin xyz="-0.26200 0.03500 0.06200" rpy="0.00000 0.00000 0.00000"/>
+      <geometry><mesh filename="meshes/lumos_motor.stl" scale="1 1 1"/></geometry>
+      <material name="mat_lumos_motor"><color rgba="0.310 0.275 0.898 1.00"/></material>
+    </visual>
+    <visual name="lumos_motor_2">
+      <origin xyz="-0.26200 -0.03500 0.06200" rpy="0.00000 0.00000 0.00000"/>
+      <geometry><mesh filename="meshes/lumos_motor.stl" scale="1 1 1"/></geometry>
+      <material name="mat_lumos_motor_2"><color rgba="0.310 0.275 0.898 1.00"/></material>
+    </visual>
+    <visual name="skids_tail_and_belly">
+      <origin xyz="0.00000 0.00000 0.00000" rpy="0.00000 0.00000 0.00000"/>
+      <geometry><mesh filename="meshes/skids_tail_and_belly.stl" scale="1 1 1"/></geometry>
+      <material name="mat_skids_tail_and_belly"><color rgba="0.863 0.149 0.149 1.00"/></material>
+    </visual>
+    <visual name="leg_3dof_l">
+      <origin xyz="0.00000 0.00000 0.00000" rpy="0.00000 0.00000 0.00000"/>
+      <geometry><mesh filename="meshes/leg_3dof_l.stl" scale="1 1 1"/></geometry>
+      <material name="mat_leg_3dof_l"><color rgba="0.486 0.227 0.929 1.00"/></material>
+    </visual>
+    <visual name="leg_3dof_r">
+      <origin xyz="0.00000 0.00000 0.00000" rpy="0.00000 0.00000 0.00000"/>
+      <geometry><mesh filename="meshes/leg_3dof_r.stl" scale="1 1 1"/></geometry>
+      <material name="mat_leg_3dof_r"><color rgba="0.486 0.227 0.929 1.00"/></material>
+    </visual>
+    <visual name="vtail_stab_l">
+      <origin xyz="-1.21000 0.00600 0.11000" rpy="0.69813 0.00000 0.00000"/>
+      <geometry><mesh filename="meshes/vtail_stab_l.stl" scale="1 1 1"/></geometry>
+      <material name="mat_vtail_stab_l"><color rgba="0.063 0.725 0.506 1.00"/></material>
+    </visual>
+    <visual name="vtail_stab_r">
+      <origin xyz="-1.21000 -0.00600 0.11000" rpy="-0.69813 0.00000 0.00000"/>
+      <geometry><mesh filename="meshes/vtail_stab_r.stl" scale="1 1 1"/></geometry>
+      <material name="mat_vtail_stab_r"><color rgba="0.063 0.725 0.506 1.00"/></material>
+    </visual>
+  </link>
+
+  <link name="wing_left_link">
+    <inertial>
+      <origin xyz="-0.02 0.52 0.01" rpy="0 0 0"/>
+      <mass value="0.214"/>
+      <inertia ixx="0.044" ixy="0.0" ixz="0.0" iyy="0.003" iyz="0.0" izz="0.046"/>
+    </inertial>
+    <visual name="wing_main_spar_36pct_l">
+      <origin xyz="0.26201 -0.03500 -0.06604" rpy="0.00000 0.00000 0.00000"/>
+      <geometry><mesh filename="meshes/wing_main_spar_36pct_l.stl" scale="1 1 1"/></geometry>
+      <material name="mat_wing_main_spar_36pct_l"><color rgba="0.067 0.094 0.153 1.00"/></material>
+    </visual>
+    <visual name="wing_oblique_spar_tri_l">
+      <origin xyz="0.26201 -0.03500 -0.06604" rpy="0.00000 0.00000 0.00000"/>
+      <geometry><mesh filename="meshes/wing_oblique_spar_tri_l.stl" scale="1 1 1"/></geometry>
+      <material name="mat_wing_oblique_spar_tri_l"><color rgba="0.961 0.620 0.043 1.00"/></material>
+    </visual>
+    <visual name="rib_v42_l_0">
+      <origin xyz="0.13201 0.04524 -0.01804" rpy="0.00000 0.00000 0.00000"/>
+      <geometry><mesh filename="meshes/rib_v42_l_0.stl" scale="1 1 1"/></geometry>
+      <material name="mat_rib_v42_l_0"><color rgba="0.200 0.255 0.333 1.00"/></material>
+    </visual>
+    <visual name="rib_v42_l_1">
+      <origin xyz="0.13235 0.18096 -0.01804" rpy="0.00000 0.00000 0.00000"/>
+      <geometry><mesh filename="meshes/rib_v42_l_1.stl" scale="1 1 1"/></geometry>
+      <material name="mat_rib_v42_l_1"><color rgba="0.200 0.255 0.333 1.00"/></material>
+    </visual>
+    <visual name="rib_v42_l_2">
+      <origin xyz="0.13367 0.31668 -0.01804" rpy="0.00000 0.00000 0.00000"/>
+      <geometry><mesh filename="meshes/rib_v42_l_2.stl" scale="1 1 1"/></geometry>
+      <material name="mat_rib_v42_l_2"><color rgba="0.200 0.255 0.333 1.00"/></material>
+    </visual>
+    <visual name="rib_v42_l_3">
+      <origin xyz="0.13488 0.45240 -0.01804" rpy="0.00000 0.00000 0.00000"/>
+      <geometry><mesh filename="meshes/rib_v42_l_3.stl" scale="1 1 1"/></geometry>
+      <material name="mat_rib_v42_l_3"><color rgba="0.200 0.255 0.333 1.00"/></material>
+    </visual>
+    <visual name="rib_v42_l_4">
+      <origin xyz="0.13605 0.58812 -0.01804" rpy="0.00000 0.00000 0.00000"/>
+      <geometry><mesh filename="meshes/rib_v42_l_4.stl" scale="1 1 1"/></geometry>
+      <material name="mat_rib_v42_l_4"><color rgba="0.200 0.255 0.333 1.00"/></material>
+    </visual>
+    <visual name="rib_v42_l_5">
+      <origin xyz="0.13842 0.72384 -0.01804" rpy="0.00000 0.00000 0.00000"/>
+      <geometry><mesh filename="meshes/rib_v42_l_5.stl" scale="1 1 1"/></geometry>
+      <material name="mat_rib_v42_l_5"><color rgba="0.200 0.255 0.333 1.00"/></material>
+    </visual>
+    <visual name="rib_v42_l_6">
+      <origin xyz="0.14072 0.85956 -0.01804" rpy="0.00000 0.00000 0.00000"/>
+      <geometry><mesh filename="meshes/rib_v42_l_6.stl" scale="1 1 1"/></geometry>
+      <material name="mat_rib_v42_l_6"><color rgba="0.200 0.255 0.333 1.00"/></material>
+    </visual>
+    <visual name="rib_v42_l_7">
+      <origin xyz="0.14195 0.98397 -0.01804" rpy="0.00000 0.00000 0.00000"/>
+      <geometry><mesh filename="meshes/rib_v42_l_7.stl" scale="1 1 1"/></geometry>
+      <material name="mat_rib_v42_l_7"><color rgba="0.200 0.255 0.333 1.00"/></material>
+    </visual>
+    <visual name="rib_v42_l_8">
+      <origin xyz="0.14462 1.08576 -0.01804" rpy="0.00000 0.00000 0.00000"/>
+      <geometry><mesh filename="meshes/rib_v42_l_8.stl" scale="1 1 1"/></geometry>
+      <material name="mat_rib_v42_l_8"><color rgba="0.200 0.255 0.333 1.00"/></material>
+    </visual>
+    <visual name="wing_skin_e378_l">
+      <origin xyz="0.26201 -0.03500 -0.06604" rpy="0.00000 0.00000 0.00000"/>
+      <geometry><mesh filename="meshes/wing_skin_e378_l.stl" scale="1 1 1"/></geometry>
+      <material name="mat_wing_skin_e378_l"><color rgba="0.220 0.741 0.973 0.35"/></material>
+    </visual>
+  </link>
+  <joint name="wing_flap_l" type="revolute">
+    <parent link="base_link_o_boom"/>
+    <child link="wing_left_link"/>
+    <origin xyz="-0.26201 0.03500 0.06604" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-0.942" upper="1.379" effort="60.0" velocity="16.7"/>
+  </joint>
+
+  <link name="wing_right_link">
+    <inertial>
+      <origin xyz="-0.02 -0.52 0.01" rpy="0 0 0"/>
+      <mass value="0.214"/>
+      <inertia ixx="0.044" ixy="0.0" ixz="0.0" iyy="0.003" iyz="0.0" izz="0.046"/>
+    </inertial>
+    <visual name="wing_main_spar_36pct_r">
+      <origin xyz="0.26201 0.03500 -0.06604" rpy="0.00000 0.00000 0.00000"/>
+      <geometry><mesh filename="meshes/wing_main_spar_36pct_r.stl" scale="1 1 1"/></geometry>
+      <material name="mat_wing_main_spar_36pct_r"><color rgba="0.067 0.094 0.153 1.00"/></material>
+    </visual>
+    <visual name="wing_oblique_spar_tri_r">
+      <origin xyz="0.26201 0.03500 -0.06604" rpy="0.00000 0.00000 0.00000"/>
+      <geometry><mesh filename="meshes/wing_oblique_spar_tri_r.stl" scale="1 1 1"/></geometry>
+      <material name="mat_wing_oblique_spar_tri_r"><color rgba="0.961 0.620 0.043 1.00"/></material>
+    </visual>
+    <visual name="rib_v42_r_0">
+      <origin xyz="0.13201 -0.04524 -0.01804" rpy="0.00000 0.00000 0.00000"/>
+      <geometry><mesh filename="meshes/rib_v42_r_0.stl" scale="1 1 1"/></geometry>
+      <material name="mat_rib_v42_r_0"><color rgba="0.200 0.255 0.333 1.00"/></material>
+    </visual>
+    <visual name="rib_v42_r_1">
+      <origin xyz="0.13235 -0.18096 -0.01804" rpy="0.00000 0.00000 0.00000"/>
+      <geometry><mesh filename="meshes/rib_v42_r_1.stl" scale="1 1 1"/></geometry>
+      <material name="mat_rib_v42_r_1"><color rgba="0.200 0.255 0.333 1.00"/></material>
+    </visual>
+    <visual name="rib_v42_r_2">
+      <origin xyz="0.13367 -0.31668 -0.01804" rpy="0.00000 0.00000 0.00000"/>
+      <geometry><mesh filename="meshes/rib_v42_r_2.stl" scale="1 1 1"/></geometry>
+      <material name="mat_rib_v42_r_2"><color rgba="0.200 0.255 0.333 1.00"/></material>
+    </visual>
+    <visual name="rib_v42_r_3">
+      <origin xyz="0.13488 -0.45240 -0.01804" rpy="0.00000 0.00000 0.00000"/>
+      <geometry><mesh filename="meshes/rib_v42_r_3.stl" scale="1 1 1"/></geometry>
+      <material name="mat_rib_v42_r_3"><color rgba="0.200 0.255 0.333 1.00"/></material>
+    </visual>
+    <visual name="rib_v42_r_4">
+      <origin xyz="0.13605 -0.58812 -0.01804" rpy="0.00000 0.00000 0.00000"/>
+      <geometry><mesh filename="meshes/rib_v42_r_4.stl" scale="1 1 1"/></geometry>
+      <material name="mat_rib_v42_r_4"><color rgba="0.200 0.255 0.333 1.00"/></material>
+    </visual>
+    <visual name="rib_v42_r_5">
+      <origin xyz="0.13842 -0.72384 -0.01804" rpy="0.00000 0.00000 0.00000"/>
+      <geometry><mesh filename="meshes/rib_v42_r_5.stl" scale="1 1 1"/></geometry>
+      <material name="mat_rib_v42_r_5"><color rgba="0.200 0.255 0.333 1.00"/></material>
+    </visual>
+    <visual name="rib_v42_r_6">
+      <origin xyz="0.14072 -0.85956 -0.01804" rpy="0.00000 0.00000 0.00000"/>
+      <geometry><mesh filename="meshes/rib_v42_r_6.stl" scale="1 1 1"/></geometry>
+      <material name="mat_rib_v42_r_6"><color rgba="0.200 0.255 0.333 1.00"/></material>
+    </visual>
+    <visual name="rib_v42_r_7">
+      <origin xyz="0.14195 -0.98397 -0.01804" rpy="0.00000 0.00000 0.00000"/>
+      <geometry><mesh filename="meshes/rib_v42_r_7.stl" scale="1 1 1"/></geometry>
+      <material name="mat_rib_v42_r_7"><color rgba="0.200 0.255 0.333 1.00"/></material>
+    </visual>
+    <visual name="rib_v42_r_8">
+      <origin xyz="0.14462 -1.08576 -0.01804" rpy="0.00000 0.00000 0.00000"/>
+      <geometry><mesh filename="meshes/rib_v42_r_8.stl" scale="1 1 1"/></geometry>
+      <material name="mat_rib_v42_r_8"><color rgba="0.200 0.255 0.333 1.00"/></material>
+    </visual>
+    <visual name="wing_skin_e378_r">
+      <origin xyz="0.26201 0.03500 -0.06604" rpy="0.00000 0.00000 0.00000"/>
+      <geometry><mesh filename="meshes/wing_skin_e378_r.stl" scale="1 1 1"/></geometry>
+      <material name="mat_wing_skin_e378_r"><color rgba="0.220 0.741 0.973 0.35"/></material>
+    </visual>
+  </link>
+  <joint name="wing_flap_r" type="revolute">
+    <parent link="base_link_o_boom"/>
+    <child link="wing_right_link"/>
+    <origin xyz="-0.26201 -0.03500 0.06604" rpy="0 0 0"/>
+    <axis xyz="-1 0 0"/>
+    <limit lower="-0.942" upper="1.379" effort="60.0" velocity="16.7"/>
+  </joint>
+
+  <link name="vtail_ruddervator_left">
+    <inertial><origin xyz="-0.035 0.14 0" rpy="0 0 0"/><mass value="0.006"/><inertia ixx="5e-5" ixy="0" ixz="0" iyy="2e-5" iyz="0" izz="6e-5"/></inertial>
+    <visual name="vtail_rudv_l">
+      <origin xyz="0.00000 0.00000 0.00000" rpy="0.69813 0.00000 0.00000"/>
+      <geometry><mesh filename="meshes/vtail_rudv_l.stl" scale="1 1 1"/></geometry>
+      <material name="mat_vtail_rudv_l"><color rgba="0.976 0.451 0.086 1.00"/></material>
+    </visual>
+  </link>
+  <joint name="ruddervator_l" type="revolute">
+    <parent link="base_link_o_boom"/>
+    <child link="vtail_ruddervator_left"/>
+    <origin xyz="-1.29732 0.00600 0.11000" rpy="0 0 0"/>
+    <axis xyz="0.11 0.994 0"/>
+    <limit lower="-0.663" upper="0.663" effort="2.0" velocity="12.0"/>
+  </joint>
+
+  <link name="vtail_ruddervator_right">
+    <inertial><origin xyz="-0.035 -0.14 0" rpy="0 0 0"/><mass value="0.006"/><inertia ixx="5e-5" ixy="0" ixz="0" iyy="2e-5" iyz="0" izz="6e-5"/></inertial>
+    <visual name="vtail_rudv_r">
+      <origin xyz="0.00000 0.00000 0.00000" rpy="-0.69813 0.00000 0.00000"/>
+      <geometry><mesh filename="meshes/vtail_rudv_r.stl" scale="1 1 1"/></geometry>
+      <material name="mat_vtail_rudv_r"><color rgba="0.976 0.451 0.086 1.00"/></material>
+    </visual>
+  </link>
+  <joint name="ruddervator_r" type="revolute">
+    <parent link="base_link_o_boom"/>
+    <child link="vtail_ruddervator_right"/>
+    <origin xyz="-1.29732 -0.00600 0.11000" rpy="0 0 0"/>
+    <axis xyz="-0.11 0.994 0"/>
+    <limit lower="-0.663" upper="0.663" effort="2.0" velocity="12.0"/>
+  </joint>
+
+</robot>

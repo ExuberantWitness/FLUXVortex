@@ -1,0 +1,656 @@
+{
+  "aircraft_name": "FLUXVortex V4.2 Cloud-Owl Triangulated Dual-Spar 36-DOF Ornithopter",
+  "datum_definition": {
+    "origin_name": "O_boom = Foremost Tip of Fuselage Main Carbon Spine Beam (机身主梁最前端)",
+    "origin_in_legacy_torso_mm": [
+      160.0,
+      0.0,
+      -46.0
+    ],
+    "axes": "+X Forward (Nose), +Y Left Wing (Port), +Z Upward (Dorsal)",
+    "units": "mm"
+  },
+  "req1_req2_wing_spar_redesign": {
+    "main_spar_chord_station": "36.0%c (Eppler E378 max-camber dome ~8.0%c, straight Ø20->Ø12->Ø8 mm T700 CFRP tube)",
+    "upper_skin_clearance": {
+      "all_clear_under_upper_skin": true,
+      "min_clearance_mm": 1.0,
+      "min_clearance_location": "oblique_rear_spar@eta=0.00(xi=0.76)"
+    },
+    "oblique_rear_spar": "76.0%c root -> physically joined into Main Spar at eta=0.90 (Ø10->Ø8 mm T700 CFRP, closed 3D triangulated A-frame!)",
+    "space_frame_3d_comparison": {
+      "single_spar_36pct": {
+        "tip_z_mm": 62.08,
+        "tip_twist_deg": -12.68,
+        "main_root_moment_nm": 40.8,
+        "main_root_torque_nm": 4.42,
+        "sec_axial_n": 0.0,
+        "min_sf": 2.96,
+        "mass_1wing_g": 73.76
+      },
+      "unconnected_parallel": {
+        "tip_z_mm": 47.56,
+        "tip_twist_deg": -8.98,
+        "main_root_moment_nm": 30.62,
+        "main_root_torque_nm": 2.96,
+        "sec_axial_n": -0.21,
+        "min_sf": 3.75,
+        "mass_1wing_g": 114.1
+      },
+      "v42_triangulated": {
+        "tip_z_mm": 51.36,
+        "tip_twist_deg": -8.07,
+        "main_root_moment_nm": 39.64,
+        "main_root_torque_nm": 1.33,
+        "sec_axial_n": -10.78,
+        "min_sf": 4.26,
+        "min_sf_brazier": 7.93,
+        "mass_1wing_g": 114.38,
+        "per_spar": {
+          "main_spar": {
+            "max_sigma_mpa": 146.9,
+            "max_tau_mpa": 13.07,
+            "max_M_nm": 39.64,
+            "max_N_n": 9.85,
+            "min_sf": 4.26,
+            "min_sf_brazier": 7.93
+          },
+          "oblique_rear_spar": {
+            "max_sigma_mpa": 92.79,
+            "max_tau_mpa": 8.01,
+            "max_M_nm": 3.17,
+            "max_N_n": 10.78,
+            "min_sf": 6.81,
+            "min_sf_brazier": 36.51
+          }
+        }
+      }
+    },
+    "online_500hz_10scen_rib_fem": {
+      "n_scenarios": 10,
+      "n_pass": 8,
+      "all_18_ribs_pass_sf_2_5": true,
+      "nominal_min_sf": 3.596,
+      "worst_of_10_min_sf": 3.57,
+      "worst_of_10_fatigue_hours": 10000000.0,
+      "per_rib_worst10_sf": [
+        39.24,
+        10.95,
+        8.89,
+        8.86,
+        8.82,
+        8.01,
+        7.69,
+        3.57,
+        4.03
+      ]
+    }
+  },
+  "req3_non_wing_non_tail_equipment_o_boom_mm": [
+    {
+      "id": "DEV-01",
+      "name": "3-Axis Stabilized Nose Gimbal (Center)",
+      "qty": 1,
+      "mass_g": 177.0,
+      "pos_o_boom_mm": [
+        85.0,
+        0.0,
+        -4.0
+      ],
+      "dims_mm": "Ø64 sphere + Ø30×18 lens (bottom z=-36 mm rel O_boom)",
+      "notes": "Forward nose payload bulkhead (+85 mm forward of boom tip)"
+    },
+    {
+      "id": "DEV-02",
+      "name": "LUMOS-P-60-30 Wing Flap Actuator (Left)",
+      "qty": 1,
+      "mass_g": 570.0,
+      "pos_o_boom_mm": [
+        -262.0,
+        35.0,
+        62.0
+      ],
+      "dims_mm": "Ø64 × 58 mm (aligned to 36%c straight Main Spar axis!)",
+      "notes": "48V 30:1 direct-drive flapping motor aligned coaxial with 36%c Main Carbon Spar"
+    },
+    {
+      "id": "DEV-03",
+      "name": "LUMOS-P-60-30 Wing Flap Actuator (Right)",
+      "qty": 1,
+      "mass_g": 570.0,
+      "pos_o_boom_mm": [
+        -262.0,
+        -35.0,
+        62.0
+      ],
+      "dims_mm": "Ø64 × 58 mm (aligned to 36%c straight Main Spar axis!)",
+      "notes": "Symmetric starboard flapping motor"
+    },
+    {
+      "id": "DEV-04",
+      "name": "48 V 222 Wh Flight Battery Pack (Sliding CG Rail)",
+      "qty": 1,
+      "mass_g": 500.0,
+      "pos_o_boom_mm": [
+        -206.9,
+        0.0,
+        34.0
+      ],
+      "dims_mm": "140 × 64 × 48 mm (±25 mm CG slide)",
+      "notes": "Mid-fuselage ventral bay above carbon spine"
+    },
+    {
+      "id": "DEV-05",
+      "name": "Autopilot Flight Controller + IMU + Dual CAN-FD PDB",
+      "qty": 1,
+      "mass_g": 100.0,
+      "pos_o_boom_mm": [
+        -235.0,
+        0.0,
+        72.0
+      ],
+      "dims_mm": "72 × 46 × 22 mm",
+      "notes": "Vibration-isolated dorsal avionics deck"
+    },
+    {
+      "id": "DEV-06",
+      "name": "3-in-1 Digital VTX / Telemetry / RC Data Link",
+      "qty": 1,
+      "mass_g": 132.0,
+      "pos_o_boom_mm": [
+        -300.0,
+        0.0,
+        66.0
+      ],
+      "dims_mm": "78 × 48 × 18 mm",
+      "notes": "Aft avionics bay"
+    },
+    {
+      "id": "DEV-07",
+      "name": "Unitree J288 Hip-Roll Servo + 5:1 Gear (Left / Right)",
+      "qty": 2,
+      "mass_g": 136.0,
+      "pos_o_boom_mm": {
+        "left": [
+          -231.0,
+          78.3,
+          -37.4
+        ],
+        "right": [
+          -231.0,
+          -78.3,
+          -37.4
+        ]
+      },
+      "dims_mm": "20 × 34 × 26 mm servo + Ø30×32 mm housing",
+      "notes": "6.75 Nm peak hip roll axis"
+    },
+    {
+      "id": "DEV-08",
+      "name": "LM-N-3806-25 Hip-Pitch Actuator (Left / Right)",
+      "qty": 2,
+      "mass_g": 386.0,
+      "pos_o_boom_mm": {
+        "left": [
+          -231.0,
+          78.3,
+          -37.4
+        ],
+        "right": [
+          -231.0,
+          -78.3,
+          -37.4
+        ]
+      },
+      "dims_mm": "Ø42 × 46.4 mm each (193 g ea)",
+      "notes": "48V CAN-FD 25:1, 2.7/9.0 Nm"
+    },
+    {
+      "id": "DEV-09",
+      "name": "LM-N-3806-25 Proximal Knee Actuator (Left / Right)",
+      "qty": 2,
+      "mass_g": 386.0,
+      "pos_o_boom_mm": {
+        "left": [
+          -267.0,
+          78.3,
+          -47.4
+        ],
+        "right": [
+          -267.0,
+          -78.3,
+          -47.4
+        ]
+      },
+      "dims_mm": "Ø42 × 46.4 mm each (co-located at hip cluster)",
+      "notes": "Drives knee pitch via belt/link + 3.6 Nm/rad tendon"
+    },
+    {
+      "id": "DEV-10",
+      "name": "Reverse-Knee Joint / Point-Foot Centers (Standing Stance, L/R)",
+      "qty": 2,
+      "mass_g": 135.5,
+      "pos_o_boom_mm": {
+        "knee_left": [
+          -361.27,
+          78.3,
+          -211.2
+        ],
+        "knee_right": [
+          -361.27,
+          -78.3,
+          -211.2
+        ],
+        "foot_center_left": [
+          -223.0,
+          78.3,
+          -422.72
+        ],
+        "foot_center_right": [
+          -223.0,
+          -78.3,
+          -422.72
+        ],
+        "foot_ground_contact_left": [
+          -212.06,
+          78.3,
+          -439.46
+        ],
+        "foot_ground_contact_right": [
+          -212.06,
+          -78.3,
+          -439.46
+        ]
+      },
+      "dims_mm": "Femur Ø14×12×217.2 mm; Tibia Ø12×10×252.7 mm; Rubber sphere Ø44 mm",
+      "notes": "Exact MuJoCo reset_standing() reverse-knee pose; 100% horizontal-aft cruise leg tuck"
+    },
+    {
+      "id": "DEV-11",
+      "name": "Central Carbon Spine Main Boom (Fwd Horizontal + Aft Upswept)",
+      "qty": 1,
+      "mass_g": 136.0,
+      "pos_o_boom_mm": {
+        "foremost_tip_DATUM_ORIGIN": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "bend_knee_junction": [
+          -610.0,
+          0.0,
+          0.0
+        ],
+        "aft_boom_end": [
+          -1350.0,
+          0.0,
+          100.0
+        ]
+      },
+      "dims_mm": "Fwd Ø22×20 (L=610 mm) + Aft upswept Ø21×19 (L=746.7 mm, +100 mm rise)",
+      "notes": "Foremost tip (0, 0, 0) mm is the global datum O_boom"
+    },
+    {
+      "id": "DEV-12",
+      "name": "Streamlined PLA-Aero Fuselage Fairing",
+      "qty": 1,
+      "mass_g": 62.0,
+      "pos_o_boom_mm": {
+        "center_bbox": [
+          -202.5,
+          0.0,
+          34.0
+        ],
+        "nose_tip": [
+          145.0,
+          0.0,
+          34.0
+        ],
+        "tail_cone_end": [
+          -550.0,
+          0.0,
+          34.0
+        ]
+      },
+      "dims_mm": "695 × 160 × 144 mm",
+      "notes": "Encloses LUMOS, battery, FC, link & forward spine"
+    },
+    {
+      "id": "DEV-13",
+      "name": "Dual-Socket Wing-Root CNC Hub + Hip Saddle",
+      "qty": 1,
+      "mass_g": 68.0,
+      "pos_o_boom_mm": [
+        -262.0,
+        0.0,
+        22.0
+      ],
+      "dims_mm": "170 × 70 × 45 mm structural bulkhead",
+      "notes": "Sockets BOTH 36%c Main Spar AND 76%c Oblique Rear Spar into rotating wing-root hub"
+    },
+    {
+      "id": "DEV-14",
+      "name": "Ventral Elastic Wing Unloading Cord Anchors (L/R)",
+      "qty": 2,
+      "mass_g": 43.0,
+      "pos_o_boom_mm": {
+        "belly_l": [
+          -150.0,
+          20.0,
+          -22.0
+        ],
+        "belly_r": [
+          -150.0,
+          -20.0,
+          -22.0
+        ]
+      },
+      "dims_mm": "3× Ø6×3 mm latex tubes / wing (k=0.55 Nm/rad)",
+      "notes": "Connects belly anchor to inboard wing horn"
+    },
+    {
+      "id": "DEV-15",
+      "name": "Ventral Carbon Belly Keel Skid",
+      "qty": 1,
+      "mass_g": 18.0,
+      "pos_o_boom_mm": [
+        -240.0,
+        0.0,
+        -54.0
+      ],
+      "dims_mm": "280 × 164 × 24 mm",
+      "notes": "Ventral protection rail"
+    },
+    {
+      "id": "DEV-16",
+      "name": "Compliant Carbon/Silicone Tail Skid (Pad Center & Bottom)",
+      "qty": 1,
+      "mass_g": 16.0,
+      "pos_o_boom_mm": {
+        "pad_center": [
+          -940.0,
+          0.0,
+          -49.0
+        ],
+        "bottom_contact": [
+          -940.0,
+          0.0,
+          -67.0
+        ]
+      },
+      "dims_mm": "Ø36 mm silicone sphere on Ø11/9 mm carbon V-struts",
+      "notes": "Primary tail-first touchdown contact point"
+    },
+    {
+      "id": "DEV-17",
+      "name": "V-Tail Flush Carbon Boom Collar & 2× Ruddervator Servos",
+      "qty": 1,
+      "mass_g": 28.0,
+      "pos_o_boom_mm": {
+        "saddle_center": [
+          -1240.0,
+          0.0,
+          98.0
+        ],
+        "servo_left": [
+          -1230.0,
+          17.0,
+          94.0
+        ],
+        "servo_right": [
+          -1230.0,
+          -17.0,
+          94.0
+        ]
+      },
+      "dims_mm": "Saddle 170×30×32 mm; 2× 32×16×22 mm digital servos",
+      "notes": "0 mm gap flush seat on upswept boom"
+    },
+    {
+      "id": "DEV-18",
+      "name": "Whole-Aircraft Center of Gravity (Standing & Cruise-Tucked)",
+      "qty": 1,
+      "mass_g": 3954.0,
+      "pos_o_boom_mm": {
+        "standing_cg": [
+          -214.49,
+          0.0,
+          37.27
+        ],
+        "cruise_tucked_cg": [
+          -218.9,
+          0.0,
+          12.0
+        ]
+      },
+      "dims_mm": "Deploy CG shift Δx = +4.4 mm",
+      "notes": "Computed directly from live MuJoCo 36-DOF mass distribution"
+    }
+  ],
+  "req4_vtail_four_corners_o_boom_mm": {
+    "left_blade": {
+      "root_le_mm": [
+        -1151.0,
+        6.0,
+        110.0
+      ],
+      "root_te_mm": [
+        -1387.0,
+        6.0,
+        110.0
+      ],
+      "tip_le_mm": [
+        -1214.0,
+        336.0,
+        386.9
+      ],
+      "tip_te_mm": [
+        -1378.0,
+        336.0,
+        386.9
+      ]
+    },
+    "right_blade": {
+      "root_le_mm": [
+        -1151.0,
+        -6.0,
+        110.0
+      ],
+      "root_te_mm": [
+        -1387.0,
+        -6.0,
+        110.0
+      ],
+      "tip_le_mm": [
+        -1214.0,
+        -336.0,
+        386.9
+      ],
+      "tip_te_mm": [
+        -1378.0,
+        -336.0,
+        386.9
+      ]
+    }
+  },
+  "req5_main_wing_four_corners_and_spars_o_boom_mm": {
+    "horizontal_reference_0deg": {
+      "left_wing": {
+        "root_le_mm": [
+          -130.0,
+          35.0,
+          48.0
+        ],
+        "root_te_mm": [
+          -496.71,
+          35.0,
+          48.0
+        ],
+        "tip_le_mm": [
+          -117.37,
+          1166.0,
+          48.0
+        ],
+        "tip_te_mm": [
+          -237.32,
+          1166.0,
+          48.0
+        ]
+      },
+      "right_wing": {
+        "root_le_mm": [
+          -130.0,
+          -35.0,
+          48.0
+        ],
+        "root_te_mm": [
+          -496.71,
+          -35.0,
+          48.0
+        ],
+        "tip_le_mm": [
+          -117.37,
+          -1166.0,
+          48.0
+        ],
+        "tip_te_mm": [
+          -237.32,
+          -1166.0,
+          48.0
+        ]
+      }
+    },
+    "standing_dihedral_32deg": {
+      "left_wing": {
+        "root_le_mm": [
+          -130.0,
+          35.0,
+          48.0
+        ],
+        "root_te_mm": [
+          -496.71,
+          35.0,
+          48.0
+        ],
+        "tip_le_mm": [
+          -117.37,
+          994.14,
+          647.34
+        ],
+        "tip_te_mm": [
+          -237.32,
+          994.14,
+          647.34
+        ]
+      },
+      "right_wing": {
+        "root_le_mm": [
+          -130.0,
+          -35.0,
+          48.0
+        ],
+        "root_te_mm": [
+          -496.71,
+          -35.0,
+          48.0
+        ],
+        "tip_le_mm": [
+          -117.37,
+          -994.14,
+          647.34
+        ],
+        "tip_te_mm": [
+          -237.32,
+          -994.14,
+          647.34
+        ]
+      }
+    },
+    "triangulated_spar_3d_keypoints_0deg": {
+      "left_wing": {
+        "main_spar_36pct_root_mm": [
+          -262.01,
+          35.0,
+          66.04
+        ],
+        "main_spar_step_eta0384_mm": [
+          -262.01,
+          469.3,
+          59.42
+        ],
+        "main_spar_tri_junction_eta090_mm": [
+          -262.01,
+          1052.9,
+          50.54
+        ],
+        "main_spar_tip_eta096_mm": [
+          -262.01,
+          1120.76,
+          49.5
+        ],
+        "oblique_rear_spar_root_76pct_mm": [
+          -408.7,
+          35.0,
+          54.22
+        ],
+        "oblique_rear_spar_step_eta050_mm": [
+          -327.21,
+          600.5,
+          52.18
+        ],
+        "oblique_rear_spar_join_eta090_mm": [
+          -262.01,
+          1052.9,
+          50.54
+        ]
+      },
+      "right_wing": {
+        "main_spar_36pct_root_mm": [
+          -262.01,
+          -35.0,
+          66.04
+        ],
+        "main_spar_step_eta0384_mm": [
+          -262.01,
+          -469.3,
+          59.42
+        ],
+        "main_spar_tri_junction_eta090_mm": [
+          -262.01,
+          -1052.9,
+          50.54
+        ],
+        "main_spar_tip_eta096_mm": [
+          -262.01,
+          -1120.76,
+          49.5
+        ],
+        "oblique_rear_spar_root_76pct_mm": [
+          -408.7,
+          -35.0,
+          54.22
+        ],
+        "oblique_rear_spar_step_eta050_mm": [
+          -327.21,
+          -600.5,
+          52.18
+        ],
+        "oblique_rear_spar_join_eta090_mm": [
+          -262.01,
+          -1052.9,
+          50.54
+        ]
+      }
+    }
+  },
+  "req6_real_scale_urdf_and_viewer": {
+    "urdf_file": "artifacts/experiment/20261130_v42_triangulated_kernel/urdf/v42_cloudowl_triangulated.urdf",
+    "interactive_3d_html_viewer": "artifacts/experiment/20261130_v42_triangulated_kernel/urdf/v42_urdf_3d_viewer.html",
+    "n_real_scale_stl_meshes": 38,
+    "mujoco_urdf_verified": {
+      "nbody": 5,
+      "nmesh": 38,
+      "njnt": 4
+    }
+  }
+}

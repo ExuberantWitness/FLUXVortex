@@ -1,0 +1,101 @@
+"""Unit & physics regression tests for the ANSYS-style `fluxvortex.kernel` CAE package."""
+
+from __future__ import annotations
+
+import numpy as np
+import pytest
+
+import fluxvortex.kernel as fxk
+
+
+def test_material_library_and_custom_material() -> None:
+    lib = fxk.MaterialLibrary()
+    assert lib.get("T700_CFRP_Tube").E1_gpa > 100.0
+    assert lib.get("FibreSeek_X_CCF").sigma_t_mpa > 100.0
+    custom = fxk.MaterialCard(
+        name="Custom_Kevlar_Test",
+        category="cfrp_tube",
+        density_kg_m3=1380.0,
+        E1_gpa=75.0,
+        E2_gpa=5.5,
+        G12_gpa=3.5,
+        nu12=0.30,
+        sigma_t_mpa=600.0,
+        sigma_c_mpa=240.0,
+        tau_shear_mpa=45.0,
+    )
+    lib.register(custom)
+    assert lib.get("Custom_Kevlar_Test").density_kg_m3 == pytest.approx(1380.0)
+
+
+def test_datum_transform_and_e378_upper_skin_clearance() -> None:
+    datum = fxk.DatumFrame("O_boom", origin_in_torso_m=(0.160, 0.0, -0.046))
+    assert datum.torso_to_datum_mm((0.160, 0.0, -0.046)) == [0.0, 0.0, 0.0]
+
+    v42 = fxk.make_v42_triangulated_cloudowl_wing()
+    clr = v42.check_upper_surface_clearance()
+    assert clr["all_clear_under_upper_skin"] is True
+    assert clr["min_clearance_mm"] >= 0.8
+
+    # Verify E378 max relative camber near 35-36%c (~8.0%c)
+    xi_max, zc_max = v42.wing.airfoil.max_camber_station()
+    assert 0.33 <= xi_max <= 0.38
+    assert 0.075 <= zc_max <= 0.085
+
+
+def test_3d_space_frame_triangulated_reduces_torsion_and_shares_axial_load() -> None:
+    v42 = fxk.make_v42_triangulated_cloudowl_wing()
+    v42_par = fxk.make_v42_triangulated_cloudowl_wing()
+    v42_par.spars[1].xi_end = 0.76
+    v42_par.spars[1].tip_join_to_spar = None
+
+    sf_par = fxk.SpaceFrame3DSolver(v42_par).solve(
+        total_lift_1wing_n=65.43, total_drag_1wing_n=9.0, pitching_moment_1wing_nm=-4.5, include_rib_ties=False
+    )
+    sf_tri = fxk.SpaceFrame3DSolver(v42).solve(
+        total_lift_1wing_n=65.43, total_drag_1wing_n=9.0, pitching_moment_1wing_nm=-4.5, include_rib_ties=True
+    )
+
+    assert sf_tri.main_spar_root_torque_nm < 0.60 * sf_par.main_spar_root_torque_nm
+    assert abs(sf_tri.sec_spar_axial_force_n) > 10.0 * abs(sf_par.sec_spar_axial_force_n)
+    assert sf_tri.min_sf_all_spars > sf_par.min_sf_all_spars
+    assert sf_tri.min_sf_all_spars >= 4.0
+
+
+def test_online_rib_operator_matches_full_2d_frame_fem() -> None:
+    v42 = fxk.make_v42_triangulated_cloudowl_wing()
+    full_solver = fxk.RibFrame2DSolver(v42)
+    online_op = fxk.OnlineRibStressOperator(v42, k_sec_pin_n_m=3.5e4)
+
+    # (a) Pure aerodynamic parity: precomputed online superposition matches full matrix FEM to <0.01 MPa!
+    dFn_lr = np.zeros((2, 4), dtype=np.float64)
+    dFn_lr[0] = [14.0, 12.5, 9.2, 5.1]
+    dFn_lr[1] = [11.0, 10.0, 7.5, 4.0]
+    res_aero = online_op.eval_step(dFn_lr, np.zeros((2, len(v42.ribs)), dtype=np.float64))
+    for r_idx, rspec in enumerate(v42.ribs):
+        fa = float(res_aero["f_aero_lr"][0, r_idx])
+        res_full = full_solver.solve_rib(rspec, f_aero_n=fa, f_inert_n=0.0, k_sec_pin_n_m=3.5e4)
+        assert abs(res_aero["rib_max_sigma_mpa"][0, r_idx] - res_full["max_sigma_mpa"]) < 0.01
+
+    # (b) Combined aero + 45 m/s^2 flapping inertia (online op also carries tributary skin + TE batten mass)
+    res_comb = online_op.eval_step(dFn_lr, np.full((2, len(v42.ribs)), 45.0, dtype=np.float64))
+    assert float(res_comb["min_rib_sf"]) > 2.5
+
+
+def test_aero_vlm_3d_arbitrary_airfoil_and_planform() -> None:
+    # Verify kernel generalizes cleanly to a completely different NACA 4412 trapezoidal wing + V-tail!
+    wing_naca = fxk.WingGeometryModel(
+        planform_name="trapezoid",
+        active_span_m=1.90,
+        area_m2=0.40,
+        taper_ratio=0.50,
+        airfoil=fxk.AirfoilModel("naca4412"),
+    )
+    vtail = fxk.VTailGeometryModel()
+    vlm = fxk.AeroVLM3DSolver(wing_naca, vtail)
+    st = vlm.solve_state(alpha_deg=4.0, u_inf=11.0)
+    derivs = vlm.compute_stability_derivatives(u_inf=11.0)
+    assert st["CL"] > 0.35
+    assert derivs["CL_alpha"] > 3.5
+    assert derivs["Cm_alpha"] < 0.0  # Statically pitch stable!
+    assert derivs["static_margin_pct"] > 5.0

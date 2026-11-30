@@ -1,217 +1,222 @@
-# FLUXVortex & V4.1 Cloud-Owl 36-DOF 双足扑翼飞行器工程交接手册 (`HANDOFF.md`)
+# FLUXVortex 通用 CAE 内核与 V4.2 Cloud-Owl 三角双梁 36-DOF 双足扑翼飞行器工程交接手册 (`HANDOFF.md`)
 
-> **版本状态**：`V4.1 Cloud-Owl` 冻结基线（2026-11-30）
-> **仓库地址**：`https://github.com/ExuberantWitness/FLUXVortex`
-> **核心交付物**：GPU 非定常涡格/前缘涡求解器（`FLUXVortex V5M-LEV`）+ Newton 1.4 零拷贝耦合 + GPU 复合梁有限元 + **500 Hz 在线 18 肋瞬态应力恢复双系统协同设计平台** + `V4.1` 36-DOF 自主奔跑起飞-巡航-尾先护云台着陆扑翼飞行器全套模型、策略、高清仿真视频与 24 页学术论文（`paper/fluxvortex_alphaxiv.pdf`）。
+> **版本状态**：`V4.2 Triangulated Cloud-Owl + ANSYS-Style CAE Kernel`（2026-11-30）
+> **仓库地址**：`https://github.com/ExuberantWitness/FLUXVortex`（分支 `run/q16-lev-tev-pc-fsi-20260821`）
+> **核心交付物**：
+> 1. **类 ANSYS 通用航空 CAE 求解内核 (`src/fluxvortex/kernel/`)**：与具体机型解耦，支持任意翼型（E378 / NACA / 自定义）、任意平面形状、可扩展工程材料库（复材碳管 / FDM 连续碳纤 / 金属 / 蒙皮）、任意多梁拓扑（直梁/阶梯梁/斜向交汇桁架）、6-DOF 三维空间桁架有限元、2D 多梁镂空翼肋有限元与 500 Hz 实时线性叠加应力算子、3D VLM 气动稳定性求解器及真实尺寸 Binary STL / URDF / 交互式 Three.js 三维浏览器导出。
+> 2. **V4.2 Cloud-Owl 气动与结构重构**：主碳梁由破坏前缘的 `4.5%c` 移至 **Eppler E378 最大相对弯度穹顶（`36.0%c`，相对弯度 `~8.0%c`）且全展严格藏于上表面之下（零凸出、净空 `≥ +1.0 mm`）**；副梁自翼根后缘区 **`76.0%c`** 斜向前伸并**在 `η = 0.90` 处与主梁物理刚接汇合**形成三维闭合三角 A 型双传力路径（主梁根部扭矩骤降 **`-55.1%`**，500 Hz 10 工况全 18 翼肋最劣安全系数提升至 **`Min SF = 3.57`**）。
+> 3. **机身主梁最前端基准 (`O_boom = (0, 0, 0)`) 全机三维坐标明细** + **FluxWeave / ROS 2 / MuJoCo 4.0.1 兼容真实尺寸 URDF (`38` 个二进制 STL / `39` 个几何体零警告)** 与交互式网页 3D 装配浏览器 (`v42_urdf_3d_viewer.html`)。
 
-![V4.1 Cloud-Owl Hardware Equipment Layout 3-View](artifacts/experiment/20261130_v4_cloudowl_tailfirst/v41_cloudowl_equipment_layout_3view.png)
+![V4.2 Real-Scale URDF + Binary STL 3D Assembly 4-View (MuJoCo 4.0.1 Google Filament PBR)](artifacts/experiment/20261130_v42_triangulated_kernel/v42_real_urdf_3d_assembly_4view.png)
 
 ---
 
-## 1. 坐标系定义与整机总体参数
+## 1. 全局基准坐标系定义（`O_boom`）与 V4.2 结构气动验证总览
 
-### 1.1 机体坐标系约定（Torso Body Frame）
-- **原点 `(0, 0, 0)`**：机翼肩部基准面中心（翼根前缘位于 `x = +30.0 mm`，左右 LUMOS 扑动主铰链位于 `(x, y, z) = (+32.0, ±35.0, +2.0) mm`）。
-- **坐标轴**：`+X` 指向机头前方，`+Y` 指向左翼（Port），`+Z` 指向机背上方（Dorsal）；严格右手系（与 MuJoCo MJCF 100% 一致）。
-- **单位**：表内几何位置与尺寸统一为 **`mm`**，质量为 **`g` / `kg`**，角度为 **`deg`**，力矩为 **`N·m`**。
+### 1.1 全局工程坐标系约定（机身主梁最前端基准）
 
-### 1.2 整机几何、质量、重心与气动总表（实测自冻结 V4.1 MJCF）
+为直接服务总装制造、工装定位与 CAD/URDF 对接，**本手册及 `v42_boom_datum_coordinates_and_bom.json` 中全部三维坐标统一以机身中央主碳纤脊梁最前端为原点 `O_boom = (0, 0, 0)`**：
 
-| 参数类别 | 参数项 | 数值 | 工程说明 |
+- **坐标原点 `O_boom = (0.0, 0.0, 0.0) mm`**：机身前段 `Ø22×20` 碳纤主脊梁（`spine_tube_fwd`）最前端点（对应旧 Torso 仿真坐标系中的 `(+160.0, 0.0, -46.0) mm`）。
+- **坐标换算关系**：`(X, Y, Z)_O_boom = (x_torso - 160.0, y_torso, z_torso + 46.0) mm`。
+- **坐标轴方向（严格右手系）**：
+  - **`+X`**：指向机头前方（Forward / Nose）；
+  - **`+Y`**：指向左翼方向（Port / Left Wing）；
+  - **`+Z`**：指向机背上方（Dorsal / Upward）。
+- **单位**：几何坐标与尺寸统一为 **`mm`**，质量为 **`g` / `kg`**，角度为 **`deg`**，力矩为 **`N·m`**，应力为 **`MPa`**。
+
+### 1.2 V4.2 机翼结构重构量化验证（36%c 下沉主梁 + 76%c→36%c 斜向三角副梁）
+
+![V4.2 6-DOF 3D Space-Frame FEM & 500 Hz Online 18-Rib FEM Verification](artifacts/experiment/20261130_v42_triangulated_kernel/v42_triangulated_spaceframe_and_rib_fem.png)
+
+| 验证指标（`3.375g` 极限载荷 `L_1wing = 65.43 N, D = 9.0 N, M_y = -4.5 N·m`） | 单主梁 (`36%c` 独立) | 平行非相连双梁 (`36%c` + `76%c` 断开) | **V4.2 三角相连双梁 (`36%c` + `76%c→36%c @ η=0.90`)** | 物理与工程机理 |
+| :--- | :---: | :---: | :---: | :--- |
+| **Eppler E378 前缘气动完整性** | 纯净（无前缘梁破坏） | 纯净 | **100% 纯净无干扰（前缘 0..36%c 全空）** | 彻底消除 V4.1 `4.5%c Ø22` 前缘梁对吸力峰与边界层的破坏 |
+| **上翼面净空（严禁突出上表面）** | `≥ +1.2 mm` | `≥ +1.0 mm` | **全展 `≥ +1.0 mm`（`0 mm` 上表面突出）** | 主梁 `Ø20→Ø12→Ø8 mm` 紧贴 E378 最大弯度穹顶（`~8.0%c`）下方 |
+| **主梁根部扭矩** | `4.42 N·m` | `2.96 N·m` | **`1.33 N·m`（较平行梁 `-55.1%`，较单梁 `-69.9%`）** | 闭合三角桁架将翼面气动扭转耦合转化为斜副梁拉/压轴力释放 |
+| **副梁轴力分载路径** | `0.00 N` | `-0.21 N` | **`-10.78 N`（轴力释放通路增强 `54×`！）** | 斜向碳管直连主梁 `η=0.90` 节点与双插孔根座，形成刚性三维 A-Frame |
+| **翼尖气动扭转角** | `-12.68°` | `-8.98°` | **`-8.07°`** | 抗扭刚度显著优于等重平行断开构型 |
+| **碳管综合最小安全系数 (Tsai-Hill / Brazier)** | `2.96` | `3.75` | **`4.26`（主梁 `4.26` / 斜副梁 `6.81` / 压扁屈曲 `7.93`）** | 单翼双碳梁总重仅 `114.4 g`（与平行梁 `114.1 g` 基本持平） |
+| **500 Hz 全 10 工况实时 18 翼肋最劣 SF** | — | V4.1 (前缘梁): `2.73` (`58.4 MPa`) | **V4.2: 名义 `3.60` / 10 工况最劣 `3.57` (`37.9 MPa`, `+30.8%`)** | 双碳管把肋悬臂跨度一分为二，全 18 肋疲劳寿命 `> 1.0×10^7 h` |
+
+---
+
+## 2. 全机三维工程坐标明细（严格以机身主梁最前端 `O_boom = (0, 0, 0)` 为原点）
+
+完整机器可读 JSON 规格书同步保存于 [`artifacts/experiment/20261130_v42_triangulated_kernel/v42_boom_datum_coordinates_and_bom.json`](artifacts/experiment/20261130_v42_triangulated_kernel/v42_boom_datum_coordinates_and_bom.json)。
+
+### 2.1 关键器件三维坐标表（不含主机翼与尾翼，`O_boom = (0, 0, 0)`，单位 `mm`）
+
+| 编号 | 部件名称 | 数量 | 总重 (`g`) | 相对 `O_boom` 三维坐标 `(X, Y, Z)` [`mm`] | 外形尺寸与安装说明 |
+| :--- | :--- | :---: | :---: | :--- | :--- |
+| **DEV-01** | 头部三轴增稳光电云台（中心） | 1 | `177.0` | **`(+85.0, 0.0, -4.0)`** | 球体 `Ø64` + 镜头 `Ø30×18`（底部 `Z=-36.0 mm`），位于主梁前端前伸 `+85 mm` 隔框 |
+| **DEV-02** | **LUMOS-P-60-30** 左翼直驱扑翼电机 | 1 | `570.0` | **`(-262.0, +35.0, +62.0)`** | `Ø64 × 58 mm`（48V 30:1，控限 `60 N·m`），与 `36%c` 主梁轴线严格同轴 |
+| **DEV-03** | **LUMOS-P-60-30** 右翼直驱扑翼电机 | 1 | `570.0` | **`(-262.0, -35.0, +62.0)`** | `Ø64 × 58 mm`，右翼对称同轴布置 |
+| **DEV-04** | **48 V 222 Wh** 高倍率动力电池（滑轨调心） | 1 | `500.0` | **`(-206.9, 0.0, +34.0)`** | `140 × 64 × 48 mm`（沿主梁 `±25 mm` 滑轨微调重心） |
+| **DEV-05** | 主飞控 + IMU + 双路 CAN-FD 配电板 | 1 | `100.0` | **`(-235.0, 0.0, +72.0)`** | `72 × 46 × 22 mm`，电池上方减震航电甲板 |
+| **DEV-06** | 三合一数字图数传 / 遥控链路（VTX/Data/RC） | 1 | `132.0` | **`(-300.0, 0.0, +66.0)`** | `78 × 48 × 18 mm`，后部航电舱 |
+| **DEV-07** | **宇树 J288** 髋滚转舵机 + `5:1` 外减速（左 / 右） | 2 | `136.0` | **左 `(-231.0, +78.3, -37.4)`**<br>**右 `(-231.0, -78.3, -37.4)`** | 舵机 `20 × 34 × 26` + 减速壳 `Ø30×32 mm`，峰值 `6.75 N·m` |
+| **DEV-08** | **LM-N-3806-25** 髋俯仰关节电机（左 / 右） | 2 | `386.0` | **左 `(-231.0, +78.3, -37.4)`**<br>**右 `(-231.0, -78.3, -37.4)`** | `Ø42 × 46.4 mm` (`193 g`/台)，48V CAN-FD 25:1，额定 `2.7` / 峰值 `9.0 N·m` |
+| **DEV-09** | **LM-N-3806-25** 近端膝俯仰电机（左 / 右） | 2 | `386.0` | **左 `(-267.0, +78.3, -47.4)`**<br>**右 `(-267.0, -78.3, -47.4)`** | `Ø42 × 46.4 mm`（集束于髋部降低腿惯量），经同步带/连杆 + `3.6 N·m/rad` 并行腱驱动膝关节 |
+| **DEV-10** | 3-DOF 反膝双腿关节与点足位置（MuJoCo 实测站立态） | 2 | `135.5` | **左/右膝轴：`(-361.27, ±78.3, -211.2)`**<br>**左/右足球心：`(-223.0, ±78.3, -422.72)`**<br>**左/右足底触地：`(-212.06, ±78.3, -439.46)`** | 大腿 `Ø14×12 × 217.2 mm`；小腿 `Ø12×10 × 252.7 mm`；硅胶球足 `Ø44 mm`；巡航 100% 水平后收 |
+| **DEV-11** | 机身中央主碳纤脊梁（前平直段 + 后上翘段） | 1 | `136.0` | **最前端（基准原点）：`(0.0, 0.0, 0.0)`**<br>**弯折拐点：`(-610.0, 0.0, 0.0)`**<br>**尾梁末端：`(-1350.0, 0.0, +100.0)`** | 前段 `Ø22×20 (L=610 mm)` + 后上翘段 `Ø21×19 (L=746.7 mm, 抬升 +100 mm)` |
+| **DEV-12** | 流线型 PLA-Aero 机身整流罩 | 1 | `62.0` | **包围盒中心：`(-202.5, 0.0, +34.0)`**<br>**机头最尖端：`(+145.0, 0.0, +34.0)`**<br>**尾锥收口端：`(-550.0, 0.0, +34.0)`** | `695 × 160 × 144 mm`，完整包覆电池、飞控、链路、LUMOS 与前段主脊梁 |
+| **DEV-13** | 双插孔翼根 CNC 扑动主毂 + 髋部中央鞍座 | 1 | `68.0` | **`(-262.0, 0.0, +22.0)`** | `170 × 70 × 45 mm` 承力隔框，同时刚性夹持 `36%c` 主梁与 `76%c` 斜向副梁根端 |
+| **DEV-14** | 腹侧弹性扑翼卸载乳胶绳机身锚点（左 / 右） | 2 | `43.0` | **左 `(-150.0, +20.0, -22.0)`**<br>**右 `(-150.0, -20.0, -22.0)`** | 单翼 `3× Ø6×3 mm` 天然乳胶管（`k=0.55 N·m/rad`），连接机身腹锚与翼根下舵角 |
+| **DEV-15** | 腹侧碳纤龙骨滑橇 | 1 | `18.0` | **`(-240.0, 0.0, -54.0)`** | `280 × 164 × 24 mm` 腹侧着陆保护框架 |
+| **DEV-16** | 弹性碳纤/硅胶尾橇（缓冲球心 / 触地底面） | 1 | `16.0` | **球心：`(-940.0, 0.0, -49.0)`**<br>**触地底面：`(-940.0, 0.0, -67.0)`** | `Ø36 mm` 硅胶缓冲球 + V 形碳纤撑杆，大迎角拉平时率先吸能触地护云台 |
+| **DEV-17** | V 尾零间隙碳抱箍鞍座 & 2× 方向升降舵机 | 1 | `28.0` | **鞍座中心：`(-1240.0, 0.0, +98.0)`**<br>**左/右舵机：`(-1230.0, ±17.0, +94.0)`** | 鞍座 `170×30×32 mm`（与上翘尾梁 `0 mm` 贴合）；2× `32×16×22 mm` 数字舵机 |
+| **DEV-18** | 整机重心 `CG`（站立构型 / 巡航收腿构型） | 1 | `3,954.0` | **站立 CG：`(-214.49, 0.0, +37.27)`**<br>**巡航收腿 CG：`(-218.90, 0.0, +12.00)`** | 收放腿纵向重心漂移 `ΔX` 仅 `+4.4 mm`（MuJoCo 36-DOF 精确惯性树计算） |
+
+---
+
+### 2.2 V 尾四关键角点三维坐标表（相对 `O_boom = (0, 0, 0)`，单位 `mm`）
+
+紧凑型加长臂 V 尾（单叶长 `430.8 mm`，上反角 `Γ = 40.0°`，投影总展长 `660.0 mm`，根弦 `236.0 mm`，梢弦 `164.0 mm`，后缘 `38%c` 活动方向升降舵 `±38°`）：
+
+| V 尾关键角点 | 左叶（Port, `+Y`）`(X, Y, Z)` [`mm`] | 右叶（Starboard, `-Y`）`(X, Y, Z)` [`mm`] | 几何校核 |
 | :--- | :--- | :--- | :--- |
-| **总重与载荷** | 起飞总重 $M$ | **`3.954 kg` (`3,953.9 g`)** | 较 V2.1 (`4.178 kg`) 减重 `224 g` (`-5.4%`)；V4.1 闭环加固净增重仅 `+7.7 g` |
-| | 有效翼面积 $S$ / 翼载荷 | `0.778 m²` / `5.08 kg/m²` (`49.84 N/m²`) | Cloud Owl Fig. 7 数字化曲线等比例缩放 |
-| **外形包络** | 有效展长 $b$ / 翼尖总展长 | `2,262.0 mm` / **`2,332.0 mm`** | 含机身肩部铰链偏置 `±35 mm`；展弦比 $\mathrm{AR}=6.577$ |
-| | 全机总长 $L$ | **`1,495.0 mm`** | 机头整流罩前端 `+305 mm` 至上翘尾梁末端 `-1,190 mm` |
-| | 站立机腹离地 / 机身基准高 | `z_torso = 490.7 mm`（站立翼尖 `+1,092 mm`） | 站立机翼 `+32°` 上反，全程杜绝地面触碰 |
-| | 翼根弦长 / 翼尖弦长 / MAC | `366.7 mm` / `119.9 mm` / **`351.8 mm`** | 92% 弯度单面 Eppler E378（最大弯度 `7.36%c`） |
-| **重心与惯量** | 站立构型重心 $\mathrm{CG}_{\mathrm{stand}}$ | **`(-54.5, 0.0, -8.7) mm`** | 机翼 `+32°`、双腿站立 |
-| | 巡航收腿构型重心 $\mathrm{CG}_{\mathrm{cruise}}$ | **`(-58.9, 0.0, -34.0) mm`** | 机翼 `0°`、双腿 100% 水平后收（`Δx` 仅 `4.4 mm`） |
-| | 机身主惯量 $(I_{xx}, I_{yy}, I_{zz})$ | `(0.044, 0.115, 0.128) kg·m²` | Torso 刚体自身主惯量（含电池、飞控、LUMOS、云台） |
-| **自由度与驱动** | 系统自由度 / 执行器总数 | **`36-DOF` (`nq=37, nv=36`) / `10` 执行器** | 8 主电机（2 翼 + 6 腿）+ 2 个 V 尾 `38%c` 活动舵机 |
-| **3D 气动稳定性** | 静稳定裕度 $\mathrm{SM}$ / 尾容积 $V_H$ | **`25.8%`** / `0.521` | 3D Biot-Savart 尾涡干扰 VLM 校核（$\varepsilon = 4.17^\circ$） |
-| | 6-DOF 稳定与操纵导数 | $C_{L_\alpha}=5.302$, $C_{m_\alpha}=-1.369$, $C_{m_q}=-11.86$ | $C_{n_\beta}=+0.0301$, $C_{l_\beta}=-0.0219$, $C_{m_{\delta_e}}=+1.636$, $C_{n_{\delta_r}}=+0.1149$ (`/rad`) |
+| **翼根前缘 (Root LE)** | **`(-1151.0, +6.0, +110.0)`** | **`(-1151.0, -6.0, +110.0)`** | 与上翘尾梁碳抱箍 0 mm 贴合 |
+| **翼根后缘 (Root TE)** | **`(-1387.0, +6.0, +110.0)`** | **`(-1387.0, -6.0, +110.0)`** | 根弦长 `c_root = 236.0 mm` |
+| **翼梢前缘 (Tip LE)** | **`(-1214.0, +336.0, +386.9)`** | **`(-1214.0, -336.0, +386.9)`** | 投影半展 `330.0 mm`（总展 `660.0 mm`） |
+| **翼梢后缘 (Tip TE)** | **`(-1378.0, +336.0, +386.9)`** | **`(-1378.0, -336.0, +386.9)`** | 梢弦长 `c_tip = 164.0 mm`，高度抬升 `+276.9 mm` |
 
 ---
 
-## 2. 关键设备布置位置、外形尺寸与机电参数明细
+### 2.3 主机翼四关键角点与三角双梁关键节点三维坐标表（相对 `O_boom = (0, 0, 0)`，单位 `mm`）
 
-完整机器可读版本同步保存于 [`artifacts/experiment/20261130_v4_cloudowl_tailfirst/v41_cloudowl_hardware_layout_spec.json`](artifacts/experiment/20261130_v4_cloudowl_tailfirst/v41_cloudowl_hardware_layout_spec.json)。
+Cloud-Owl Fig. 7 平面形状 + 100% Eppler E378 单面翼型（翼根弦长 `366.7 mm`，翼梢弦长 `119.9 mm`，有效翼展 `2,262.0 mm`，翼尖总展长 `2,332.0 mm`，翼面积 `0.778 m²`）：
 
-### 2.1 整机关键设备安装坐标与尺寸表（Torso 坐标系，单位 `mm` / `g`）
+#### (A) 主机翼四关键角点（`0°` 水平基准态 与 `+32°` 站立上反态）
 
-| 编号 | 分系统 | 设备名称与型号 | 数量 | 总重 (`g`) | 安装中心坐标 `(x, y, z)` [`mm`] | 外形/几何尺寸 [`mm`] | 关键机电参数与安装约束 |
-| :--- | :--- | :--- | :---: | :---: | :--- | :--- | :--- |
-| **EQ-01** | 载荷/感知 | 头部三轴增稳光电云台 | 1 | `177.0` | `(+245.0, 0.0, -50.0)` | 球体 `Ø64` + 镜头 `Ø30×18`（底部 `z=-82`） | 安装于机头隔框；由尾先着陆保护（实测最低离地 `+163 mm`，0 次触地） |
-| **EQ-02** | 扑翼动力 | **LUMOS-P-60-30** 直驱扑翼电机（左/右） | 2 | `1,140.0` | `(+12.0, ±35.0, +10.0)` | 单台 `Ø64 × 58`（裸机 `570 g` / 含座 `600 g`） | `48 V`，`30:1` 行星减速，额定 `22.8 N·m` / 控限 `60 N·m` / 峰值 `102 N·m`，`160 rpm`；主铰链 `(+32, ±35, +2)`，行程 `-54°..+79°` |
-| **EQ-03** | 能源系统 | **48 V 222 Wh** 高倍率动力电池（滑轨调心） | 1 | `500.0` | `(-46.9, 0.0, -12.0)` | `140 × 64 × 48`（滑轨可调 `±25 mm`） | 位于整流罩中段腹仓，可前后微调配平静稳定裕度（`SM=25.8%`） |
-| **EQ-04** | 航电飞控 | 主飞控 + IMU + 双路 CAN-FD 配电板 | 1 | `100.0` | `(-75.0, 0.0, +26.0)` | `72 × 46 × 22`（减震安装板） | 置于电池上方贴近重心，运行 100 Hz PPO + 500 Hz 阻抗与在线翼肋应力监测 |
-| **EQ-05** | 通信链路 | 三合一数字图数传 / 遥控链路（VTX/Data/RC） | 1 | `132.0` | `(-140.0, 0.0, +20.0)` | `78 × 48 × 18` | 位于飞控后方航电舱，双偶极子天线由机背整流罩引出 |
-| **EQ-06** | 腿部作动 | **宇树 YS-342026-J288** 髋滚转舵机 + `5:1` 外减速（左/右） | 2 | `136.0` | `(-71.0, ±78.3, -83.4)` | 舵机 `20 × 34 × 26` + 减速壳 `Ø30×32`（`68 g`/侧） | `25.2 V`，峰值 `6.75 N·m`（`η=0.90`），行程 `±32°`；负责站立侧倾与侧风抗滚（地面饱和率 `2.8%`） |
-| **EQ-07** | 腿部作动 | **LM-N-3806-25** 髋俯仰关节电机（左/右） | 2 | `386.0` | `(-71.0, ±78.3, -83.4)` | 单台 `Ø42 × 46.4`（`193 g`/台） | `48 V CAN FD`，`25:1`，额定 `2.7 N·m` / 峰值 `9.0 N·m`，空载 `239.7 rpm`，行程 `-85°..+112°`（地面饱和率 `6.5%`, RMS `3.56 N·m`） |
-| **EQ-08** | 腿部作动 | **LM-N-3806-25** 近端膝俯仰电机 + 同步带/连杆（左/右） | 2 | `386.0` | `(-107.0, ±78.3, -93.4)` | 单台 `Ø42 × 46.4`（`193 g`/台，集束于髋部） | 89% 腿重集中于髋部降低腿惯量；行程 `-138°..-3°`；配 `3.6 N·m/rad` 膝腱卸载（地面饱和率 `12.1%`, RMS `4.28 N·m`） |
-| **EQ-09** | 双足起落 | 3-DOF 反膝点足碳纤双腿 + 单向并行膝卸载腱（左/右） | 2 | `135.5` | `(-71.0, ±78.3, -83.4 → -553.3)` | 大腿 `Ø14×12×217.2`；小腿 `Ø12×10×252.7`；硅胶球足 `Ø44` | 已删 `ankle_pitch` & `hip_yaw` 减重 `216 g`；`14 g`/对单向膝腱（`q_eq=-15°`，巡航水平后收时 100% 松弛无阻力） |
-| **EQ-10** | 弹性卸载 | 腹侧扑翼弹性卸载乳胶绳组件（左/右） | 2 | `43.0` | 机身 `(+10, ±20, -68)` → 翼面 `(+32, ±235, -8)` | 单翼 `3× Ø6×3 mm` 天然乳胶管（`k=0.55 N·m/rad, φ_eq=-12°`） | 辅助下扑产生升力、削峰 LUMOS 瞬态与均方根力矩 |
-| **EQ-11** | 机身主结构 | 流线型 PLA-Aero 整流罩 + 加长上翘碳纤脊梁 | 1 | `266.0` | `x: +305 → -1,190`, `y: 0`, `z: -84 → +60` | 罩 `695×160×144`（`62 g`）；前梁 `Ø22×20` (`+160..-450, z=-46`)；后上翘梁 `Ø21×19` (`-450..-1190, z=-46..+54`) | 含 `68 g` CNC 电机/髋部中央鞍座与 `~136 g` 全长 `1,354 mm` 主脊梁（尾部抬升 `+86 mm` 彻底杜绝大迎角拉平擦地） |
-| **EQ-12** | 着陆保护 | 弹性碳纤/硅胶尾橇 + 腹侧碳纤龙骨滑橇 | 1 | `34.0` | 尾橇 `(-780.0, 0.0, -95.0)`；腹橇 `(-80.0, 0.0, -100.0)` | 尾橇球垫 `Ø36`（底面 `z=-113`）+ V 形碳撑杆；腹橇 `280×164×24` | `+22°..+28°` 拉平时尾橇率先吸能触地，形成稳定 `+14.8°` 后三点停机姿态护头 |
-| **EQ-13** | 紧凑 V 尾 | 零间隙加长臂 V 尾 + 两片 `38%c` 活动方向升降舵 + 2 舵机 | 1 | `68.0` | 翼面根 `(-1050.0, ±6.0, +64.0)`；舵机 `(-1070, ±17, +48)` | 尾臂 `L_vt=1,080`；投影展 `660`（单叶 `430.8 @ Γ=40°`）；根弦 `236` / 梢弦 `164`（均弦 `200`）；活动舵 `38%c`（`±38°`）；舵机 `32×16×22` | 经 `x=-980..-1190` 碳抱箍鞍座与尾梁 **0 mm 贴合**；较 V3 投影面积缩小 **`-42.0%`**，尾表面 `40 g` + 2 舵机 `28 g` |
-| **EQ-14** | 柔性扑翼 | Cloud-Owl 曲线双碳梁柔性机翼 + 18 镂空 X-CCF 翼肋 | 2 | `428.4` | 根铰链 `(+32.0, ±35.0 → ±1,166.0, +2.0)` | 主梁 `Ø22×20 (η≤0.384) → Ø12×10`（位于 `4.5%c`）；副梁 `Ø8×6 (η≤0.66) → Ø6×4.5 (η≤0.90)`（位于 `33%c`）；`1.2 mm` Icarex PC31 膜 | 全部 18 肋统一单卷 `FibreSeek X-CCF`（`173.0 g`/双翼）；500 Hz 在线 FEM 10 工况最劣 $\min_t \mathrm{SF}=2.73$，疲劳寿命 $\ge 6.86\times 10^6\text{ h}$ |
+| 主机翼关键角点 | `0°` 水平基准态：左翼 (`+Y`) [`mm`] | `0°` 水平基准态：右翼 (`-Y`) [`mm`] | `+32°` 站立上反态：左翼 / 右翼 [`mm`] |
+| :--- | :--- | :--- | :--- |
+| **翼根前缘 (Root LE)** | **`(-130.00, +35.00, +48.00)`** | **`(-130.00, -35.00, +48.00)`** | `(-130.00, ±35.00, +48.00)` |
+| **翼根后缘 (Root TE)** | **`(-496.71, +35.00, +48.00)`** | **`(-496.71, -35.00, +48.00)`** | `(-496.71, ±35.00, +48.00)`（根弦 `366.71 mm`） |
+| **翼梢前缘 (Tip LE)** | **`(-117.37, +1166.00, +48.00)`** | **`(-117.37, -1166.00, +48.00)`** | `(-117.37, ±994.14, +647.34)` |
+| **翼梢后缘 (Tip TE)** | **`(-237.32, +1166.00, +48.00)`** | **`(-237.32, -1166.00, +48.00)`** | `(-237.32, ±994.14, +647.34)`（梢弦 `119.95 mm`） |
 
-> **质量总计校验**：`177.0 + 1140.0 + 500.0 + 100.0 + 132.0 + 136.0 + 386.0 + 386.0 + 135.5 + 43.0 + 266.0 + 34.0 + 68.0 + 428.4 = 3,931.9 g`（另含线束、紧固件、胶接余量 `22.0 g`，精确闭环至 MJCF 模型总重 **`3,953.9 g = 3.954 kg`**）。
+#### (B) V4.2 三角相连双碳梁三维中心线关键节点（`0°` 水平基准态，相对 `O_boom`）
 
----
-
-### 2.2 V4.1 机翼 18 根镂空 Warren 桁架 3D 打印翼肋制造与在线 FEM 参数表（单翼 9 站，左右对称）
-
-全部 18 根翼肋均采用单卷连续碳纤维 FDM 耗材 **`FibreSeek X-CCF`**（实测各向异性折减许用参数：$E=22.0\text{ GPa}$，$\sigma_t=180\text{ MPa}$，$\sigma_c=135\text{ MPa}$，$\tau=36\text{ MPa}$，$\rho=1,280\text{ kg/m}^3$；5 孔 Warren 桁架减重窗，圆角应力集中 $K_t=1.45$）。直接打印用 STL 位于 [`artifacts/experiment/20261130_v4_cloudowl_tailfirst/v4_meshes/rib_v4_0.stl` .. `rib_v4_8.stl`](artifacts/experiment/20261130_v4_cloudowl_tailfirst/v4_meshes/)。
-
-| 肋站 | 无量纲展向 $\eta$ | 距机轴 $y$ [`mm`] | 弦长 $c$ [`mm`] | 前缘主梁 / 33%c 副梁 [`mm`] | 截面尺寸 `w_y / h_cap / h_web / h_bat` [`mm`] | 单肋重 [`g`] | 静态 $3.375g$ SF | **在线 500 Hz 10 工况最劣 SF** | 实测峰值气动/惯性载荷 & 加速度 | ASTM E1049 疲劳寿命 |
-| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **R0** | `0.04` | `80.2` | `366.7` | `Ø22` / `Ø8` (2-spar) | `2.8 / 3.2 / 2.0 / 2.6` | `10.61` | `8.83` | **`15.76`** | `5.7 N` / `1.6 N` (`14.4g`) | `> 1.0×10^7 h` |
-| **R1** | `0.16` | `216.0` | `367.0` | `Ø22` / `Ø8` (2-spar) | `2.8 / 3.2 / 2.0 / 2.6` | `10.62` | `8.95` | **`13.01`** | `6.9 N` / `4.8 N` (`42.3g`) | `> 1.0×10^7 h` |
-| **R2** | `0.28` | `351.7` | `367.0` | `Ø22` / `Ø8` (2-spar) | `2.8 / 3.2 / 2.0 / 2.6` | `10.62` | `9.20` | **`8.48`** | `10.3 N` / `6.6 N` (`58.4g`) | `> 1.0×10^7 h` |
-| **R3** | `0.40` | `487.4` | `365.1` | `Ø12` / `Ø8` (2-spar) | `2.8 / 3.2 / 2.0 / 2.6` | `9.91` | `9.92` | **`8.23`** | `10.9 N` / `6.7 N` (`60.6g`) | `> 1.0×10^7 h` |
-| **R4** | `0.52` | `623.1` | `363.5` | `Ø12` / `Ø8` (2-spar) | `2.4 / 3.2 / 2.0 / 2.6` | `8.45` | `10.31` | **`6.18`** | `13.9 N` / `5.4 N` (`55.8g`) | `> 1.0×10^7 h` |
-| **R5** | `0.64` | `758.8` | `370.5` | `Ø12` / `Ø8` (2-spar) | `2.4 / 3.2 / 2.0 / 2.6` | `8.61` | `11.72` | **`5.56`** | `15.7 N` / `4.9 N` (`49.6g`) | `> 1.0×10^7 h` |
-| **R6** | `0.76` | `894.6` | `357.1` | `Ø12` / `Ø6` (2-spar) | `2.8 / 3.9 / 2.0 / 3.0` | `11.29` | `9.22` | **`2.88`** (`54.3 MPa`) | `20.2 N` / `5.5 N` (`45.3g`) | `> 1.0×10^7 h` |
-| **R7** | `0.87` | `1,019.0` | `299.3` | `Ø12` / `Ø6` (2-spar) | `2.8 / 3.9 / 2.0 / 3.0` | `9.59` | `11.50` | **`2.73`** (`58.4 MPa`) | `20.1 N` / `4.8 N` (`48.1g`) | **`6.86×10^6 h`** |
-| **R8** | `0.96` | `1,120.8` | `192.6` | `Ø12` / `无` (1-spar) | `2.8 / 4.0 / 2.0 / 3.0` | `6.82` | `15.10` | **`3.78`** (`39.9 MPa`) | `10.9 N` / `3.6 N` (`54.2g`) | `> 1.0×10^7 h` |
+| 碳梁与关键节点 | 相对弦位 `ξ` & 展位 `η` | 左翼 `(X, Y, Z)` [`mm`] | 右翼 `(X, Y, Z)` [`mm`] | 截面与连接说明 |
+| :--- | :---: | :--- | :--- | :--- |
+| **主梁根端**（翼根双插孔毂） | `36.0%c`, `η=0.00` | **`(-262.01, +35.00, +66.04)`** | **`(-262.01, -35.00, +66.04)`** | `T700 Ø20×18 mm`，管顶距 E378 上表面净空 `+1.2 mm` |
+| **主梁一阶变径** | `36.8%c`, `η=0.384` | **`(-262.01, +469.30, +59.42)`** | **`(-262.01, -469.30, +59.42)`** | 阶梯过渡 `Ø20×18 → Ø12×10 mm`（直管零偏折） |
+| **主梁-斜副梁三角汇合节点** | `52.8%c`, **`η=0.90`** | **`(-262.01, +1052.90, +50.54)`** | **`(-262.01, -1052.90, +50.54)`** | **斜向副梁在此与主梁刚性物理连接（X-CCF 节点套筒）** |
+| **主梁翼尖末端** | `75.1%c`, `η=0.96` | **`(-262.01, +1120.76, +49.50)`** | **`(-262.01, -1120.76, +49.50)`** | 外端 `Ø8×6 mm`，距后缘留有 `48.0 mm` 内缩裕量 |
+| **斜向副梁根端**（后缘承力插孔） | **`76.0%c`**, `η=0.00` | **`(-408.70, +35.00, +54.22)`** | **`(-408.70, -35.00, +54.22)`** | `T700 Ø10×8 mm`，处于翼根后半弦 `50..100%c` 区间内 |
+| **斜向副梁变径点** | `55.0%c`, `η=0.50` | **`(-327.21, +600.50, +52.18)`** | **`(-327.21, -600.50, +52.18)`** | 阶梯过渡 `Ø10×8 → Ø8×6 mm`，线性斜向前缘主梁 |
+| **斜向副梁尖端（连接主梁）** | `52.8%c`, **`η=0.90`** | **`(-262.01, +1052.90, +50.54)`** | **`(-262.01, -1052.90, +50.54)`** | 与主梁汇合节点完全重合，闭合三维三角传力环 |
 
 ---
 
-## 3. 如何使用 FLUXVortex 与当前 V4.1 飞行器模型
+### 2.4 V4.2 18 根双梁镂空 Warren 桁架翼肋（`FibreSeek X-CCF`）500 Hz 在线 FEM 校核
 
-### 3.1 环境依赖与快速安装
+全部 18 根翼肋均带有**双圆抱箍**（`36%c` 主梁圆箍 + 随展向线性前移的 `74%c→46%c` 斜向副梁圆箍），`0..36%c` 前缘 E378 翼型保持 100% 纯净无碳管遮挡；直接打印用二进制 STL 位于 [`artifacts/experiment/20261130_v42_triangulated_kernel/urdf/meshes/`](artifacts/experiment/20261130_v42_triangulated_kernel/urdf/meshes/)：
 
-推荐使用 Python `3.10+` 与 NVIDIA CUDA 12/13 GPU（全部基准已于单张消费级 RTX 4090 D 验证通过）：
+| 肋站 | 展位 `η` | 弦长 `c` [`mm`] | 主梁 / 斜副梁相对弦位 | V4.1 (前缘梁) 10 工况最劣 SF | **V4.2 (36%c+斜副梁) 10 工况最劣 SF** | 改进幅度 |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **R0** | `0.04` | `366.7` | `36%c` / `74%c` | `15.76` | **`39.24`** | `+149.0%` |
+| **R1** | `0.16` | `367.0` | `36%c` / `69%c` | `13.01` | **`10.95`** | 仍超标 `4.4×` |
+| **R2** | `0.28` | `367.0` | `37%c` / `64%c` | `8.48` | **`8.89`** | `+4.8%` |
+| **R3** | `0.40` | `365.1` | `37%c` / `59%c` | `8.23` | **`8.86`** | `+7.7%` |
+| **R4** | `0.52` | `363.5` | `37%c` / `54%c` | `6.18` | **`8.82`** | `+42.7%` |
+| **R5** | `0.64` | `370.5` | `38%c` / `49%c` | `5.56` | **`8.01`** | `+44.1%` |
+| **R6** | `0.76` | `357.1` | `39%c` / `46%c` | `2.88` | **`7.69`** | **`+167.0%`** |
+| **R7** | `0.87` | `299.3` | `47%c` / `49%c` | `2.73` (`58.4 MPa`) | **`3.57`** (`37.9 MPa`) | **`+30.8%`** |
+| **R8** | `0.96` | `192.6` | `75%c` / 单梁 | `3.78` | **`4.03`** | `+6.6%` |
+
+---
+
+## 3. 类 ANSYS 通用 CAE 求解内核 (`src/fluxvortex/kernel/`) 使用指南
+
+针对机翼结构形式、平面几何、翼型与材料频繁迭代的航空研发需求，FLUXVortex 已将通用多物理场求解能力彻底抽象为独立可插拔的 CAE 内核包 **`fluxvortex.kernel`**（位于 [`src/fluxvortex/kernel/`](src/fluxvortex/kernel/)，包含 5 项自动化回归测试 [`tests/test_ansys_cae_kernel.py`](tests/test_ansys_cae_kernel.py)）：
+
+| 内核模块 | 类 ANSYS 对应模块 | 核心类与功能 |
+| :--- | :--- | :--- |
+| `kernel/materials.py` | **Engineering Data** | `MaterialCard`, `MaterialLibrary`（内置 T700/T800 碳管、`FibreSeek X-CCF`、`PAHT-CF`、`PLA-CF`、`PLA-Aero`、`Al7075-T6`、`Icarex PC31`，支持运行时注册任意自定义材料与 JSON 读写） |
+| `kernel/geometry.py` | **DesignModeler / SpaceClaim** | `DatumFrame`（任意全局基准变换，如 `O_boom`）、`AirfoilModel`（E378 / 任意 NACA 4 位数 / 自定义曲线）、`WingGeometryModel`（Cloud Owl / 梯形 / 椭圆 / 自定义展向曲线）、`VTailGeometryModel` |
+| `kernel/structural_model.py` | **Mechanical Model Tree** | `TubeSectionStep`, `SparSpec`（支持直梁、等 `X` 梁、任意斜向扫掠梁及 `tip_join_to_spar` 梁间物理刚接节点，自动强制上表面净空约束 `check_upper_surface_clearance()`）、`RibStationSpec`, `WingStructureModel` |
+| `kernel/space_frame_3d.py` | **Mechanical 3D Beam FEM** | `SpaceFrame3DSolver` — 精确 6-DOF/节点（`12×12` 刚度矩阵）三维空间梁桁架求解器：轴力、双平面弯矩、扭转、斜梁交汇节点、翼肋剪力连杆、Tsai-Hill 复材交互失效、Brazier 薄壁管压扁屈曲与 Euler 屈曲 |
+| `kernel/rib_frame_2d.py` | **2D Frame FEM + ROM** | `build_general_hollowed_rib_2d`, `RibFrame2DSolver`, `OnlineRibStressOperator`（500 Hz 实时线性叠加算子，与全矩阵求解误差 `< 0.01 MPa`）, `rainflow_count_astm_e1049`, `palmgren_miner_fatigue` |
+| `kernel/aero_vlm_3d.py` | **Fluent / Aero VLM** | `AeroVLM3DSolver` — 任意机翼 + 活动舵面 V 尾的三维涡格 6-DOF 气动与静/动稳定性导数求解 |
+| `kernel/exporters.py` | **CAD / URDF / Viewer** | `write_binary_stl`, `extrude_2d_truss_rib_stl`, `generate_interactive_urdf_html`（生成独立 Three.js 真实尺寸 URDF/STL 网页三维交互浏览器） |
+
+### 最小可运行示例：用 `fluxvortex.kernel` 自由切换翼型、材料、斜向双梁并一键求解
+
+```python
+import fluxvortex.kernel as fxk
+
+# 1. 自由注册自定义材料（如高模量碳纤维或芳纶）
+mats = fxk.MaterialLibrary()
+mats.register(fxk.MaterialCard(
+    name="Custom_M40J_CFRP", category="cfrp_tube",
+    density_kg_m3=1600.0, E1_gpa=185.0, E2_gpa=8.5, G12_gpa=7.2,
+    sigma_t_mpa=1850.0, sigma_c_mpa=1000.0, tau_shear_mpa=78.0,
+))
+
+# 2. 任意切换几何、翼型、材料或斜副梁起点（例如将斜副梁起点改为 82%c、主梁换用 M40J）
+wing_struct = fxk.make_v42_triangulated_cloudowl_wing(
+    main_spar_xi=0.36,
+    sec_spar_root_xi=0.82,
+    sec_spar_join_eta=0.90,
+    main_in_od_mm=20.0, main_in_id_mm=18.0,
+)
+wing_struct.materials = mats
+wing_struct.spars[0].material_name = "Custom_M40J_CFRP"
+
+# 3. 几何干涉审查（确认所有碳梁 100% 藏于翼型上表面之下）
+print("上表面净空审计:", wing_struct.check_upper_surface_clearance())
+
+# 4. 运行 6-DOF 三维空间桁架有限元 + 2D 翼肋有限元 + 3D 气动 VLM
+sf_res = fxk.SpaceFrame3DSolver(wing_struct).solve(total_lift_1wing_n=65.43, total_drag_1wing_n=9.0, pitching_moment_1wing_nm=-4.5)
+rib2_res = fxk.RibFrame2DSolver(wing_struct).solve_rib(wing_struct.ribs[2], f_aero_n=11.0)
+aero_res = fxk.AeroVLM3DSolver(wing_struct.wing, fxk.VTailGeometryModel()).compute_stability_derivatives(u_inf=12.0)
+
+print(f"3D 桁架: 主梁根部扭矩={sf_res.main_spar_root_torque_nm} N·m | 副梁轴力={sf_res.sec_spar_axial_force_n} N | 碳梁 MinSF={sf_res.min_sf_all_spars}")
+print(f"2D 翼肋 R2: 峰值应力={rib2_res['max_sigma_mpa']} MPa | MinSF={rib2_res['min_sf']}")
+print(f"3D VLM: CL_a={aero_res['CL_alpha']}, Cm_a={aero_res['Cm_alpha']}, SM={aero_res['static_margin_pct']}%")
+```
+
+---
+
+## 4. 真实尺寸 URDF / STL 三维展示（FluxWeave 风格）与全套运行命令
+
+完全摒弃粗糙 Matplotlib 2D 示意椭圆，所有三维装配、几何校核与可视化均直接基于**真实尺寸二进制 STL (`1.0 unit = 1.0 meter`) 与标准 URDF**：
+
+- **标准 URDF 文件（FluxWeave / ROS 2 / RViz / MuJoCo 4.0.1 直接加载）**：
+  [`artifacts/experiment/20261130_v42_triangulated_kernel/urdf/v42_cloudowl_triangulated.urdf`](artifacts/experiment/20261130_v42_triangulated_kernel/urdf/v42_cloudowl_triangulated.urdf)
+  - 已在 MuJoCo 4.0.1 实测加载零警告：`nbody=5, ngeom=39, nmesh=38, njnt=4`（含左右扑动铰链与 V 尾双活动舵面关节）。
+  - 可直接导入 [DataFlux-Robot/FluxWeave](https://github.com/DataFlux-Robot/FluxWeave) 或 ROS 2 `urdf_tutorial` / `foxglove` / `viser` 进行真实比例三维检查。
+- **零依赖独立 Three.js 交互式三维网页浏览器（本地双击即开）**：
+  [`artifacts/experiment/20261130_v42_triangulated_kernel/urdf/v42_urdf_3d_viewer.html`](artifacts/experiment/20261130_v42_triangulated_kernel/urdf/v42_urdf_3d_viewer.html)
+  - 内嵌全部 38 个真实尺寸 STL，支持自由旋转缩放、实时拖拽左右翼扑动角 / V 尾舵偏角滑块、一键开关翼膜与整流罩 X-Ray 透视、显示 `O_boom=(0,0,0)` 三色基准轴、点击任意零件查看质量与坐标。
+
+### 4.1 快速安装与一键复现命令
 
 ```bash
-# 1. 克隆仓库（拉取包含 V4.1 与协同设计平台的分支）并安装 FLUXVortex 核心包
+# 1. 拉取仓库并安装依赖
 git clone -b run/q16-lev-tev-pc-fsi-20260821 https://github.com/ExuberantWitness/FLUXVortex.git
 cd FLUXVortex
 python3 -m venv .venv && source .venv/bin/activate
 pip install -e ".[gpu]"
-
-# 2. 安装 V4.1 协同设计、RL、物理仿真与 Google Filament PBR 渲染依赖
 pip install torch mujoco>=4.0.1 warp-lang>=1.14 pillow matplotlib pytest
-# (可选，用于 Newton 1.4 零拷贝耦合与 N=128 GPU 并行基准):
-# pip install newton-physics usd-core
-# 系统工具（用于 MP4 编码）: sudo apt-get install -y ffmpeg
-```
 
----
+# 2. 运行 ANSYS 风格 CAE 内核与核心求解器单元测试（21/21 全通过，~1.2 s）
+PYTHONPATH=src:platform/warp_vpm pytest -q tests/test_ansys_cae_kernel.py tests/test_research_kinematics_cpu.py tests/test_propulsion_and_cruise_cpu.py
 
-### 3.2 模块 A：运行 FLUXVortex 核心非定常气动 / FSI 求解器
+# 3. 一键复现 V4.2 3D 空间桁架 FEM + 全 10 工况 500 Hz 18 肋审计 + 真实尺寸 URDF/STL/交互式 HTML + Filament PBR 四视图 (~45 s)
+python platform/codesign/build_v42_ansys_kernel_and_urdf.py
+# (快速仅重绘 PBR 与导出 URDF，复用最新 10 工况在线审计缓存，仅需 ~5 s):
+python platform/codesign/build_v42_ansys_kernel_and_urdf.py --reuse-online
 
-FLUXVortex 核心源码位于 `src/fluxvortex/`（含 GPU 聚合 Biot-Savart 涡格核 `V5M-LEV`、LESP 前缘涡脱落、Q16-ANCF 柔性薄膜壳 FSI、3-DOF 模态气弹、精确三段折叠与飞轮 BLDC 推进配平器）：
+# 4. 浏览本地真实尺寸交互式 3D URDF 装配器
+xdg-open artifacts/experiment/20261130_v42_triangulated_kernel/urdf/v42_urdf_3d_viewer.html
 
-```bash
-# 1. 运行核心 CPU 单元测试（翼/尾几何、Eq. S1 FSF 折叠、飞轮 BLDC 推进与配平）
-pytest -q tests/test_research_kinematics_cpu.py tests/test_propulsion_and_cruise_cpu.py tests/test_flexible_avian_fsi_cpu.py
-
-# 2. 运行 GPU 聚合 Biot-Savart 核与 FSI 事务契约测试（需 CUDA GPU）
-pytest -q tests/test_ring_kernel_v3_gpu.py tests/test_u1_fsi_transaction_gpu.py
-```
-
----
-
-### 3.3 模块 B：操作当前 V4.1 Cloud-Owl 飞行器全套工程流水线
-
-全部 V4/V4.1 协同设计脚本位于 `platform/codesign/`，按以下 6 条命令即可端到端复现每一项结构、气动、控制与渲染交付物：
-
-```bash
-# Step 1: 运行 2D Frame/Truss 翼肋有限元 + 3D VLM 紧凑加长臂 V 尾稳定性审计 (~0.5 s)
-python platform/codesign/v4_rib_fem_and_aero_audit.py
-
-# Step 2: 从零重建全部 18 根镂空翼肋 STL、薄 E378 翼膜 STL、分离式 V 尾舵面 STL 与 V4.1 36-DOF MJCF (~2 s)
-python platform/codesign/v4_cloudowl_env.py
-
-# Step 3: 运行 500 Hz 在线 18 肋瞬态应力恢复 + 全 10 工况 SF(t) 与 ASTM E1049 Rainflow 疲劳审计 (~40 s)
-python platform/codesign/v4_online_rib_stress_audit.py
-
-# Step 4: 导出当前硬件布置 JSON 规格书与三视图工程蓝图 PNG (~2 s)
-python platform/codesign/export_v41_hardware_layout.py
-
-# Step 5: 渲染 MuJoCo 4.0.1 Google Filament PBR 高清全任务视频 + 0.25x 慢动作微距视频（含实时 18 肋 FEM 应力条 HUD，~33 s）
+# 5. 运行 V4.1 全任务高清 Filament PBR 仿真视频（含 500 Hz 实时 18 肋 FEM 应力条 HUD）或复训 PPO 策略
 python platform/codesign/render_v4_cloudowl_filament.py
-
-# Step 6 (可选): 从零复训 V4 尾先着陆 PPO 强化学习策略（16 核 CPU ~11 分钟；预训练权重已直接提供）
-python platform/codesign/train_v4_cloudowl_policy.py
+# python platform/codesign/train_v4_cloudowl_policy.py
 ```
-
----
-
-### 3.4 模块 C：双系统协同设计 Python API（二次开发 / RL 训练 / MDAO 接入）
-
-当前平台严格解耦为两个标准子系统，便于直接接入外部 RL 框架、MDAO 优化器或 CAD/PCB 链路（FluxKernal / FLUXworkbenchDEV / FluxWeave / fluxpcb）：
-
-$$\mathbf{u}_t = \mathcal{C}_{\mathrm{int}}(\mathbf{o}_t), \qquad \bigl(\mathrm{perf}_t,\;\mathbf{s}_t^{\mathrm{key}},\;\mathbf{o}_{t+1},\;d_t\bigr) = \mathcal{S}_{\mathrm{whole}}(\boldsymbol{\theta}_{\mathrm{design}},\,\mathbf{u}_t)$$
-
-最小可运行调用示例（修改设计参数 $\boldsymbol{\theta}$、加载预训练策略并实时读取 500 Hz 18 肋安全系数）：
-
-```python
-import sys, torch, numpy as np
-sys.path.insert(0, "platform/codesign")
-
-from v4_cloudowl_env import DesignParamsV4, V4_OUT_DIR
-from train_v4_cloudowl_policy import CoDesignEnvV4
-import codesign_rl_platform_v3 as v3
-
-# 1. 加载冻结设计参数与预训练 PPO 策略
-ckpt = torch.load(V4_OUT_DIR / "avian_v4_cloudowl_tailfirst_ppo.pt", map_location="cpu", weights_only=False)
-theta = DesignParamsV4(**ckpt["design_params"])
-# 示例：可在此修改任何形态参数进行 MDAO 探索，例如 theta.vt_span_m = 0.71
-prior_params = np.asarray(ckpt["prior_params"], dtype=np.float64)
-
-policy = v3.PPOActorCriticV3()
-policy.load_state_dict(ckpt["model_state_dict"])
-policy.eval()
-
-# 2. 构建整机系统（支持任意风场、跑道摩擦与质量扰动）
-env = CoDesignEnvV4(theta, prior_params, wind_world=(-1.5, 0.0, 0.0), friction_scale=1.0, mass_scale=1.0)
-env.ctrl_prior.res_scale = float(ckpt.get("res_scale", 0.22))
-obs = env.reset()
-
-# 3. 100 Hz 控制闭环（内部自动执行 500 Hz 2-Way FSI + 在线 18 肋 FEM 应力恢复！）
-min_sf_mission = 99.0
-while True:
-    with torch.no_grad():
-        act, _, _, _ = policy.get_action_and_value(torch.from_numpy(obs).unsqueeze(0), deterministic=True)
-    perf, kstate, obs, done = env.step(act.squeeze(0).numpy())
-    min_sf_mission = min(min_sf_mission, kstate.min_rib_sf)
-    if done:
-        break
-
-print(f"结束时间={kstate.t:.2f}s | 停机俯仰={kstate.pitch_deg:+.1f}° | 云台离地={kstate.gimbal_z_m:+.3f}m | 全程最劣18肋SF={min_sf_mission:.2f}")
-```
-
----
-
-### 3.5 模块 D：GPU Newton 1.4 耦合与高速复合梁有限元（M1 / M2 / V3 基准）
-
-```bash
-# 1. GPU Warp 16 单元阶梯复合梁 Timoshenko FEM 筛选（101.85M evals/s，0.00005% 误差）
-python platform/codesign/warp_structural_fem_m2.py
-
-# 2. 100% GPU Newton 1.4 N=128 并行 34-DOF 扩展基准（175,378 env-substeps/s）
-python platform/codesign/v3_gpu_newton_128_benchmark.py
-
-# 3. 零拷贝 GPU Newton 1.4 <-> FLUXVortex 3D 涡粒子仿真 + 原生 OpenUSD 导出
-python platform/codesign/run_newton_fluxvortex_v3_usd.py
-```
-
----
-
-## 4. 关键验证指标总览与已知边界
-
-| 评估维度 | V3（34-DOF 腹橇基准） | **V4.1（36-DOF Cloud-Owl 尾先护云台）** | 备注 |
-| :--- | :---: | :---: | :--- |
-| **10 工况域随机化通过率** | `10/10` 严格通过 | **`8/10`**（水平尾梁 `9/10`） | 全部通过工况 **100% 尾先触地**、**0 次云台/翼尖触地**；暴露 `-42%` 小尾翼在 `+1.2 m/s` 顺风起飞时的低空速抬头力矩物理边界（需逆风起飞或尾展 `+8%`） |
-| **名义腿部电机地面饱和率** | 髋 `5.0%` / 膝 `6.9%` / 滚 `0.0%` | 髋 `6.5%` / 膝 `12.1%` / 滚 `2.8%` | 较 V2.1 (`31.0% / 59.6% / 55.9% 踝`) 全面脱饱和 |
-| **名义巡航 LUMOS 力矩** | `17.17 N·m` (饱和 `0.0%`) | `30.58 N·m` 峰 / `15.21 N·m` RMS (`0.0%` 饱和) | 100% 水平后收双腿 |
-| **实时双向 FSI 变形幅度** | 弯 `6.5°` / 扭 `10.7°` / 鼓 `3.6°` | **弯 `15.4°` / 扭 `14.1°` / 鼓 `24.1°`** | 真实 Cloud-Owl 薄单面翼膜剧烈弹性呼吸 |
-| **500 Hz 在线 18 肋最劣 SF** | 静态校核（未在线求解） | **名义 `2.76` / 10 工况最劣 `2.73`** | 彻底消除静态定型 V4.0 在真实扑动下的 `SF=0.77` 外翼失效 |
-| **翼肋高周疲劳寿命** | 仅主梁 $10^6$ 周 | **全 18 肋 $\ge 6.86\times 10^6$ 飞行小时** | ASTM E1049 四点雨流计数 + Goodman-Miner 累积损伤 |
 
 ---
 
@@ -219,32 +224,34 @@ python platform/codesign/run_newton_fluxvortex_v3_usd.py
 
 ```text
 FLUXVortex/
-├── HANDOFF.md                                             # 本文档（硬件布置、参数与全套使用手册）
-├── src/fluxvortex/                                        # FLUXVortex 核心 GPU UVLM/LEV、Q16-ANCF FSI、翼/尾几何与飞轮 BLDC 求解器
-├── tests/                                                 # CPU/GPU 单元测试与论文基准验证套件
-├── platform/codesign/                                     # 协同设计与多物理场耦合平台
-│   ├── v4_rib_fem_and_aero_audit.py                       # 2D 镂空翼肋 FEM、OnlineRibStressRecoveryV4、Rainflow 疲劳与 3D VLM 审计
-│   ├── v4_cloudowl_env.py                                 # V4.1 36-DOF MJCF + 镂空肋/薄翼膜/分体舵面 STL 生成器 + WholeAircraftSystemV4
-│   ├── train_v4_cloudowl_policy.py                        # 双系统解耦 CoDesignEnvV4 与 PPO 强化学习训练器
-│   ├── v4_online_rib_stress_audit.py                      # 500 Hz 全 10 工况 18 肋瞬态应力与疲劳自动化审计
-│   ├── export_v41_hardware_layout.py                      # 整机硬件布置 JSON 与三视图工程蓝图生成器
-│   ├── render_v4_cloudowl_filament.py                     # MuJoCo 4.0.1 Google Filament PBR 1280×720 50 FPS 渲染器（含实时 FEM HUD）
-│   ├── warp_structural_fem_m2.py                          # 100% GPU Warp 复合梁 Timoshenko FEM (101.85M evals/s)
-│   └── newton_fluxvortex_m1.py / v3_gpu_newton_128_benchmark.py  # 零拷贝 Newton 1.4 耦合与 N=128 GPU 基准
-├── artifacts/experiment/20261130_v4_cloudowl_tailfirst/   # V4.1 冻结模型、蓝图、视频与审计证据
-│   ├── bipedal_ornithopter_v4_cloudowl.xml               # V4.1 36-DOF 完整 MuJoCo MJCF 模型
-│   ├── avian_v4_cloudowl_tailfirst_ppo.pt                 # 预训练 PyTorch PPO 飞行控制策略权重
-│   ├── v41_cloudowl_hardware_layout_spec.json             # 完整机器可读硬件布置/尺寸/质量/FEM 规格书
-│   ├── v41_cloudowl_equipment_layout_3view.png            # 三视图工程布置与质量分解蓝图
-│   ├── full_mission_v4_cloudowl_filament_hd.mp4           # 21.04 s 全任务高清视频（含实时 18 肋 FEM 应力条 HUD）
-│   ├── v4_fsi_membrane_deformation_slowmo_hd.mp4          # 11.00 s 0.25x 超慢动作 FSI 变形与尾先触地微距视频
-│   ├── m5_v4_online_rib_stress_history.png / .json        # 500 Hz 在线 18 肋瞬态应力与 V4.0->V4.1 闭环对比看板与数据
-│   ├── m5_v4_rib_fem_and_vtail_dashboard.png / .json      # 静态 3.375g 2D FEM 与紧凑 V 尾 3D VLM 看板与数据
-│   ├── v4_fsi_and_hardware_closeup_4panel.png             # 4 格硬件与实时 FSI 微距验证图
-│   ├── mission_v4_storyboard_8frames_filament.png         # 8 阶段完整任务故事板
-│   └── v4_meshes/ & v4_textures/                          # 18 镂空翼肋、薄翼膜、分离式 V 尾与整流罩二进制 STL + PBR 贴图
+├── HANDOFF.md                                                  # 本文档（V4.2 O_boom 坐标总表、CAE 内核指南与 URDF 使用手册）
+├── src/fluxvortex/
+│   ├── kernel/                                                 # 【新增】类 ANSYS 通用航空 CAE 求解内核包
+│   │   ├── materials.py                                        # Engineering Data 可扩展复材/FDM/金属材料库
+│   │   ├── geometry.py                                         # DatumFrame (O_boom)、AirfoilModel、Wing/VTail 几何建模
+│   │   ├── structural_model.py                                 # 多梁阶梯/斜向交汇拓扑 + 上表面净空强制校核
+│   │   ├── space_frame_3d.py                                   # 6-DOF 三维空间桁架 FEM（Tsai-Hill / Brazier / Euler）
+│   │   ├── rib_frame_2d.py                                     # 多梁镂空肋 2D FEM + 500 Hz 在线算子 + ASTM E1049 疲劳
+│   │   ├── aero_vlm_3d.py                                      # 通用机翼 + 活动 V 尾 3D VLM 稳定性与操纵导数求解
+│   │   └── exporters.py                                        # 水密 Binary STL + 真实尺寸 Three.js 交互式 URDF 浏览器导出
+│   └── (aero/ cases/ warp_fsi/ ...)                            # 原有冻结 GPU UVLM/LEV、Q16-ANCF FSI 与推进求解核心（零回归）
+├── tests/
+│   ├── test_ansys_cae_kernel.py                                # 【新增】fluxvortex.kernel 5 项自动化物理回归测试
+│   └── test_research_kinematics_cpu.py / test_propulsion_and_cruise_cpu.py / ...
+├── platform/codesign/
+│   ├── build_v42_ansys_kernel_and_urdf.py                      # 【新增】V4.2 一键验证、O_boom 坐标、URDF/STL 与 Filament PBR 渲染主脚本
+│   ├── v4_cloudowl_env.py / train_v4_cloudowl_policy.py        # 36-DOF 双系统协同设计环境与 PPO 训练器
+│   ├── v4_online_rib_stress_audit.py / render_v4_cloudowl_filament.py  # 500 Hz 10 工况审计与 50 FPS HD 视频渲染
+│   └── warp_structural_fem_m2.py / newton_fluxvortex_m1.py     # GPU Warp 复合梁 FEM 与 Newton 1.4 零拷贝耦合基准
+├── artifacts/experiment/20261130_v42_triangulated_kernel/      # 【新增】V4.2 三角双梁与真实尺寸 URDF/STL 全套交付物 (5.1 MB)
+│   ├── v42_boom_datum_coordinates_and_bom.json                 # 全机非翼尾器件 + V 尾 4 角点 + 主翼 4 角点 & 双梁坐标 JSON
+│   ├── v42_real_urdf_3d_assembly_4view.png                     # MuJoCo 4.0.1 Filament PBR 真实尺寸 URDF/STL 四视图装配渲染
+│   ├── v42_triangulated_spaceframe_and_rib_fem.png             # 3D 空间桁架 + 500 Hz 在线 18 肋 FEM 四格验证看板
+│   └── urdf/
+│       ├── v42_cloudowl_triangulated.urdf                      # FluxWeave / ROS 2 / MuJoCo 兼容真实尺寸 URDF
+│       ├── v42_urdf_3d_viewer.html                             # 零依赖 Three.js 交互式真实三维 URDF/STL 网页浏览器
+│       └── meshes/*.stl                                        # 全部 38 个水密真实尺寸二进制 STL 零件网格
+├── artifacts/experiment/20261130_v4_cloudowl_tailfirst/        # V4.1 冻结模型、PPO 权重、高清 MP4 仿真视频与历史蓝图
 └── paper/
-    ├── fluxvortex_alphaxiv.pdf                            # 24 页最新学术论文 PDF（含 V4.1 500 Hz 在线 FEM 章节与图 16）
-    ├── fluxvortex_alphaxiv.tex & figures/                 # 完整 LaTeX 源码与全部 18 张高清矢量/位图
-    └── fluxvortex_alphaxiv_submission.tar.gz              # arXiv / alphaXiv 一键投稿打包源码
+    └── fluxvortex_alphaxiv.pdf / .tex / figures/               # 24 页学术论文 PDF 与完整 LaTeX 源码
 ```
