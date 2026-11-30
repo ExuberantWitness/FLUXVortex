@@ -286,45 +286,53 @@ xdg-open artifacts/experiment/20261130_v42_triangulated_kernel/urdf/v42_urdf_3d_
 
 ---
 
-## 6. 仓库核心目录与交付物索引
+## 6. 仓库核心目录与交付物索引（含 V4.3 最新资产与 Agent 续研入口）
+
+> **面向后续 AI Agent 续研交接**：环境路径、已冻结硬件决策、关键代码避坑清单及 P0–P3 下一步开发任务已完整沉淀至根目录 [`AGENT_HANDOFF.md`](AGENT_HANDOFF.md)（可直接作为下一位 Agent 的初始化上下文）。
 
 ```text
 FLUXVortex/
-├── HANDOFF.md                                                  # 本文档（V4.2 O_boom 坐标总表、CAE 内核指南与 URDF 使用手册）
+├── HANDOFF.md                                                  # 本文档（V4.3/V4.2 工程总览、O_boom 坐标总表、CAE 内核与 URDF 手册）
+├── AGENT_HANDOFF.md                                            # 【新增】面向后续 AI Agent 的快速续研协议、避坑指南与 P0-P3 任务清单
 ├── src/fluxvortex/
-│   ├── kernel/                                                 # 【新增】类 ANSYS 通用航空 CAE 求解内核包
-│   │   ├── materials.py                                        # Engineering Data 可扩展复材/FDM/金属材料库
+│   ├── kernel/                                                 # 类 ANSYS 通用航空 CAE 求解内核包（支持 V4.2 双梁 & V4.3 四梁）
+│   │   ├── materials.py                                        # Engineering Data 可扩展材料库（含 T700/X-CCF/ASA-Aero/Mylar 75&50µm）
 │   │   ├── geometry.py                                         # DatumFrame (O_boom)、AirfoilModel、Wing/VTail 几何建模
-│   │   ├── structural_model.py                                 # 多梁阶梯/斜向交汇拓扑 + 上表面净空强制校核
+│   │   ├── structural_model.py                                 # 多梁阶梯/斜向/随形拓扑 + 上表面净空强制校核（make_v43_le_opt_cloudowl_wing）
 │   │   ├── space_frame_3d.py                                   # 6-DOF 三维空间桁架 FEM（Tsai-Hill / Brazier / Euler）
 │   │   ├── rib_frame_2d.py                                     # 多梁镂空肋 2D FEM + 500 Hz 在线算子 + ASTM E1049 疲劳
 │   │   ├── aero_vlm_3d.py                                      # 通用机翼 + 活动 V 尾 3D VLM 稳定性与操纵导数求解
 │   │   └── exporters.py                                        # 水密 Binary STL + 真实尺寸 Three.js 交互式 URDF 浏览器导出
 │   └── (aero/ cases/ warp_fsi/ ...)                            # 原有冻结 GPU UVLM/LEV、Q16-ANCF FSI 与推进求解核心（零回归）
 ├── tests/
-│   ├── test_ansys_cae_kernel.py                                # 【新增】fluxvortex.kernel 5 项自动化物理回归测试
+│   ├── test_ansys_cae_kernel.py                                # fluxvortex.kernel 6 项自动化物理回归测试（含 V4.3 四梁回归）
 │   └── test_research_kinematics_cpu.py / test_propulsion_and_cruise_cpu.py / ...
 ├── platform/codesign/
-│   ├── build_v42_ansys_kernel_and_urdf.py                      # V4.2 一键 CAE 验证、O_boom 坐标、URDF/STL 与 Filament PBR 四视图脚本
-│   ├── v42_triangulated_env.py                                 # 【新增】V4.2 三角双梁 36-DOF 双向 FSI 物理环境 + 500 Hz 实时 18 肋 FEM
-│   ├── train_v42_triangulated_rl.py                            # 【新增】V4.2 全 10 工况 CEM + On-Policy PPO 协同设计训练与疲劳审计
-│   ├── render_v42_triangulated_filament.py                     # 【新增】V4.2 高清 50 FPS 全任务视频 + 0.25× 慢动作 FSI 渲染器
+│   ├── v43_le_opt_env.py                                       # 【V4.3】四梁 + 分区 Mylar 36-DOF 双向 FSI 环境 + 500 Hz 18 肋 FEM
+│   ├── train_v43_le_opt_rl.py                                  # 【V4.3】10 场景 CEM + On-Policy PPO 训练器（9/10 Strict PASS）
+│   ├── render_v43_le_opt_filament.py                           # 【V4.3】1280×720 50 FPS Google Filament PBR 视频与微距渲染器
+│   ├── build_v43_urdf_and_audit.py                             # 【V4.3】4 梁 FEM / 帕累托审计图 + URDF/STL 导出
+│   ├── build_v43_bom_and_3view.py                              # 【V4.3】O_boom 坐标 BOM JSON + 真实尺寸三视图 + 交互式 3D HTML
+│   ├── plot_v43_single_wing_planform.py                        # 【V4.3】单侧左翼 1:1 工程平面蓝图 + E378 翼型剖面生成器
+│   ├── build_v42_ansys_kernel_and_urdf.py / v42_triangulated_env.py / train_v42_triangulated_rl.py / render_v42_triangulated_filament.py
 │   ├── v4_cloudowl_env.py / train_v4_cloudowl_policy.py        # V4.1 历史冻结 36-DOF 环境与 PPO 训练器
 │   └── warp_structural_fem_m2.py / newton_fluxvortex_m1.py     # GPU Warp 复合梁 FEM 与 Newton 1.4 零拷贝耦合基准
-├── artifacts/experiment/20261130_v42_triangulated_kernel/      # V4.2 三角双梁全套 URDF/STL + RL 策略 + 高清视频交付物
-│   ├── bipedal_ornithopter_v42_triangulated.xml               # V4.2 36-DOF 三角双梁完整 MuJoCo MJCF 仿真模型
-│   ├── avian_v42_triangulated_ppo.pt                           # V4.2 预训练全任务 PPO 策略权重（8/10 严格通过 / 9/10 尾先着陆）
-│   ├── v42_rl_mission_grandslam_summary.json / .png            # V4.2 全 10 工况 RL + 500 Hz 18 肋疲劳审计数据与看板
-│   ├── full_mission_v42_triangulated_filament_hd.mp4           # 21.57 s 全任务 1280×720 50 FPS 高清视频（含实时 V4.2 18 肋 FEM HUD）
-│   ├── v42_triangulated_fsi_slowmo_hd.mp4                      # 11.00 s 0.25× 超慢动作三角双梁 FSI 与尾先着陆微距视频
-│   ├── mission_v42_storyboard_8frames_filament.png             # V4.2 8 阶段完整任务故事板
-│   ├── v42_fsi_and_triangulated_wing_4panel.png                # V4.2 4 格三角双梁 + 实时 FSI 微距验证图
-│   ├── v42_boom_datum_coordinates_and_bom.json                 # 全机非翼尾器件 + V 尾 4 角点 + 主翼 4 角点 & 双梁坐标 JSON
-│   ├── v42_real_urdf_3d_assembly_4view.png                     # MuJoCo 4.0.1 Filament PBR 真实尺寸 URDF/STL 四视图装配渲染
-│   ├── v42_triangulated_spaceframe_and_rib_fem.png             # 3D 空间桁架 + 500 Hz 在线 18 肋 FEM 四格验证看板
-│   ├── v42_sim_meshes/                                         # V4.2 36-DOF 仿真用双抱箍翼肋、100% E378 分段翼膜与 V 尾 STL
-│   └── urdf/                                                   # FluxWeave / ROS 2 / MuJoCo 兼容真实尺寸 URDF + 38 STL + 3D HTML 浏览器
-├── artifacts/experiment/20261130_v4_cloudowl_tailfirst/        # V4.1 冻结模型、PPO 权重、高清 MP4 仿真视频与历史蓝图
+├── artifacts/experiment/20261130_v43_le_opt_rl/                # 【V4.3 最新权威交付物】9/10 Strict PASS + 四梁蓝图 + 三视图 + 高清视频
+│   ├── avian_v43_le_opt_ppo.pt / v43_cem_prior.npy             # V4.3 预训练 PPO 策略权重（9/10 PASS / 0 触地 / 3.71 肋 SF）与 CEM 先验
+│   ├── bipedal_ornithopter_v43_le_opt.xml                      # V4.3 36-DOF 完整 MuJoCo MJCF 物理模型
+│   ├── v43_boom_datum_coordinates_and_bom.json                 # V4.3 全机 O_boom 坐标、BOM、4 梁关键点与 9 肋站位 JSON
+│   ├── v43_le_opt_audit_summary.json / v43_rl_mission_grandslam_summary.json
+│   ├── v43_real_urdf_3view_and_iso.png                         # V4.3 真实尺寸 URDF/STL 三视图（俯/侧/正）+ 等轴测图
+│   ├── v43_left_wing_planform_blueprint.png                    # V4.3 单侧左翼 1:1 工程平面蓝图 + E378 剖面 + 制造规格表
+│   ├── v43_le_opt_pareto_and_4spar_audit.png                   # 思路 1a/1b/1c 帕累托优化与 4 梁 3D FEM 审计图
+│   ├── v43_rl_mission_grandslam_dashboard.png                  # V4.3 10 场景 RL 审计与 V4.2 对比看板
+│   ├── v43_fsi_and_4spar_wing_4panel.png / mission_v43_storyboard_8frames_filament.png / v43_full_mission_hud_check.png
+│   ├── full_mission_v43_le_opt_filament_hd.mp4                 # V4.3 21.19 s 全任务 1280×720 50 FPS 高清 PBR 视频（含实时 18 肋 HUD）
+│   ├── v43_le_opt_fsi_slowmo_hd.mp4                            # V4.3 0.25× 超慢动作四梁 FSI 与尾先着陆微距视频
+│   ├── v43_sim_meshes/                                         # V4.3 36-DOF 仿真用三区翼膜（Mylar/Icarex/TE）、18 肋与 V 尾 STL
+│   └── urdf/                                                   # V4.3 真实尺寸 URDF + STL + 独立 Three.js 3D 浏览器 (v43_urdf_3d_viewer.html)
+├── artifacts/experiment/20261130_v42_triangulated_kernel/      # V4.2 历史基准（8/10 PASS）URDF/STL + RL + 高清视频
+├── artifacts/experiment/20261130_v4_cloudowl_tailfirst/        # V4.1 历史冻结模型、PPO 权重、高清 MP4 仿真视频与历史蓝图
 └── paper/
     └── fluxvortex_alphaxiv.pdf / .tex / figures/               # 24 页学术论文 PDF 与完整 LaTeX 源码
 ```
