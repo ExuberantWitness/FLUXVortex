@@ -1,0 +1,1633 @@
+{
+  "architecture": "V4.3 Cloud-Owl LE-Opt (4-Spar Dual \u00d83\u00d72 mm Tubes + 75/50 \u00b5m Graded Mylar)",
+  "design_params": {
+    "span_m": 2.262,
+    "area_m2": 0.778,
+    "camber_scale": 1.0,
+    "spar_in_od_mm": 20.0,
+    "spar_in_t_mm": 1.0,
+    "spar_out_od_mm": 12.0,
+    "spar_out_t_mm": 1.0,
+    "step_eta": 0.384,
+    "sec_spar_eta_end": 0.66,
+    "vt_span_m": 0.66,
+    "vt_chord_m": 0.2,
+    "vt_dihedral_deg": 40.0,
+    "vt_arm_m": 1.08,
+    "vt_inc_deg": -1.2,
+    "l_femur_m": 0.2172,
+    "l_tibia_m": 0.2527,
+    "x_hip_m": -0.071,
+    "y_hip_half_m": 0.0783,
+    "z_hip_m": -0.0834,
+    "n_roll": 5.0,
+    "k_wing_cord_nm_rad": 0.55,
+    "k_knee_spring_nm_rad": 3.6,
+    "q_knee_eq_deg": -15.0,
+    "k_hip_spring_nm_rad": 0.0,
+    "q_hip_eq_deg": 68.0,
+    "x_tailskid_m": -0.78,
+    "z_tailskid_pad_m": -0.095,
+    "total_mass_kg": 3.996,
+    "m_leg_links_feet_pair_g": 135.52,
+    "main_spar_xi": 0.36,
+    "sec_spar_root_xi": 0.76,
+    "sec_spar_join_eta": 0.9,
+    "spar_tip_od_mm": 8.0,
+    "sec_spar_od_mm": 10.0,
+    "sec_spar_id_mm": 8.0,
+    "cg_x_hip_offset_m": 0.0193,
+    "le_tube_od_mm": 3.0,
+    "le_tube_id_mm": 2.0,
+    "nose_stringer_xi": 0.18,
+    "nose_stringer_od_mm": 3.0,
+    "nose_stringer_id_mm": 2.0,
+    "mylar_inboard_um": 75.0,
+    "mylar_outboard_um": 50.0,
+    "mylar_split_eta": 0.55
+  },
+  "headline": {
+    "strict_pass_10": 9,
+    "zero_crash_10": 9,
+    "tail_first_10": 9,
+    "total_strikes_10": 0,
+    "min_wingtip_z_10_m": 0.22,
+    "min_gimbal_z_10_m": 0.047,
+    "worst_of_10_rib_sf": 3.71,
+    "worst_of_10_fatigue_hours": 10000000.0,
+    "total_ppo_steps": 699859,
+    "wall_time_s": 956.1
+  },
+  "cem_history": [
+    {
+      "gen": 1,
+      "pass_10": 8,
+      "zcr_10": 8,
+      "min_tip_m": 0.006,
+      "min_gimbal_m": -0.009
+    },
+    {
+      "gen": 2,
+      "pass_10": 8,
+      "zcr_10": 8,
+      "min_tip_m": 0.006,
+      "min_gimbal_m": -0.009
+    },
+    {
+      "gen": 3,
+      "pass_10": 8,
+      "zcr_10": 8,
+      "min_tip_m": 0.0,
+      "min_gimbal_m": 0.002
+    },
+    {
+      "gen": 4,
+      "pass_10": 8,
+      "zcr_10": 8,
+      "min_tip_m": 0.221,
+      "min_gimbal_m": 0.009
+    },
+    {
+      "gen": 5,
+      "pass_10": 8,
+      "zcr_10": 8,
+      "min_tip_m": 0.259,
+      "min_gimbal_m": 0.025
+    },
+    {
+      "gen": 6,
+      "pass_10": 8,
+      "zcr_10": 8,
+      "min_tip_m": 0.259,
+      "min_gimbal_m": 0.025
+    },
+    {
+      "gen": 7,
+      "pass_10": 9,
+      "zcr_10": 9,
+      "min_tip_m": 0.215,
+      "min_gimbal_m": 0.038
+    },
+    {
+      "gen": 8,
+      "pass_10": 9,
+      "zcr_10": 9,
+      "min_tip_m": 0.215,
+      "min_gimbal_m": 0.038
+    }
+  ],
+  "ppo_history": [
+    {
+      "iter": 1,
+      "stoch_rew": 351.6,
+      "stoch_pass": 8,
+      "det_eval": null
+    },
+    {
+      "iter": 2,
+      "stoch_rew": 329.8,
+      "stoch_pass": 7,
+      "det_eval": null
+    },
+    {
+      "iter": 3,
+      "stoch_rew": 336.1,
+      "stoch_pass": 6,
+      "det_eval": {
+        "strict_pass": 9,
+        "zero_crash": 9,
+        "tail_first": 9,
+        "min_tip_m": 0.22,
+        "min_gimbal_m": 0.046,
+        "mean_rew": 443.1
+      }
+    },
+    {
+      "iter": 4,
+      "stoch_rew": 346.6,
+      "stoch_pass": 7,
+      "det_eval": null
+    },
+    {
+      "iter": 5,
+      "stoch_rew": 367.8,
+      "stoch_pass": 8,
+      "det_eval": null
+    },
+    {
+      "iter": 6,
+      "stoch_rew": 366.7,
+      "stoch_pass": 8,
+      "det_eval": {
+        "strict_pass": 8,
+        "zero_crash": 8,
+        "tail_first": 9,
+        "min_tip_m": 0.005,
+        "min_gimbal_m": 0.048,
+        "mean_rew": 423.5
+      }
+    },
+    {
+      "iter": 7,
+      "stoch_rew": 335.0,
+      "stoch_pass": 7,
+      "det_eval": null
+    },
+    {
+      "iter": 8,
+      "stoch_rew": 350.3,
+      "stoch_pass": 7,
+      "det_eval": null
+    },
+    {
+      "iter": 9,
+      "stoch_rew": 309.7,
+      "stoch_pass": 7,
+      "det_eval": {
+        "strict_pass": 8,
+        "zero_crash": 8,
+        "tail_first": 9,
+        "min_tip_m": 0.005,
+        "min_gimbal_m": 0.037,
+        "mean_rew": 423.3
+      }
+    },
+    {
+      "iter": 10,
+      "stoch_rew": 335.4,
+      "stoch_pass": 7,
+      "det_eval": null
+    },
+    {
+      "iter": 11,
+      "stoch_rew": 333.3,
+      "stoch_pass": 6,
+      "det_eval": null
+    },
+    {
+      "iter": 12,
+      "stoch_rew": 366.5,
+      "stoch_pass": 8,
+      "det_eval": {
+        "strict_pass": 7,
+        "zero_crash": 8,
+        "tail_first": 9,
+        "min_tip_m": 0.004,
+        "min_gimbal_m": 0.038,
+        "mean_rew": 422.3
+      }
+    },
+    {
+      "iter": 13,
+      "stoch_rew": 351.9,
+      "stoch_pass": 7,
+      "det_eval": null
+    },
+    {
+      "iter": 14,
+      "stoch_rew": 330.8,
+      "stoch_pass": 6,
+      "det_eval": null
+    },
+    {
+      "iter": 15,
+      "stoch_rew": 351.1,
+      "stoch_pass": 8,
+      "det_eval": {
+        "strict_pass": 9,
+        "zero_crash": 9,
+        "tail_first": 9,
+        "min_tip_m": 0.22,
+        "min_gimbal_m": 0.039,
+        "mean_rew": 443.3
+      }
+    },
+    {
+      "iter": 16,
+      "stoch_rew": 368.1,
+      "stoch_pass": 9,
+      "det_eval": null
+    },
+    {
+      "iter": 17,
+      "stoch_rew": 351.4,
+      "stoch_pass": 7,
+      "det_eval": null
+    },
+    {
+      "iter": 18,
+      "stoch_rew": 351.4,
+      "stoch_pass": 8,
+      "det_eval": {
+        "strict_pass": 9,
+        "zero_crash": 9,
+        "tail_first": 9,
+        "min_tip_m": 0.22,
+        "min_gimbal_m": 0.038,
+        "mean_rew": 442.7
+      }
+    },
+    {
+      "iter": 19,
+      "stoch_rew": 350.1,
+      "stoch_pass": 8,
+      "det_eval": null
+    },
+    {
+      "iter": 20,
+      "stoch_rew": 365.1,
+      "stoch_pass": 8,
+      "det_eval": null
+    },
+    {
+      "iter": 21,
+      "stoch_rew": 350.3,
+      "stoch_pass": 8,
+      "det_eval": {
+        "strict_pass": 9,
+        "zero_crash": 9,
+        "tail_first": 9,
+        "min_tip_m": 0.22,
+        "min_gimbal_m": 0.046,
+        "mean_rew": 442.9
+      }
+    },
+    {
+      "iter": 22,
+      "stoch_rew": 367.5,
+      "stoch_pass": 9,
+      "det_eval": null
+    },
+    {
+      "iter": 23,
+      "stoch_rew": 365.8,
+      "stoch_pass": 8,
+      "det_eval": null
+    },
+    {
+      "iter": 24,
+      "stoch_rew": 350.2,
+      "stoch_pass": 7,
+      "det_eval": {
+        "strict_pass": 8,
+        "zero_crash": 8,
+        "tail_first": 9,
+        "min_tip_m": 0.008,
+        "min_gimbal_m": 0.036,
+        "mean_rew": 423.1
+      }
+    },
+    {
+      "iter": 25,
+      "stoch_rew": 369.9,
+      "stoch_pass": 8,
+      "det_eval": null
+    },
+    {
+      "iter": 26,
+      "stoch_rew": 335.9,
+      "stoch_pass": 7,
+      "det_eval": null
+    },
+    {
+      "iter": 27,
+      "stoch_rew": 352.2,
+      "stoch_pass": 7,
+      "det_eval": {
+        "strict_pass": 7,
+        "zero_crash": 8,
+        "tail_first": 9,
+        "min_tip_m": 0.008,
+        "min_gimbal_m": 0.046,
+        "mean_rew": 422.1
+      }
+    },
+    {
+      "iter": 28,
+      "stoch_rew": 351.5,
+      "stoch_pass": 8,
+      "det_eval": null
+    },
+    {
+      "iter": 29,
+      "stoch_rew": 334.3,
+      "stoch_pass": 7,
+      "det_eval": null
+    },
+    {
+      "iter": 30,
+      "stoch_rew": 350.4,
+      "stoch_pass": 7,
+      "det_eval": {
+        "strict_pass": 9,
+        "zero_crash": 9,
+        "tail_first": 9,
+        "min_tip_m": 0.22,
+        "min_gimbal_m": 0.037,
+        "mean_rew": 443.0
+      }
+    },
+    {
+      "iter": 31,
+      "stoch_rew": 351.1,
+      "stoch_pass": 7,
+      "det_eval": null
+    },
+    {
+      "iter": 32,
+      "stoch_rew": 351.6,
+      "stoch_pass": 7,
+      "det_eval": null
+    },
+    {
+      "iter": 33,
+      "stoch_rew": 367.7,
+      "stoch_pass": 9,
+      "det_eval": {
+        "strict_pass": 9,
+        "zero_crash": 9,
+        "tail_first": 9,
+        "min_tip_m": 0.22,
+        "min_gimbal_m": 0.047,
+        "mean_rew": 443.9
+      }
+    },
+    {
+      "iter": 34,
+      "stoch_rew": 350.2,
+      "stoch_pass": 8,
+      "det_eval": null
+    },
+    {
+      "iter": 35,
+      "stoch_rew": 367.8,
+      "stoch_pass": 8,
+      "det_eval": null
+    },
+    {
+      "iter": 36,
+      "stoch_rew": 368.9,
+      "stoch_pass": 9,
+      "det_eval": {
+        "strict_pass": 8,
+        "zero_crash": 8,
+        "tail_first": 9,
+        "min_tip_m": 0.006,
+        "min_gimbal_m": 0.037,
+        "mean_rew": 422.4
+      }
+    }
+  ],
+  "eval_10_scenarios": [
+    {
+      "success": true,
+      "crashed": false,
+      "crash_reason": "",
+      "reward": 495.29,
+      "max_phase": 7,
+      "cruise_s": 5.21,
+      "settle_safe_s": 1.8,
+      "final_vx_mps": 0.0,
+      "final_pitch_deg": 14.8,
+      "tailskid_touched": true,
+      "tail_before_belly": true,
+      "wingtip_strikes": 0,
+      "gimbal_strikes": 0,
+      "min_wingtip_z_all_m": 0.402,
+      "min_gimbal_z_all_m": 0.179,
+      "min_rib_sf_all": 3.77,
+      "max_rib_stress_mpa": 35.83,
+      "crit_rib_idx": 7,
+      "max_grf_land_n": 162.7,
+      "max_fsi_bend_deg": 13.4,
+      "max_fsi_tors_deg": 10.5,
+      "max_fsi_billow_deg": 21.4,
+      "actuators": {
+        "lumos_all": {
+          "peak_nm": 60.0,
+          "rms_nm": 16.52,
+          "sat_pct": 2.9
+        },
+        "lumos_cruise": {
+          "peak_nm": 31.85,
+          "rms_nm": 15.81,
+          "sat_pct": 0.0
+        },
+        "lm3806_hip_gnd": {
+          "peak_nm": 9.0,
+          "rms_nm": 3.37,
+          "sat_pct": 4.4
+        },
+        "lm3806_knee_gnd": {
+          "peak_nm": 9.0,
+          "rms_nm": 4.17,
+          "sat_pct": 11.4
+        },
+        "j288_roll_gnd": {
+          "peak_nm": 6.51,
+          "rms_nm": 1.91,
+          "sat_pct": 3.2
+        }
+      },
+      "rib_fatigue_audit": {
+        "min_fatigue_life_hours": 10000000.0,
+        "n_substeps_500hz": 10595,
+        "per_rib": [
+          {
+            "rib_idx": 0,
+            "eta": 0.04,
+            "min_sf": 45.42,
+            "peak_sigma_mpa": 2.98,
+            "fatigue_life_hours": 10000000.0
+          },
+          {
+            "rib_idx": 1,
+            "eta": 0.16,
+            "min_sf": 14.83,
+            "peak_sigma_mpa": 9.13,
+            "fatigue_life_hours": 10000000.0
+          },
+          {
+            "rib_idx": 2,
+            "eta": 0.28,
+            "min_sf": 11.7,
+            "peak_sigma_mpa": 11.56,
+            "fatigue_life_hours": 10000000.0
+          },
+          {
+            "rib_idx": 3,
+            "eta": 0.4,
+            "min_sf": 11.61,
+            "peak_sigma_mpa": 11.65,
+            "fatigue_life_hours": 10000000.0
+          },
+          {
+            "rib_idx": 4,
+            "eta": 0.52,
+            "min_sf": 10.78,
+            "peak_sigma_mpa": 12.53,
+            "fatigue_life_hours": 10000000.0
+          },
+          {
+            "rib_idx": 5,
+            "eta": 0.64,
+            "min_sf": 9.86,
+            "peak_sigma_mpa": 13.7,
+            "fatigue_life_hours": 10000000.0
+          },
+          {
+            "rib_idx": 6,
+            "eta": 0.76,
+            "min_sf": 8.95,
+            "peak_sigma_mpa": 15.08,
+            "fatigue_life_hours": 10000000.0
+          },
+          {
+            "rib_idx": 7,
+            "eta": 0.87,
+            "min_sf": 3.77,
+            "peak_sigma_mpa": 35.83,
+            "fatigue_life_hours": 10000000.0
+          },
+          {
+            "rib_idx": 8,
+            "eta": 0.96,
+            "min_sf": 4.22,
+            "peak_sigma_mpa": 32.01,
+            "fatigue_life_hours": 10000000.0
+          }
+        ]
+      },
+      "name": "1. Nominal Calm"
+    },
+    {
+      "success": true,
+      "crashed": false,
+      "crash_reason": "",
+      "reward": 503.94,
+      "max_phase": 7,
+      "cruise_s": 5.21,
+      "settle_safe_s": 1.8,
+      "final_vx_mps": -0.0,
+      "final_pitch_deg": 15.1,
+      "tailskid_touched": true,
+      "tail_before_belly": true,
+      "wingtip_strikes": 0,
+      "gimbal_strikes": 0,
+      "min_wingtip_z_all_m": 0.425,
+      "min_gimbal_z_all_m": 0.267,
+      "min_rib_sf_all": 3.85,
+      "max_rib_stress_mpa": 35.09,
+      "crit_rib_idx": 7,
+      "max_grf_land_n": 170.0,
+      "max_fsi_bend_deg": 13.2,
+      "max_fsi_tors_deg": 9.8,
+      "max_fsi_billow_deg": 18.8,
+      "actuators": {
+        "lumos_all": {
+          "peak_nm": 60.0,
+          "rms_nm": 16.18,
+          "sat_pct": 2.5
+        },
+        "lumos_cruise": {
+          "peak_nm": 31.84,
+          "rms_nm": 15.78,
+          "sat_pct": 0.0
+        },
+        "lm3806_hip_gnd": {
+          "peak_nm": 9.0,
+          "rms_nm": 3.45,
+          "sat_pct": 3.4
+        },
+        "lm3806_knee_gnd": {
+          "peak_nm": 9.0,
+          "rms_nm": 3.83,
+          "sat_pct": 8.2
+        },
+        "j288_roll_gnd": {
+          "peak_nm": 5.23,
+          "rms_nm": 1.61,
+          "sat_pct": 1.3
+        }
+      },
+      "rib_fatigue_audit": {
+        "min_fatigue_life_hours": 10000000.0,
+        "n_substeps_500hz": 10555,
+        "per_rib": [
+          {
+            "rib_idx": 0,
+            "eta": 0.04,
+            "min_sf": 46.71,
+            "peak_sigma_mpa": 2.9,
+            "fatigue_life_hours": 10000000.0
+          },
+          {
+            "rib_idx": 1,
+            "eta": 0.16,
+            "min_sf": 14.23,
+            "peak_sigma_mpa": 9.51,
+            "fatigue_life_hours": 10000000.0
+          },
+          {
+            "rib_idx": 2,
+            "eta": 0.28,
+            "min_sf": 9.1,
+            "peak_sigma_mpa": 14.87,
+            "fatigue_life_hours": 10000000.0
+          },
+          {
+            "rib_idx": 3,
+            "eta": 0.4,
+            "min_sf": 9.25,
+            "peak_sigma_mpa": 14.62,
+            "fatigue_life_hours": 10000000.0
+          },
+          {
+            "rib_idx": 4,
+            "eta": 0.52,
+            "min_sf": 10.44,
+            "peak_sigma_mpa": 12.93,
+            "fatigue_life_hours": 10000000.0
+          },
+          {
+            "rib_idx": 5,
+            "eta": 0.64,
+            "min_sf": 9.1,
+            "peak_sigma_mpa": 14.83,
+            "fatigue_life_hours": 10000000.0
+          },
+          {
+            "rib_idx": 6,
+            "eta": 0.76,
+            "min_sf": 8.91,
+            "peak_sigma_mpa": 15.14,
+            "fatigue_life_hours": 10000000.0
+          },
+          {
+            "rib_idx": 7,
+            "eta": 0.87,
+            "min_sf": 3.85,
+            "peak_sigma_mpa": 35.09,
+            "fatigue_life_hours": 10000000.0
+          },
+          {
+            "rib_idx": 8,
+            "eta": 0.96,
+            "min_sf": 4.3,
+            "peak_sigma_mpa": 31.4,
+            "fatigue_life_hours": 10000000.0
+          }
+        ]
+      },
+      "name": "2. Headwind -1.5 m/s"
+    },
+    {
+      "success": true,
+      "crashed": false,
+      "crash_reason": "",
+      "reward": 496.38,
+      "max_phase": 7,
+      "cruise_s": 5.21,
+      "settle_safe_s": 1.8,
+      "final_vx_mps": -0.001,
+      "final_pitch_deg": 14.3,
+      "tailskid_touched": true,
+      "tail_before_belly": true,
+      "wingtip_strikes": 0,
+      "gimbal_strikes": 0,
+      "min_wingtip_z_all_m": 0.402,
+      "min_gimbal_z_all_m": 0.276,
+      "min_rib_sf_all": 3.71,
+      "max_rib_stress_mpa": 36.36,
+      "crit_rib_idx": 7,
+      "max_grf_land_n": 165.1,
+      "max_fsi_bend_deg": 11.4,
+      "max_fsi_tors_deg": 9.3,
+      "max_fsi_billow_deg": 18.2,
+      "actuators": {
+        "lumos_all": {
+          "peak_nm": 60.0,
+          "rms_nm": 15.89,
+          "sat_pct": 2.5
+        },
+        "lumos_cruise": {
+          "peak_nm": 31.85,
+          "rms_nm": 15.7,
+          "sat_pct": 0.0
+        },
+        "lm3806_hip_gnd": {
+          "peak_nm": 9.0,
+          "rms_nm": 3.42,
+          "sat_pct": 4.9
+        },
+        "lm3806_knee_gnd": {
+          "peak_nm": 9.0,
+          "rms_nm": 4.27,
+          "sat_pct": 11.4
+        },
+        "j288_roll_gnd": {
+          "peak_nm": 5.37,
+          "rms_nm": 1.64,
+          "sat_pct": 1.1
+        }
+      },
+      "rib_fatigue_audit": {
+        "min_fatigue_life_hours": 10000000.0,
+        "n_substeps_500hz": 10655,
+        "per_rib": [
+          {
+            "rib_idx": 0,
+            "eta": 0.04,
+            "min_sf": 44.55,
+            "peak_sigma_mpa": 3.04,
+            "fatigue_life_hours": 10000000.0
+          },
+          {
+            "rib_idx": 1,
+            "eta": 0.16,
+            "min_sf": 15.51,
+            "peak_sigma_mpa": 8.73,
+            "fatigue_life_hours": 10000000.0
+          },
+          {
+            "rib_idx": 2,
+            "eta": 0.28,
+            "min_sf": 11.52,
+            "peak_sigma_mpa": 11.74,
+            "fatigue_life_hours": 10000000.0
+          },
+          {
+            "rib_idx": 3,
+            "eta": 0.4,
+            "min_sf": 12.11,
+            "peak_sigma_mpa": 11.17,
+            "fatigue_life_hours": 10000000.0
+          },
+          {
+            "rib_idx": 4,
+            "eta": 0.52,
+            "min_sf": 11.51,
+            "peak_sigma_mpa": 11.73,
+            "fatigue_life_hours": 10000000.0
+          },
+          {
+            "rib_idx": 5,
+            "eta": 0.64,
+            "min_sf": 10.11,
+            "peak_sigma_mpa": 13.35,
+            "fatigue_life_hours": 10000000.0
+          },
+          {
+            "rib_idx": 6,
+            "eta": 0.76,
+            "min_sf": 9.29,
+            "peak_sigma_mpa": 14.53,
+            "fatigue_life_hours": 10000000.0
+          },
+          {
+            "rib_idx": 7,
+            "eta": 0.87,
+            "min_sf": 3.71,
+            "peak_sigma_mpa": 36.36,
+            "fatigue_life_hours": 10000000.0
+          },
+          {
+            "rib_idx": 8,
+            "eta": 0.96,
+            "min_sf": 4.24,
+            "peak_sigma_mpa": 31.86,
+            "fatigue_life_hours": 10000000.0
+          }
+        ]
+      },
+      "name": "3. Strong Headwind -2.5 m/s"
+    },
+    {
+      "success": false,
+      "crashed": true,
+      "crash_reason": "Crash @ t=1.88s ph=3:CLIMB_TUCK (z=0.18, vx=5.2, wt=0.83, gimb=0.05, r=-3\u00b0, p=-13\u00b0)",
+      "reward": -5.08,
+      "max_phase": 3,
+      "cruise_s": 0.0,
+      "settle_safe_s": 0.0,
+      "final_vx_mps": 5.197,
+      "final_pitch_deg": -12.9,
+      "tailskid_touched": false,
+      "tail_before_belly": false,
+      "wingtip_strikes": 0,
+      "gimbal_strikes": 0,
+      "min_wingtip_z_all_m": 0.22,
+      "min_gimbal_z_all_m": 0.047,
+      "min_rib_sf_all": 3.77,
+      "max_rib_stress_mpa": 35.8,
+      "crit_rib_idx": 7,
+      "max_grf_land_n": 0.0,
+      "max_fsi_bend_deg": 12.1,
+      "max_fsi_tors_deg": 9.0,
+      "max_fsi_billow_deg": 15.0,
+      "actuators": {
+        "lumos_all": {
+          "peak_nm": 60.0,
+          "rms_nm": 19.56,
+          "sat_pct": 7.4
+        },
+        "lumos_cruise": {
+          "peak_nm": 0.0,
+          "rms_nm": 0.0,
+          "sat_pct": 0.0
+        },
+        "lm3806_hip_gnd": {
+          "peak_nm": 9.0,
+          "rms_nm": 4.05,
+          "sat_pct": 13.1
+        },
+        "lm3806_knee_gnd": {
+          "peak_nm": 9.0,
+          "rms_nm": 4.49,
+          "sat_pct": 11.0
+        },
+        "j288_roll_gnd": {
+          "peak_nm": 6.01,
+          "rms_nm": 1.47,
+          "sat_pct": 0.0
+        }
+      },
+      "rib_fatigue_audit": {
+        "min_fatigue_life_hours": 10000000.0,
+        "n_substeps_500hz": 940,
+        "per_rib": [
+          {
+            "rib_idx": 0,
+            "eta": 0.04,
+            "min_sf": 81.03,
+            "peak_sigma_mpa": 1.67,
+            "fatigue_life_hours": 10000000.0
+          },
+          {
+            "rib_idx": 1,
+            "eta": 0.16,
+            "min_sf": 18.2,
+            "peak_sigma_mpa": 7.44,
+            "fatigue_life_hours": 10000000.0
+          },
+          {
+            "rib_idx": 2,
+            "eta": 0.28,
+            "min_sf": 11.41,
+            "peak_sigma_mpa": 11.85,
+            "fatigue_life_hours": 10000000.0
+          },
+          {
+            "rib_idx": 3,
+            "eta": 0.4,
+            "min_sf": 10.41,
+            "peak_sigma_mpa": 13.0,
+            "fatigue_life_hours": 10000000.0
+          },
+          {
+            "rib_idx": 4,
+            "eta": 0.52,
+            "min_sf": 11.02,
+            "peak_sigma_mpa": 12.25,
+            "fatigue_life_hours": 10000000.0
+          },
+          {
+            "rib_idx": 5,
+            "eta": 0.64,
+            "min_sf": 9.28,
+            "peak_sigma_mpa": 14.55,
+            "fatigue_life_hours": 10000000.0
+          },
+          {
+            "rib_idx": 6,
+            "eta": 0.76,
+            "min_sf": 8.68,
+            "peak_sigma_mpa": 15.56,
+            "fatigue_life_hours": 10000000.0
+          },
+          {
+            "rib_idx": 7,
+            "eta": 0.87,
+            "min_sf": 3.77,
+            "peak_sigma_mpa": 35.8,
+            "fatigue_life_hours": 10000000.0
+          },
+          {
+            "rib_idx": 8,
+            "eta": 0.96,
+            "min_sf": 4.26,
+            "peak_sigma_mpa": 31.7,
+            "fatigue_life_hours": 10000000.0
+          }
+        ]
+      },
+      "name": "4. Tailwind +1.2 m/s"
+    },
+    {
+      "success": true,
+      "crashed": false,
+      "crash_reason": "",
+      "reward": 484.66,
+      "max_phase": 7,
+      "cruise_s": 5.21,
+      "settle_safe_s": 1.8,
+      "final_vx_mps": 0.0,
+      "final_pitch_deg": 14.8,
+      "tailskid_touched": true,
+      "tail_before_belly": true,
+      "wingtip_strikes": 0,
+      "gimbal_strikes": 0,
+      "min_wingtip_z_all_m": 0.384,
+      "min_gimbal_z_all_m": 0.254,
+      "min_rib_sf_all": 3.8,
+      "max_rib_stress_mpa": 35.5,
+      "crit_rib_idx": 7,
+      "max_grf_land_n": 186.6,
+      "max_fsi_bend_deg": 11.9,
+      "max_fsi_tors_deg": 10.3,
+      "max_fsi_billow_deg": 21.7,
+      "actuators": {
+        "lumos_all": {
+          "peak_nm": 60.0,
+          "rms_nm": 16.97,
+          "sat_pct": 2.9
+        },
+        "lumos_cruise": {
+          "peak_nm": 31.87,
+          "rms_nm": 15.7,
+          "sat_pct": 0.0
+        },
+        "lm3806_hip_gnd": {
+          "peak_nm": 9.0,
+          "rms_nm": 3.74,
+          "sat_pct": 3.8
+        },
+        "lm3806_knee_gnd": {
+          "peak_nm": 9.0,
+          "rms_nm": 4.6,
+          "sat_pct": 13.2
+        },
+        "j288_roll_gnd": {
+          "peak_nm": 6.32,
+          "rms_nm": 1.85,
+          "sat_pct": 3.1
+        }
+      },
+      "rib_fatigue_audit": {
+        "min_fatigue_life_hours": 10000000.0,
+        "n_substeps_500hz": 10665,
+        "per_rib": [
+          {
+            "rib_idx": 0,
+            "eta": 0.04,
+            "min_sf": 45.44,
+            "peak_sigma_mpa": 2.98,
+            "fatigue_life_hours": 10000000.0
+          },
+          {
+            "rib_idx": 1,
+            "eta": 0.16,
+            "min_sf": 13.95,
+            "peak_sigma_mpa": 9.7,
+            "fatigue_life_hours": 10000000.0
+          },
+          {
+            "rib_idx": 2,
+            "eta": 0.28,
+            "min_sf": 9.08,
+            "peak_sigma_mpa": 14.9,
+            "fatigue_life_hours": 10000000.0
+          },
+          {
+            "rib_idx": 3,
+            "eta": 0.4,
+            "min_sf": 9.24,
+            "peak_sigma_mpa": 14.65,
+            "fatigue_life_hours": 10000000.0
+          },
+          {
+            "rib_idx": 4,
+            "eta": 0.52,
+            "min_sf": 10.33,
+            "peak_sigma_mpa": 13.07,
+            "fatigue_life_hours": 10000000.0
+          },
+          {
+            "rib_idx": 5,
+            "eta": 0.64,
+            "min_sf": 9.05,
+            "peak_sigma_mpa": 14.91,
+            "fatigue_life_hours": 10000000.0
+          },
+          {
+            "rib_idx": 6,
+            "eta": 0.76,
+            "min_sf": 8.87,
+            "peak_sigma_mpa": 15.22,
+            "fatigue_life_hours": 10000000.0
+          },
+          {
+            "rib_idx": 7,
+            "eta": 0.87,
+            "min_sf": 3.8,
+            "peak_sigma_mpa": 35.5,
+            "fatigue_life_hours": 10000000.0
+          },
+          {
+            "rib_idx": 8,
+            "eta": 0.96,
+            "min_sf": 4.28,
+            "peak_sigma_mpa": 31.51,
+            "fatigue_life_hours": 10000000.0
+          }
+        ]
+      },
+      "name": "5. Crosswind +0.8 m/s"
+    },
+    {
+      "success": true,
+      "crashed": false,
+      "crash_reason": "",
+      "reward": 490.11,
+      "max_phase": 7,
+      "cruise_s": 5.21,
+      "settle_safe_s": 1.8,
+      "final_vx_mps": 0.0,
+      "final_pitch_deg": 14.8,
+      "tailskid_touched": true,
+      "tail_before_belly": true,
+      "wingtip_strikes": 0,
+      "gimbal_strikes": 0,
+      "min_wingtip_z_all_m": 0.35,
+      "min_gimbal_z_all_m": 0.194,
+      "min_rib_sf_all": 3.79,
+      "max_rib_stress_mpa": 35.63,
+      "crit_rib_idx": 7,
+      "max_grf_land_n": 151.6,
+      "max_fsi_bend_deg": 13.1,
+      "max_fsi_tors_deg": 9.8,
+      "max_fsi_billow_deg": 20.9,
+      "actuators": {
+        "lumos_all": {
+          "peak_nm": 60.0,
+          "rms_nm": 16.47,
+          "sat_pct": 2.9
+        },
+        "lumos_cruise": {
+          "peak_nm": 31.88,
+          "rms_nm": 15.97,
+          "sat_pct": 0.0
+        },
+        "lm3806_hip_gnd": {
+          "peak_nm": 9.0,
+          "rms_nm": 3.86,
+          "sat_pct": 3.8
+        },
+        "lm3806_knee_gnd": {
+          "peak_nm": 9.0,
+          "rms_nm": 4.76,
+          "sat_pct": 15.8
+        },
+        "j288_roll_gnd": {
+          "peak_nm": 6.64,
+          "rms_nm": 1.94,
+          "sat_pct": 4.4
+        }
+      },
+      "rib_fatigue_audit": {
+        "min_fatigue_life_hours": 10000000.0,
+        "n_substeps_500hz": 10590,
+        "per_rib": [
+          {
+            "rib_idx": 0,
+            "eta": 0.04,
+            "min_sf": 44.66,
+            "peak_sigma_mpa": 3.03,
+            "fatigue_life_hours": 10000000.0
+          },
+          {
+            "rib_idx": 1,
+            "eta": 0.16,
+            "min_sf": 14.22,
+            "peak_sigma_mpa": 9.51,
+            "fatigue_life_hours": 10000000.0
+          },
+          {
+            "rib_idx": 2,
+            "eta": 0.28,
+            "min_sf": 11.06,
+            "peak_sigma_mpa": 12.24,
+            "fatigue_life_hours": 10000000.0
+          },
+          {
+            "rib_idx": 3,
+            "eta": 0.4,
+            "min_sf": 11.12,
+            "peak_sigma_mpa": 12.16,
+            "fatigue_life_hours": 10000000.0
+          },
+          {
+            "rib_idx": 4,
+            "eta": 0.52,
+            "min_sf": 10.98,
+            "peak_sigma_mpa": 12.29,
+            "fatigue_life_hours": 10000000.0
+          },
+          {
+            "rib_idx": 5,
+            "eta": 0.64,
+            "min_sf": 9.78,
+            "peak_sigma_mpa": 13.81,
+            "fatigue_life_hours": 10000000.0
+          },
+          {
+            "rib_idx": 6,
+            "eta": 0.76,
+            "min_sf": 9.12,
+            "peak_sigma_mpa": 14.8,
+            "fatigue_life_hours": 10000000.0
+          },
+          {
+            "rib_idx": 7,
+            "eta": 0.87,
+            "min_sf": 3.79,
+            "peak_sigma_mpa": 35.63,
+            "fatigue_life_hours": 10000000.0
+          },
+          {
+            "rib_idx": 8,
+            "eta": 0.96,
+            "min_sf": 4.17,
+            "peak_sigma_mpa": 32.38,
+            "fatigue_life_hours": 10000000.0
+          }
+        ]
+      },
+      "name": "6. Crosswind -0.8 m/s"
+    },
+    {
+      "success": true,
+      "crashed": false,
+      "crash_reason": "",
+      "reward": 484.77,
+      "max_phase": 7,
+      "cruise_s": 5.21,
+      "settle_safe_s": 1.8,
+      "final_vx_mps": 0.0,
+      "final_pitch_deg": 15.1,
+      "tailskid_touched": true,
+      "tail_before_belly": true,
+      "wingtip_strikes": 0,
+      "gimbal_strikes": 0,
+      "min_wingtip_z_all_m": 0.404,
+      "min_gimbal_z_all_m": 0.155,
+      "min_rib_sf_all": 3.81,
+      "max_rib_stress_mpa": 35.47,
+      "crit_rib_idx": 7,
+      "max_grf_land_n": 219.3,
+      "max_fsi_bend_deg": 13.2,
+      "max_fsi_tors_deg": 10.3,
+      "max_fsi_billow_deg": 22.1,
+      "actuators": {
+        "lumos_all": {
+          "peak_nm": 60.0,
+          "rms_nm": 16.6,
+          "sat_pct": 3.1
+        },
+        "lumos_cruise": {
+          "peak_nm": 31.88,
+          "rms_nm": 15.72,
+          "sat_pct": 0.0
+        },
+        "lm3806_hip_gnd": {
+          "peak_nm": 9.0,
+          "rms_nm": 3.41,
+          "sat_pct": 4.4
+        },
+        "lm3806_knee_gnd": {
+          "peak_nm": 9.0,
+          "rms_nm": 4.67,
+          "sat_pct": 17.4
+        },
+        "j288_roll_gnd": {
+          "peak_nm": 6.6,
+          "rms_nm": 1.85,
+          "sat_pct": 2.8
+        }
+      },
+      "rib_fatigue_audit": {
+        "min_fatigue_life_hours": 10000000.0,
+        "n_substeps_500hz": 10595,
+        "per_rib": [
+          {
+            "rib_idx": 0,
+            "eta": 0.04,
+            "min_sf": 38.97,
+            "peak_sigma_mpa": 3.47,
+            "fatigue_life_hours": 10000000.0
+          },
+          {
+            "rib_idx": 1,
+            "eta": 0.16,
+            "min_sf": 13.11,
+            "peak_sigma_mpa": 10.32,
+            "fatigue_life_hours": 10000000.0
+          },
+          {
+            "rib_idx": 2,
+            "eta": 0.28,
+            "min_sf": 9.99,
+            "peak_sigma_mpa": 13.55,
+            "fatigue_life_hours": 10000000.0
+          },
+          {
+            "rib_idx": 3,
+            "eta": 0.4,
+            "min_sf": 9.98,
+            "peak_sigma_mpa": 13.56,
+            "fatigue_life_hours": 10000000.0
+          },
+          {
+            "rib_idx": 4,
+            "eta": 0.52,
+            "min_sf": 11.39,
+            "peak_sigma_mpa": 11.85,
+            "fatigue_life_hours": 10000000.0
+          },
+          {
+            "rib_idx": 5,
+            "eta": 0.64,
+            "min_sf": 9.86,
+            "peak_sigma_mpa": 13.69,
+            "fatigue_life_hours": 10000000.0
+          },
+          {
+            "rib_idx": 6,
+            "eta": 0.76,
+            "min_sf": 8.61,
+            "peak_sigma_mpa": 15.69,
+            "fatigue_life_hours": 10000000.0
+          },
+          {
+            "rib_idx": 7,
+            "eta": 0.87,
+            "min_sf": 3.81,
+            "peak_sigma_mpa": 35.47,
+            "fatigue_life_hours": 10000000.0
+          },
+          {
+            "rib_idx": 8,
+            "eta": 0.96,
+            "min_sf": 4.24,
+            "peak_sigma_mpa": 31.83,
+            "fatigue_life_hours": 10000000.0
+          }
+        ]
+      },
+      "name": "7. Wet Tarmac mu=0.80"
+    },
+    {
+      "success": true,
+      "crashed": false,
+      "crash_reason": "",
+      "reward": 482.52,
+      "max_phase": 7,
+      "cruise_s": 5.21,
+      "settle_safe_s": 1.8,
+      "final_vx_mps": 0.0,
+      "final_pitch_deg": 14.7,
+      "tailskid_touched": true,
+      "tail_before_belly": true,
+      "wingtip_strikes": 0,
+      "gimbal_strikes": 0,
+      "min_wingtip_z_all_m": 0.403,
+      "min_gimbal_z_all_m": 0.171,
+      "min_rib_sf_all": 3.81,
+      "max_rib_stress_mpa": 35.46,
+      "crit_rib_idx": 7,
+      "max_grf_land_n": 159.5,
+      "max_fsi_bend_deg": 13.4,
+      "max_fsi_tors_deg": 10.2,
+      "max_fsi_billow_deg": 22.6,
+      "actuators": {
+        "lumos_all": {
+          "peak_nm": 60.0,
+          "rms_nm": 17.52,
+          "sat_pct": 3.5
+        },
+        "lumos_cruise": {
+          "peak_nm": 32.42,
+          "rms_nm": 16.27,
+          "sat_pct": 0.0
+        },
+        "lm3806_hip_gnd": {
+          "peak_nm": 9.0,
+          "rms_nm": 3.7,
+          "sat_pct": 4.1
+        },
+        "lm3806_knee_gnd": {
+          "peak_nm": 9.0,
+          "rms_nm": 4.61,
+          "sat_pct": 14.8
+        },
+        "j288_roll_gnd": {
+          "peak_nm": 6.32,
+          "rms_nm": 1.9,
+          "sat_pct": 3.8
+        }
+      },
+      "rib_fatigue_audit": {
+        "min_fatigue_life_hours": 10000000.0,
+        "n_substeps_500hz": 10720,
+        "per_rib": [
+          {
+            "rib_idx": 0,
+            "eta": 0.04,
+            "min_sf": 46.59,
+            "peak_sigma_mpa": 2.9,
+            "fatigue_life_hours": 10000000.0
+          },
+          {
+            "rib_idx": 1,
+            "eta": 0.16,
+            "min_sf": 13.56,
+            "peak_sigma_mpa": 9.98,
+            "fatigue_life_hours": 10000000.0
+          },
+          {
+            "rib_idx": 2,
+            "eta": 0.28,
+            "min_sf": 8.83,
+            "peak_sigma_mpa": 15.32,
+            "fatigue_life_hours": 10000000.0
+          },
+          {
+            "rib_idx": 3,
+            "eta": 0.4,
+            "min_sf": 8.47,
+            "peak_sigma_mpa": 15.98,
+            "fatigue_life_hours": 10000000.0
+          },
+          {
+            "rib_idx": 4,
+            "eta": 0.52,
+            "min_sf": 8.79,
+            "peak_sigma_mpa": 15.36,
+            "fatigue_life_hours": 10000000.0
+          },
+          {
+            "rib_idx": 5,
+            "eta": 0.64,
+            "min_sf": 8.22,
+            "peak_sigma_mpa": 16.43,
+            "fatigue_life_hours": 10000000.0
+          },
+          {
+            "rib_idx": 6,
+            "eta": 0.76,
+            "min_sf": 8.54,
+            "peak_sigma_mpa": 15.82,
+            "fatigue_life_hours": 10000000.0
+          },
+          {
+            "rib_idx": 7,
+            "eta": 0.87,
+            "min_sf": 3.81,
+            "peak_sigma_mpa": 35.46,
+            "fatigue_life_hours": 10000000.0
+          },
+          {
+            "rib_idx": 8,
+            "eta": 0.96,
+            "min_sf": 4.22,
+            "peak_sigma_mpa": 32.0,
+            "fatigue_life_hours": 10000000.0
+          }
+        ]
+      },
+      "name": "8. Heavy Payload +4%"
+    },
+    {
+      "success": true,
+      "crashed": false,
+      "crash_reason": "",
+      "reward": 504.84,
+      "max_phase": 7,
+      "cruise_s": 5.21,
+      "settle_safe_s": 1.8,
+      "final_vx_mps": 0.0,
+      "final_pitch_deg": 14.9,
+      "tailskid_touched": true,
+      "tail_before_belly": true,
+      "wingtip_strikes": 0,
+      "gimbal_strikes": 0,
+      "min_wingtip_z_all_m": 0.398,
+      "min_gimbal_z_all_m": 0.265,
+      "min_rib_sf_all": 3.75,
+      "max_rib_stress_mpa": 36.02,
+      "crit_rib_idx": 7,
+      "max_grf_land_n": 156.3,
+      "max_fsi_bend_deg": 13.2,
+      "max_fsi_tors_deg": 10.2,
+      "max_fsi_billow_deg": 20.4,
+      "actuators": {
+        "lumos_all": {
+          "peak_nm": 60.0,
+          "rms_nm": 15.88,
+          "sat_pct": 2.4
+        },
+        "lumos_cruise": {
+          "peak_nm": 31.4,
+          "rms_nm": 15.38,
+          "sat_pct": 0.0
+        },
+        "lm3806_hip_gnd": {
+          "peak_nm": 9.0,
+          "rms_nm": 3.04,
+          "sat_pct": 3.2
+        },
+        "lm3806_knee_gnd": {
+          "peak_nm": 9.0,
+          "rms_nm": 3.95,
+          "sat_pct": 8.6
+        },
+        "j288_roll_gnd": {
+          "peak_nm": 6.23,
+          "rms_nm": 1.93,
+          "sat_pct": 2.2
+        }
+      },
+      "rib_fatigue_audit": {
+        "min_fatigue_life_hours": 10000000.0,
+        "n_substeps_500hz": 10535,
+        "per_rib": [
+          {
+            "rib_idx": 0,
+            "eta": 0.04,
+            "min_sf": 42.43,
+            "peak_sigma_mpa": 3.19,
+            "fatigue_life_hours": 10000000.0
+          },
+          {
+            "rib_idx": 1,
+            "eta": 0.16,
+            "min_sf": 13.97,
+            "peak_sigma_mpa": 9.69,
+            "fatigue_life_hours": 10000000.0
+          },
+          {
+            "rib_idx": 2,
+            "eta": 0.28,
+            "min_sf": 9.52,
+            "peak_sigma_mpa": 14.22,
+            "fatigue_life_hours": 10000000.0
+          },
+          {
+            "rib_idx": 3,
+            "eta": 0.4,
+            "min_sf": 9.91,
+            "peak_sigma_mpa": 13.65,
+            "fatigue_life_hours": 10000000.0
+          },
+          {
+            "rib_idx": 4,
+            "eta": 0.52,
+            "min_sf": 10.94,
+            "peak_sigma_mpa": 12.33,
+            "fatigue_life_hours": 10000000.0
+          },
+          {
+            "rib_idx": 5,
+            "eta": 0.64,
+            "min_sf": 9.72,
+            "peak_sigma_mpa": 13.89,
+            "fatigue_life_hours": 10000000.0
+          },
+          {
+            "rib_idx": 6,
+            "eta": 0.76,
+            "min_sf": 8.47,
+            "peak_sigma_mpa": 15.94,
+            "fatigue_life_hours": 10000000.0
+          },
+          {
+            "rib_idx": 7,
+            "eta": 0.87,
+            "min_sf": 3.75,
+            "peak_sigma_mpa": 36.02,
+            "fatigue_life_hours": 10000000.0
+          },
+          {
+            "rib_idx": 8,
+            "eta": 0.96,
+            "min_sf": 4.2,
+            "peak_sigma_mpa": 32.12,
+            "fatigue_life_hours": 10000000.0
+          }
+        ]
+      },
+      "name": "9. Light Battery -3%"
+    },
+    {
+      "success": true,
+      "crashed": false,
+      "crash_reason": "",
+      "reward": 501.28,
+      "max_phase": 7,
+      "cruise_s": 5.21,
+      "settle_safe_s": 1.8,
+      "final_vx_mps": -0.0,
+      "final_pitch_deg": 15.0,
+      "tailskid_touched": true,
+      "tail_before_belly": true,
+      "wingtip_strikes": 0,
+      "gimbal_strikes": 0,
+      "min_wingtip_z_all_m": 0.476,
+      "min_gimbal_z_all_m": 0.217,
+      "min_rib_sf_all": 3.93,
+      "max_rib_stress_mpa": 34.33,
+      "crit_rib_idx": 7,
+      "max_grf_land_n": 162.3,
+      "max_fsi_bend_deg": 13.0,
+      "max_fsi_tors_deg": 10.2,
+      "max_fsi_billow_deg": 18.8,
+      "actuators": {
+        "lumos_all": {
+          "peak_nm": 60.0,
+          "rms_nm": 16.18,
+          "sat_pct": 2.5
+        },
+        "lumos_cruise": {
+          "peak_nm": 32.36,
+          "rms_nm": 16.01,
+          "sat_pct": 0.0
+        },
+        "lm3806_hip_gnd": {
+          "peak_nm": 9.0,
+          "rms_nm": 3.85,
+          "sat_pct": 5.1
+        },
+        "lm3806_knee_gnd": {
+          "peak_nm": 9.0,
+          "rms_nm": 4.81,
+          "sat_pct": 14.3
+        },
+        "j288_roll_gnd": {
+          "peak_nm": 6.61,
+          "rms_nm": 2.06,
+          "sat_pct": 3.2
+        }
+      },
+      "rib_fatigue_audit": {
+        "min_fatigue_life_hours": 10000000.0,
+        "n_substeps_500hz": 10435,
+        "per_rib": [
+          {
+            "rib_idx": 0,
+            "eta": 0.04,
+            "min_sf": 60.01,
+            "peak_sigma_mpa": 2.38,
+            "fatigue_life_hours": 10000000.0
+          },
+          {
+            "rib_idx": 1,
+            "eta": 0.16,
+            "min_sf": 13.01,
+            "peak_sigma_mpa": 10.4,
+            "fatigue_life_hours": 10000000.0
+          },
+          {
+            "rib_idx": 2,
+            "eta": 0.28,
+            "min_sf": 8.4,
+            "peak_sigma_mpa": 16.1,
+            "fatigue_life_hours": 10000000.0
+          },
+          {
+            "rib_idx": 3,
+            "eta": 0.4,
+            "min_sf": 8.48,
+            "peak_sigma_mpa": 15.95,
+            "fatigue_life_hours": 10000000.0
+          },
+          {
+            "rib_idx": 4,
+            "eta": 0.52,
+            "min_sf": 9.09,
+            "peak_sigma_mpa": 14.86,
+            "fatigue_life_hours": 10000000.0
+          },
+          {
+            "rib_idx": 5,
+            "eta": 0.64,
+            "min_sf": 7.96,
+            "peak_sigma_mpa": 16.96,
+            "fatigue_life_hours": 10000000.0
+          },
+          {
+            "rib_idx": 6,
+            "eta": 0.76,
+            "min_sf": 7.69,
+            "peak_sigma_mpa": 17.55,
+            "fatigue_life_hours": 10000000.0
+          },
+          {
+            "rib_idx": 7,
+            "eta": 0.87,
+            "min_sf": 3.93,
+            "peak_sigma_mpa": 34.33,
+            "fatigue_life_hours": 10000000.0
+          },
+          {
+            "rib_idx": 8,
+            "eta": 0.96,
+            "min_sf": 4.34,
+            "peak_sigma_mpa": 31.08,
+            "fatigue_life_hours": 10000000.0
+          }
+        ]
+      },
+      "name": "10. Combined Gust+Wet+Heavy"
+    }
+  ]
+}

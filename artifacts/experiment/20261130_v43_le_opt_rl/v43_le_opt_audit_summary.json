@@ -1,0 +1,75 @@
+{
+  "architecture": "V4.3 Cloud-Owl LE-Opt (4-Spar + 75/50 um Graded Mylar)",
+  "upper_surface_clearance": {
+    "all_clear_under_upper_skin": true,
+    "min_clearance_mm": 0.2,
+    "min_clearance_location": "le_carbon_tube@eta=0.04(xi=0.00)"
+  },
+  "added_mass_1wing_g": 20.63,
+  "added_mass_2wings_g": 41.27,
+  "seg_added_mass_1wing_g": [
+    5.69,
+    6.26,
+    5.19,
+    3.49
+  ],
+  "spaceframe_3d_v43": {
+    "spar_mass_1wing_g": 126.65,
+    "tip_deflection_z_mm": 50.84,
+    "tip_twist_deg": -9.26,
+    "min_sf_all_spars": 3.96,
+    "min_sf_brazier": 7.89,
+    "per_spar": {
+      "main_spar": {
+        "max_sigma_mpa": 147.69,
+        "max_tau_mpa": 14.94,
+        "max_M_nm": 39.86,
+        "max_N_n": 7.74,
+        "min_sf": 3.96,
+        "min_sf_brazier": 7.89
+      },
+      "oblique_rear_spar": {
+        "max_sigma_mpa": 93.2,
+        "max_tau_mpa": 8.4,
+        "max_M_nm": 3.19,
+        "max_N_n": 9.01,
+        "min_sf": 6.63,
+        "min_sf_brazier": 36.31
+      },
+      "le_carbon_tube": {
+        "max_sigma_mpa": 57.35,
+        "max_tau_mpa": 14.23,
+        "max_M_nm": 0.12,
+        "max_N_n": 1.87,
+        "min_sf": 5.23,
+        "min_sf_brazier": 85.46
+      },
+      "nose_stringer_18c": {
+        "max_sigma_mpa": 44.62,
+        "max_tau_mpa": 2.62,
+        "max_M_nm": 0.09,
+        "max_N_n": 1.17,
+        "min_sf": 17.4,
+        "min_sf_brazier": 109.67
+      }
+    }
+  },
+  "vlm_3d_stability": {
+    "CL_alpha": 5.211,
+    "Cm_alpha": -1.324,
+    "static_margin_pct": 25.4,
+    "Cm_q": -10.04,
+    "Cn_beta": 0.0417,
+    "Cl_beta": -0.0279,
+    "Cm_delta_elev": 1.401,
+    "Cn_delta_rud": 0.1155
+  },
+  "urdf_mujoco_check": {
+    "urdf_path": "/home/exuber/CODE/CORE/pythonProject1/AUTORESEARCH/FLUXV_RUNS/v5m-fa8eaca/artifacts/experiment/20261130_v43_le_opt_rl/urdf/v43_cloudowl_le_opt.urdf",
+    "nbody": 3,
+    "ngeom": 34,
+    "nmesh": 34,
+    "njnt": 2
+  },
+  "audit_figure": "/home/exuber/CODE/CORE/pythonProject1/AUTORESEARCH/FLUXV_RUNS/v5m-fa8eaca/artifacts/experiment/20261130_v43_le_opt_rl/v43_le_opt_pareto_and_4spar_audit.png"
+}
