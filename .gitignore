@@ -39,3 +39,8 @@ researchpaper/
 # user directive 20260830): full z(x,y,t) and probe histories.
 !artifacts/baselines/fluxv_v5m_rojratsirikul2011_fig06_09_12_15_unified_current/**/*.npz
 !artifacts/baselines/fluxv_v5m_rojratsirikul2011_unified_current/*.npz
+
+# V4.1 Cloud-Owl 36-DOF frozen deliverables & V2.1 baseline morphology dependency
+!artifacts/experiment/20261130_v4_cloudowl_tailfirst/
+!artifacts/experiment/20261130_v4_cloudowl_tailfirst/**
+!artifacts/experiment/20261129_newton_fluxvortex_m1_m2/morphology_codesign_v21_m2.json

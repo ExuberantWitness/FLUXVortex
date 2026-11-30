@@ -1,0 +1,4819 @@
+{
+  "wall_s": 0.47,
+  "hollowed_rib_fem_audit": {
+    "load_factor_ultimate": 3.375,
+    "one_wing_ult_lift_n": 65.43,
+    "notch_fillet_kt": 1.45,
+    "min_sf_initial": 0.08,
+    "min_sf_final_upgraded": 8.83,
+    "total_18_ribs_mass_g": 173.0,
+    "initial_ribs": [
+      {
+        "material": "FibreSeek X-CCF",
+        "f_rib_n": 9.46,
+        "rib_mass_g": 8.77,
+        "max_sigma_mpa": 150.73,
+        "te_tip_deflect_mm": 7.24,
+        "sf_stress": 0.95,
+        "sf_buckling": 16.49,
+        "sf_collar_bearing": 99.0,
+        "min_sf": 0.95,
+        "governing_member": "collar_arm",
+        "elements": [
+          {
+            "n1": 0,
+            "n2": 1,
+            "kind": "collar_arm",
+            "sigma_peak_mpa": 116.6,
+            "tau_mpa": 3.89,
+            "sf_stress": 1.16,
+            "sf_buck": 75.96
+          },
+          {
+            "n1": 0,
+            "n2": 7,
+            "kind": "collar_arm",
+            "sigma_peak_mpa": 150.73,
+            "tau_mpa": 6.86,
+            "sf_stress": 0.95,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 1,
+            "n2": 2,
+            "kind": "upper_cap",
+            "sigma_peak_mpa": 27.84,
+            "tau_mpa": 0.27,
+            "sf_stress": 4.85,
+            "sf_buck": 16.49
+          },
+          {
+            "n1": 7,
+            "n2": 8,
+            "kind": "lower_cap",
+            "sigma_peak_mpa": 24.83,
+            "tau_mpa": 0.26,
+            "sf_stress": 7.25,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 2,
+            "n2": 3,
+            "kind": "upper_cap",
+            "sigma_peak_mpa": 9.89,
+            "tau_mpa": 0.06,
+            "sf_stress": 13.65,
+            "sf_buck": 30.24
+          },
+          {
+            "n1": 8,
+            "n2": 9,
+            "kind": "lower_cap",
+            "sigma_peak_mpa": 10.89,
+            "tau_mpa": 0.05,
+            "sf_stress": 16.53,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 3,
+            "n2": 4,
+            "kind": "upper_cap",
+            "sigma_peak_mpa": 6.04,
+            "tau_mpa": 0.0,
+            "sf_stress": 22.35,
+            "sf_buck": 30.42
+          },
+          {
+            "n1": 9,
+            "n2": 10,
+            "kind": "lower_cap",
+            "sigma_peak_mpa": 4.63,
+            "tau_mpa": 0.0,
+            "sf_stress": 38.86,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 4,
+            "n2": 5,
+            "kind": "upper_cap",
+            "sigma_peak_mpa": 4.19,
+            "tau_mpa": 0.01,
+            "sf_stress": 32.21,
+            "sf_buck": 53.45
+          },
+          {
+            "n1": 10,
+            "n2": 11,
+            "kind": "lower_cap",
+            "sigma_peak_mpa": 5.21,
+            "tau_mpa": 0.01,
+            "sf_stress": 34.55,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 5,
+            "n2": 6,
+            "kind": "upper_cap",
+            "sigma_peak_mpa": 4.01,
+            "tau_mpa": 0.01,
+            "sf_stress": 33.67,
+            "sf_buck": 54.31
+          },
+          {
+            "n1": 11,
+            "n2": 12,
+            "kind": "lower_cap",
+            "sigma_peak_mpa": 3.24,
+            "tau_mpa": 0.01,
+            "sf_stress": 55.5,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 1,
+            "n2": 7,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 42.43,
+            "tau_mpa": 0.95,
+            "sf_stress": 3.63,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 2,
+            "n2": 8,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 6.77,
+            "tau_mpa": 0.16,
+            "sf_stress": 26.13,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 3,
+            "n2": 9,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 4.16,
+            "tau_mpa": 0.09,
+            "sf_stress": 43.29,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 4,
+            "n2": 10,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 1.96,
+            "tau_mpa": 0.06,
+            "sf_stress": 91.89,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 5,
+            "n2": 11,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 2.98,
+            "tau_mpa": 0.15,
+            "sf_stress": 60.41,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 6,
+            "n2": 12,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 1.69,
+            "tau_mpa": 0.19,
+            "sf_stress": 82.7,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 7,
+            "n2": 2,
+            "kind": "diag_web",
+            "sigma_peak_mpa": 15.19,
+            "tau_mpa": 0.07,
+            "sf_stress": 11.85,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 2,
+            "n2": 9,
+            "kind": "diag_web",
+            "sigma_peak_mpa": 4.58,
+            "tau_mpa": 0.02,
+            "sf_stress": 29.5,
+            "sf_buck": 33.34
+          },
+          {
+            "n1": 9,
+            "n2": 4,
+            "kind": "diag_web",
+            "sigma_peak_mpa": 2.58,
+            "tau_mpa": 0.0,
+            "sf_stress": 69.83,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 4,
+            "n2": 11,
+            "kind": "diag_web",
+            "sigma_peak_mpa": 2.36,
+            "tau_mpa": 0.0,
+            "sf_stress": 57.14,
+            "sf_buck": 39.71
+          },
+          {
+            "n1": 11,
+            "n2": 6,
+            "kind": "diag_web",
+            "sigma_peak_mpa": 1.83,
+            "tau_mpa": 0.0,
+            "sf_stress": 98.57,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 6,
+            "n2": 13,
+            "kind": "te_batten",
+            "sigma_peak_mpa": 5.22,
+            "tau_mpa": 0.03,
+            "sf_stress": 25.87,
+            "sf_buck": 90.07
+          },
+          {
+            "n1": 12,
+            "n2": 13,
+            "kind": "te_batten",
+            "sigma_peak_mpa": 4.94,
+            "tau_mpa": 0.02,
+            "sf_stress": 36.43,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 13,
+            "n2": 14,
+            "kind": "te_batten",
+            "sigma_peak_mpa": 8.3,
+            "tau_mpa": 0.1,
+            "sf_stress": 16.26,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 14,
+            "n2": 15,
+            "kind": "te_batten",
+            "sigma_peak_mpa": 0.57,
+            "tau_mpa": 0.01,
+            "sf_stress": 99.0,
+            "sf_buck": 99.0
+          }
+        ],
+        "rib_idx": 0,
+        "eta": 0.04,
+        "chord_mm": 366.7
+      },
+      {
+        "material": "FibreSeek X-CCF",
+        "f_rib_n": 9.35,
+        "rib_mass_g": 8.78,
+        "max_sigma_mpa": 149.05,
+        "te_tip_deflect_mm": 7.17,
+        "sf_stress": 0.96,
+        "sf_buckling": 16.64,
+        "sf_collar_bearing": 99.0,
+        "min_sf": 0.96,
+        "governing_member": "collar_arm",
+        "elements": [
+          {
+            "n1": 0,
+            "n2": 1,
+            "kind": "collar_arm",
+            "sigma_peak_mpa": 115.3,
+            "tau_mpa": 3.84,
+            "sf_stress": 1.17,
+            "sf_buck": 76.72
+          },
+          {
+            "n1": 0,
+            "n2": 7,
+            "kind": "collar_arm",
+            "sigma_peak_mpa": 149.05,
+            "tau_mpa": 6.78,
+            "sf_stress": 0.96,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 1,
+            "n2": 2,
+            "kind": "upper_cap",
+            "sigma_peak_mpa": 27.52,
+            "tau_mpa": 0.26,
+            "sf_stress": 4.91,
+            "sf_buck": 16.64
+          },
+          {
+            "n1": 7,
+            "n2": 8,
+            "kind": "lower_cap",
+            "sigma_peak_mpa": 24.55,
+            "tau_mpa": 0.26,
+            "sf_stress": 7.33,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 2,
+            "n2": 3,
+            "kind": "upper_cap",
+            "sigma_peak_mpa": 9.78,
+            "tau_mpa": 0.06,
+            "sf_stress": 13.8,
+            "sf_buck": 30.53
+          },
+          {
+            "n1": 8,
+            "n2": 9,
+            "kind": "lower_cap",
+            "sigma_peak_mpa": 10.77,
+            "tau_mpa": 0.05,
+            "sf_stress": 16.72,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 3,
+            "n2": 4,
+            "kind": "upper_cap",
+            "sigma_peak_mpa": 5.97,
+            "tau_mpa": 0.0,
+            "sf_stress": 22.61,
+            "sf_buck": 30.71
+          },
+          {
+            "n1": 9,
+            "n2": 10,
+            "kind": "lower_cap",
+            "sigma_peak_mpa": 4.58,
+            "tau_mpa": 0.0,
+            "sf_stress": 39.31,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 4,
+            "n2": 5,
+            "kind": "upper_cap",
+            "sigma_peak_mpa": 4.14,
+            "tau_mpa": 0.01,
+            "sf_stress": 32.58,
+            "sf_buck": 53.95
+          },
+          {
+            "n1": 10,
+            "n2": 11,
+            "kind": "lower_cap",
+            "sigma_peak_mpa": 5.15,
+            "tau_mpa": 0.01,
+            "sf_stress": 34.94,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 5,
+            "n2": 6,
+            "kind": "upper_cap",
+            "sigma_peak_mpa": 3.97,
+            "tau_mpa": 0.01,
+            "sf_stress": 34.04,
+            "sf_buck": 54.83
+          },
+          {
+            "n1": 11,
+            "n2": 12,
+            "kind": "lower_cap",
+            "sigma_peak_mpa": 3.21,
+            "tau_mpa": 0.01,
+            "sf_stress": 56.13,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 1,
+            "n2": 7,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 41.98,
+            "tau_mpa": 0.94,
+            "sf_stress": 3.67,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 2,
+            "n2": 8,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 6.7,
+            "tau_mpa": 0.16,
+            "sf_stress": 26.42,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 3,
+            "n2": 9,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 4.11,
+            "tau_mpa": 0.09,
+            "sf_stress": 43.78,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 4,
+            "n2": 10,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 1.94,
+            "tau_mpa": 0.06,
+            "sf_stress": 92.89,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 5,
+            "n2": 11,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 2.95,
+            "tau_mpa": 0.15,
+            "sf_stress": 61.08,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 6,
+            "n2": 12,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 1.67,
+            "tau_mpa": 0.19,
+            "sf_stress": 83.6,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 7,
+            "n2": 2,
+            "kind": "diag_web",
+            "sigma_peak_mpa": 15.02,
+            "tau_mpa": 0.07,
+            "sf_stress": 11.99,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 2,
+            "n2": 9,
+            "kind": "diag_web",
+            "sigma_peak_mpa": 4.53,
+            "tau_mpa": 0.02,
+            "sf_stress": 29.83,
+            "sf_buck": 33.67
+          },
+          {
+            "n1": 9,
+            "n2": 4,
+            "kind": "diag_web",
+            "sigma_peak_mpa": 2.55,
+            "tau_mpa": 0.0,
+            "sf_stress": 70.63,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 4,
+            "n2": 11,
+            "kind": "diag_web",
+            "sigma_peak_mpa": 2.34,
+            "tau_mpa": 0.0,
+            "sf_stress": 57.79,
+            "sf_buck": 40.1
+          },
+          {
+            "n1": 11,
+            "n2": 6,
+            "kind": "diag_web",
+            "sigma_peak_mpa": 1.81,
+            "tau_mpa": 0.0,
+            "sf_stress": 99.0,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 6,
+            "n2": 13,
+            "kind": "te_batten",
+            "sigma_peak_mpa": 5.16,
+            "tau_mpa": 0.03,
+            "sf_stress": 26.16,
+            "sf_buck": 90.93
+          },
+          {
+            "n1": 12,
+            "n2": 13,
+            "kind": "te_batten",
+            "sigma_peak_mpa": 4.89,
+            "tau_mpa": 0.02,
+            "sf_stress": 36.84,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 13,
+            "n2": 14,
+            "kind": "te_batten",
+            "sigma_peak_mpa": 8.21,
+            "tau_mpa": 0.1,
+            "sf_stress": 16.44,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 14,
+            "n2": 15,
+            "kind": "te_batten",
+            "sigma_peak_mpa": 0.56,
+            "tau_mpa": 0.01,
+            "sf_stress": 99.0,
+            "sf_buck": 99.0
+          }
+        ],
+        "rib_idx": 1,
+        "eta": 0.16,
+        "chord_mm": 367.0
+      },
+      {
+        "material": "Bambu PLA-CF",
+        "f_rib_n": 9.09,
+        "rib_mass_g": 7.73,
+        "max_sigma_mpa": 157.03,
+        "te_tip_deflect_mm": 31.96,
+        "sf_stress": 0.31,
+        "sf_buckling": 3.18,
+        "sf_collar_bearing": 99.0,
+        "min_sf": 0.31,
+        "governing_member": "collar_arm",
+        "elements": [
+          {
+            "n1": 0,
+            "n2": 1,
+            "kind": "collar_arm",
+            "sigma_peak_mpa": 121.47,
+            "tau_mpa": 4.05,
+            "sf_stress": 0.43,
+            "sf_buck": 14.67
+          },
+          {
+            "n1": 0,
+            "n2": 7,
+            "kind": "collar_arm",
+            "sigma_peak_mpa": 157.03,
+            "tau_mpa": 7.14,
+            "sf_stress": 0.31,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 1,
+            "n2": 2,
+            "kind": "upper_cap",
+            "sigma_peak_mpa": 28.99,
+            "tau_mpa": 0.28,
+            "sf_stress": 1.79,
+            "sf_buck": 3.18
+          },
+          {
+            "n1": 7,
+            "n2": 8,
+            "kind": "lower_cap",
+            "sigma_peak_mpa": 25.86,
+            "tau_mpa": 0.27,
+            "sf_stress": 1.86,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 2,
+            "n2": 3,
+            "kind": "upper_cap",
+            "sigma_peak_mpa": 10.3,
+            "tau_mpa": 0.06,
+            "sf_stress": 5.05,
+            "sf_buck": 5.84
+          },
+          {
+            "n1": 8,
+            "n2": 9,
+            "kind": "lower_cap",
+            "sigma_peak_mpa": 11.34,
+            "tau_mpa": 0.05,
+            "sf_stress": 4.23,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 3,
+            "n2": 4,
+            "kind": "upper_cap",
+            "sigma_peak_mpa": 6.29,
+            "tau_mpa": 0.0,
+            "sf_stress": 8.27,
+            "sf_buck": 5.87
+          },
+          {
+            "n1": 9,
+            "n2": 10,
+            "kind": "lower_cap",
+            "sigma_peak_mpa": 4.82,
+            "tau_mpa": 0.0,
+            "sf_stress": 9.95,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 4,
+            "n2": 5,
+            "kind": "upper_cap",
+            "sigma_peak_mpa": 4.37,
+            "tau_mpa": 0.01,
+            "sf_stress": 11.91,
+            "sf_buck": 10.31
+          },
+          {
+            "n1": 10,
+            "n2": 11,
+            "kind": "lower_cap",
+            "sigma_peak_mpa": 5.43,
+            "tau_mpa": 0.01,
+            "sf_stress": 8.84,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 5,
+            "n2": 6,
+            "kind": "upper_cap",
+            "sigma_peak_mpa": 4.18,
+            "tau_mpa": 0.01,
+            "sf_stress": 12.45,
+            "sf_buck": 10.48
+          },
+          {
+            "n1": 11,
+            "n2": 12,
+            "kind": "lower_cap",
+            "sigma_peak_mpa": 3.38,
+            "tau_mpa": 0.01,
+            "sf_stress": 14.21,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 1,
+            "n2": 7,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 44.22,
+            "tau_mpa": 0.99,
+            "sf_stress": 1.09,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 2,
+            "n2": 8,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 7.06,
+            "tau_mpa": 0.17,
+            "sf_stress": 6.8,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 3,
+            "n2": 9,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 4.33,
+            "tau_mpa": 0.1,
+            "sf_stress": 11.08,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 4,
+            "n2": 10,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 2.04,
+            "tau_mpa": 0.07,
+            "sf_stress": 23.51,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 5,
+            "n2": 11,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 3.1,
+            "tau_mpa": 0.15,
+            "sf_stress": 15.46,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 6,
+            "n2": 12,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 1.76,
+            "tau_mpa": 0.2,
+            "sf_stress": 27.21,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 7,
+            "n2": 2,
+            "kind": "diag_web",
+            "sigma_peak_mpa": 15.82,
+            "tau_mpa": 0.08,
+            "sf_stress": 3.03,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 2,
+            "n2": 9,
+            "kind": "diag_web",
+            "sigma_peak_mpa": 4.77,
+            "tau_mpa": 0.02,
+            "sf_stress": 10.91,
+            "sf_buck": 7.55
+          },
+          {
+            "n1": 9,
+            "n2": 4,
+            "kind": "diag_web",
+            "sigma_peak_mpa": 2.69,
+            "tau_mpa": 0.0,
+            "sf_stress": 17.88,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 4,
+            "n2": 11,
+            "kind": "diag_web",
+            "sigma_peak_mpa": 2.46,
+            "tau_mpa": 0.0,
+            "sf_stress": 21.13,
+            "sf_buck": 9.0
+          },
+          {
+            "n1": 11,
+            "n2": 6,
+            "kind": "diag_web",
+            "sigma_peak_mpa": 1.9,
+            "tau_mpa": 0.0,
+            "sf_stress": 25.23,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 6,
+            "n2": 13,
+            "kind": "te_batten",
+            "sigma_peak_mpa": 5.44,
+            "tau_mpa": 0.03,
+            "sf_stress": 9.57,
+            "sf_buck": 17.38
+          },
+          {
+            "n1": 12,
+            "n2": 13,
+            "kind": "te_batten",
+            "sigma_peak_mpa": 5.15,
+            "tau_mpa": 0.02,
+            "sf_stress": 9.32,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 13,
+            "n2": 14,
+            "kind": "te_batten",
+            "sigma_peak_mpa": 8.65,
+            "tau_mpa": 0.1,
+            "sf_stress": 5.56,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 14,
+            "n2": 15,
+            "kind": "te_batten",
+            "sigma_peak_mpa": 0.59,
+            "tau_mpa": 0.01,
+            "sf_stress": 81.11,
+            "sf_buck": 99.0
+          }
+        ],
+        "rib_idx": 2,
+        "eta": 0.28,
+        "chord_mm": 367.0
+      },
+      {
+        "material": "Bambu PLA-CF",
+        "f_rib_n": 8.68,
+        "rib_mass_g": 7.2,
+        "max_sigma_mpa": 149.57,
+        "te_tip_deflect_mm": 31.55,
+        "sf_stress": 0.32,
+        "sf_buckling": 2.6,
+        "sf_collar_bearing": 99.0,
+        "min_sf": 0.32,
+        "governing_member": "collar_arm",
+        "elements": [
+          {
+            "n1": 0,
+            "n2": 1,
+            "kind": "collar_arm",
+            "sigma_peak_mpa": 119.63,
+            "tau_mpa": 4.3,
+            "sf_stress": 0.43,
+            "sf_buck": 13.84
+          },
+          {
+            "n1": 0,
+            "n2": 7,
+            "kind": "collar_arm",
+            "sigma_peak_mpa": 149.57,
+            "tau_mpa": 7.11,
+            "sf_stress": 0.32,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 1,
+            "n2": 2,
+            "kind": "upper_cap",
+            "sigma_peak_mpa": 26.66,
+            "tau_mpa": 0.22,
+            "sf_stress": 1.95,
+            "sf_buck": 2.6
+          },
+          {
+            "n1": 7,
+            "n2": 8,
+            "kind": "lower_cap",
+            "sigma_peak_mpa": 23.01,
+            "tau_mpa": 0.22,
+            "sf_stress": 2.09,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 2,
+            "n2": 3,
+            "kind": "upper_cap",
+            "sigma_peak_mpa": 11.34,
+            "tau_mpa": 0.05,
+            "sf_stress": 4.58,
+            "sf_buck": 4.73
+          },
+          {
+            "n1": 8,
+            "n2": 9,
+            "kind": "lower_cap",
+            "sigma_peak_mpa": 12.8,
+            "tau_mpa": 0.04,
+            "sf_stress": 3.75,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 3,
+            "n2": 4,
+            "kind": "upper_cap",
+            "sigma_peak_mpa": 8.28,
+            "tau_mpa": 0.01,
+            "sf_stress": 6.28,
+            "sf_buck": 4.8
+          },
+          {
+            "n1": 9,
+            "n2": 10,
+            "kind": "lower_cap",
+            "sigma_peak_mpa": 6.7,
+            "tau_mpa": 0.01,
+            "sf_stress": 7.17,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 4,
+            "n2": 5,
+            "kind": "upper_cap",
+            "sigma_peak_mpa": 5.78,
+            "tau_mpa": 0.02,
+            "sf_stress": 9.0,
+            "sf_buck": 8.47
+          },
+          {
+            "n1": 10,
+            "n2": 11,
+            "kind": "lower_cap",
+            "sigma_peak_mpa": 7.14,
+            "tau_mpa": 0.02,
+            "sf_stress": 6.73,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 5,
+            "n2": 6,
+            "kind": "upper_cap",
+            "sigma_peak_mpa": 6.08,
+            "tau_mpa": 0.03,
+            "sf_stress": 8.55,
+            "sf_buck": 9.02
+          },
+          {
+            "n1": 11,
+            "n2": 12,
+            "kind": "lower_cap",
+            "sigma_peak_mpa": 4.85,
+            "tau_mpa": 0.03,
+            "sf_stress": 9.9,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 1,
+            "n2": 7,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 49.51,
+            "tau_mpa": 1.46,
+            "sf_stress": 0.97,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 2,
+            "n2": 8,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 6.06,
+            "tau_mpa": 0.17,
+            "sf_stress": 7.92,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 3,
+            "n2": 9,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 5.51,
+            "tau_mpa": 0.17,
+            "sf_stress": 8.71,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 4,
+            "n2": 10,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 3.72,
+            "tau_mpa": 0.17,
+            "sf_stress": 12.9,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 5,
+            "n2": 11,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 5.96,
+            "tau_mpa": 0.43,
+            "sf_stress": 8.05,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 6,
+            "n2": 12,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 4.16,
+            "tau_mpa": 0.5,
+            "sf_stress": 11.74,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 7,
+            "n2": 2,
+            "kind": "diag_web",
+            "sigma_peak_mpa": 14.42,
+            "tau_mpa": 0.07,
+            "sf_stress": 3.33,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 2,
+            "n2": 9,
+            "kind": "diag_web",
+            "sigma_peak_mpa": 5.17,
+            "tau_mpa": 0.02,
+            "sf_stress": 10.07,
+            "sf_buck": 6.52
+          },
+          {
+            "n1": 9,
+            "n2": 4,
+            "kind": "diag_web",
+            "sigma_peak_mpa": 3.52,
+            "tau_mpa": 0.0,
+            "sf_stress": 13.65,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 4,
+            "n2": 11,
+            "kind": "diag_web",
+            "sigma_peak_mpa": 3.23,
+            "tau_mpa": 0.0,
+            "sf_stress": 16.09,
+            "sf_buck": 7.89
+          },
+          {
+            "n1": 11,
+            "n2": 6,
+            "kind": "diag_web",
+            "sigma_peak_mpa": 3.3,
+            "tau_mpa": 0.01,
+            "sf_stress": 14.57,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 6,
+            "n2": 13,
+            "kind": "te_batten",
+            "sigma_peak_mpa": 5.27,
+            "tau_mpa": 0.03,
+            "sf_stress": 9.88,
+            "sf_buck": 17.68
+          },
+          {
+            "n1": 12,
+            "n2": 13,
+            "kind": "te_batten",
+            "sigma_peak_mpa": 4.96,
+            "tau_mpa": 0.02,
+            "sf_stress": 9.68,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 13,
+            "n2": 14,
+            "kind": "te_batten",
+            "sigma_peak_mpa": 8.22,
+            "tau_mpa": 0.1,
+            "sf_stress": 5.86,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 14,
+            "n2": 15,
+            "kind": "te_batten",
+            "sigma_peak_mpa": 0.56,
+            "tau_mpa": 0.01,
+            "sf_stress": 85.4,
+            "sf_buck": 99.0
+          }
+        ],
+        "rib_idx": 3,
+        "eta": 0.4,
+        "chord_mm": 365.1
+      },
+      {
+        "material": "Bambu PLA-CF",
+        "f_rib_n": 8.09,
+        "rib_mass_g": 7.16,
+        "max_sigma_mpa": 138.78,
+        "te_tip_deflect_mm": 29.07,
+        "sf_stress": 0.35,
+        "sf_buckling": 2.81,
+        "sf_collar_bearing": 99.0,
+        "min_sf": 0.35,
+        "governing_member": "collar_arm",
+        "elements": [
+          {
+            "n1": 0,
+            "n2": 1,
+            "kind": "collar_arm",
+            "sigma_peak_mpa": 111.03,
+            "tau_mpa": 4.01,
+            "sf_stress": 0.47,
+            "sf_buck": 14.98
+          },
+          {
+            "n1": 0,
+            "n2": 7,
+            "kind": "collar_arm",
+            "sigma_peak_mpa": 138.78,
+            "tau_mpa": 6.62,
+            "sf_stress": 0.35,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 1,
+            "n2": 2,
+            "kind": "upper_cap",
+            "sigma_peak_mpa": 24.75,
+            "tau_mpa": 0.2,
+            "sf_stress": 2.1,
+            "sf_buck": 2.81
+          },
+          {
+            "n1": 7,
+            "n2": 8,
+            "kind": "lower_cap",
+            "sigma_peak_mpa": 21.34,
+            "tau_mpa": 0.2,
+            "sf_stress": 2.25,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 2,
+            "n2": 3,
+            "kind": "upper_cap",
+            "sigma_peak_mpa": 10.56,
+            "tau_mpa": 0.05,
+            "sf_stress": 4.92,
+            "sf_buck": 5.12
+          },
+          {
+            "n1": 8,
+            "n2": 9,
+            "kind": "lower_cap",
+            "sigma_peak_mpa": 11.92,
+            "tau_mpa": 0.04,
+            "sf_stress": 4.03,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 3,
+            "n2": 4,
+            "kind": "upper_cap",
+            "sigma_peak_mpa": 7.73,
+            "tau_mpa": 0.01,
+            "sf_stress": 6.73,
+            "sf_buck": 5.2
+          },
+          {
+            "n1": 9,
+            "n2": 10,
+            "kind": "lower_cap",
+            "sigma_peak_mpa": 6.25,
+            "tau_mpa": 0.01,
+            "sf_stress": 7.68,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 4,
+            "n2": 5,
+            "kind": "upper_cap",
+            "sigma_peak_mpa": 5.39,
+            "tau_mpa": 0.02,
+            "sf_stress": 9.64,
+            "sf_buck": 9.17
+          },
+          {
+            "n1": 10,
+            "n2": 11,
+            "kind": "lower_cap",
+            "sigma_peak_mpa": 6.66,
+            "tau_mpa": 0.01,
+            "sf_stress": 7.21,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 5,
+            "n2": 6,
+            "kind": "upper_cap",
+            "sigma_peak_mpa": 5.68,
+            "tau_mpa": 0.03,
+            "sf_stress": 9.15,
+            "sf_buck": 9.78
+          },
+          {
+            "n1": 11,
+            "n2": 12,
+            "kind": "lower_cap",
+            "sigma_peak_mpa": 4.53,
+            "tau_mpa": 0.03,
+            "sf_stress": 10.6,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 1,
+            "n2": 7,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 45.94,
+            "tau_mpa": 1.36,
+            "sf_stress": 1.04,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 2,
+            "n2": 8,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 5.59,
+            "tau_mpa": 0.16,
+            "sf_stress": 8.59,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 3,
+            "n2": 9,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 5.14,
+            "tau_mpa": 0.15,
+            "sf_stress": 9.35,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 4,
+            "n2": 10,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 3.48,
+            "tau_mpa": 0.16,
+            "sf_stress": 13.79,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 5,
+            "n2": 11,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 5.59,
+            "tau_mpa": 0.41,
+            "sf_stress": 8.59,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 6,
+            "n2": 12,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 3.9,
+            "tau_mpa": 0.47,
+            "sf_stress": 12.54,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 7,
+            "n2": 2,
+            "kind": "diag_web",
+            "sigma_peak_mpa": 13.38,
+            "tau_mpa": 0.06,
+            "sf_stress": 3.59,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 2,
+            "n2": 9,
+            "kind": "diag_web",
+            "sigma_peak_mpa": 4.81,
+            "tau_mpa": 0.01,
+            "sf_stress": 10.82,
+            "sf_buck": 7.06
+          },
+          {
+            "n1": 9,
+            "n2": 4,
+            "kind": "diag_web",
+            "sigma_peak_mpa": 3.28,
+            "tau_mpa": 0.0,
+            "sf_stress": 14.63,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 4,
+            "n2": 11,
+            "kind": "diag_web",
+            "sigma_peak_mpa": 3.02,
+            "tau_mpa": 0.0,
+            "sf_stress": 17.24,
+            "sf_buck": 8.55
+          },
+          {
+            "n1": 11,
+            "n2": 6,
+            "kind": "diag_web",
+            "sigma_peak_mpa": 3.09,
+            "tau_mpa": 0.01,
+            "sf_stress": 15.56,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 6,
+            "n2": 13,
+            "kind": "te_batten",
+            "sigma_peak_mpa": 4.89,
+            "tau_mpa": 0.03,
+            "sf_stress": 10.64,
+            "sf_buck": 19.22
+          },
+          {
+            "n1": 12,
+            "n2": 13,
+            "kind": "te_batten",
+            "sigma_peak_mpa": 4.6,
+            "tau_mpa": 0.02,
+            "sf_stress": 10.43,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 13,
+            "n2": 14,
+            "kind": "te_batten",
+            "sigma_peak_mpa": 7.62,
+            "tau_mpa": 0.09,
+            "sf_stress": 6.31,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 14,
+            "n2": 15,
+            "kind": "te_batten",
+            "sigma_peak_mpa": 0.52,
+            "tau_mpa": 0.01,
+            "sf_stress": 92.05,
+            "sf_buck": 99.0
+          }
+        ],
+        "rib_idx": 4,
+        "eta": 0.52,
+        "chord_mm": 363.5
+      },
+      {
+        "material": "Bambu PLA-Aero",
+        "f_rib_n": 7.28,
+        "rib_mass_g": 3.27,
+        "max_sigma_mpa": 223.52,
+        "te_tip_deflect_mm": 183.72,
+        "sf_stress": 0.08,
+        "sf_buckling": 0.54,
+        "sf_collar_bearing": 99.0,
+        "min_sf": 0.08,
+        "governing_member": "collar_arm",
+        "elements": [
+          {
+            "n1": 0,
+            "n2": 1,
+            "kind": "collar_arm",
+            "sigma_peak_mpa": 176.74,
+            "tau_mpa": 5.13,
+            "sf_stress": 0.11,
+            "sf_buck": 2.79
+          },
+          {
+            "n1": 0,
+            "n2": 7,
+            "kind": "collar_arm",
+            "sigma_peak_mpa": 223.52,
+            "tau_mpa": 8.55,
+            "sf_stress": 0.08,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 1,
+            "n2": 2,
+            "kind": "upper_cap",
+            "sigma_peak_mpa": 37.23,
+            "tau_mpa": 0.27,
+            "sf_stress": 0.54,
+            "sf_buck": 0.54
+          },
+          {
+            "n1": 7,
+            "n2": 8,
+            "kind": "lower_cap",
+            "sigma_peak_mpa": 33.52,
+            "tau_mpa": 0.27,
+            "sf_stress": 0.54,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 2,
+            "n2": 3,
+            "kind": "upper_cap",
+            "sigma_peak_mpa": 13.67,
+            "tau_mpa": 0.05,
+            "sf_stress": 1.46,
+            "sf_buck": 0.98
+          },
+          {
+            "n1": 8,
+            "n2": 9,
+            "kind": "lower_cap",
+            "sigma_peak_mpa": 15.13,
+            "tau_mpa": 0.04,
+            "sf_stress": 1.19,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 3,
+            "n2": 4,
+            "kind": "upper_cap",
+            "sigma_peak_mpa": 9.25,
+            "tau_mpa": 0.0,
+            "sf_stress": 2.16,
+            "sf_buck": 1.0
+          },
+          {
+            "n1": 9,
+            "n2": 10,
+            "kind": "lower_cap",
+            "sigma_peak_mpa": 7.32,
+            "tau_mpa": 0.0,
+            "sf_stress": 2.46,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 4,
+            "n2": 5,
+            "kind": "upper_cap",
+            "sigma_peak_mpa": 6.35,
+            "tau_mpa": 0.01,
+            "sf_stress": 3.15,
+            "sf_buck": 1.75
+          },
+          {
+            "n1": 10,
+            "n2": 11,
+            "kind": "lower_cap",
+            "sigma_peak_mpa": 7.98,
+            "tau_mpa": 0.01,
+            "sf_stress": 2.26,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 5,
+            "n2": 6,
+            "kind": "upper_cap",
+            "sigma_peak_mpa": 6.55,
+            "tau_mpa": 0.02,
+            "sf_stress": 3.05,
+            "sf_buck": 1.81
+          },
+          {
+            "n1": 11,
+            "n2": 12,
+            "kind": "lower_cap",
+            "sigma_peak_mpa": 5.13,
+            "tau_mpa": 0.02,
+            "sf_stress": 3.51,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 1,
+            "n2": 7,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 77.29,
+            "tau_mpa": 2.04,
+            "sf_stress": 0.23,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 2,
+            "n2": 8,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 10.6,
+            "tau_mpa": 0.29,
+            "sf_stress": 1.7,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 3,
+            "n2": 9,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 5.74,
+            "tau_mpa": 0.15,
+            "sf_stress": 3.14,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 4,
+            "n2": 10,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 3.11,
+            "tau_mpa": 0.12,
+            "sf_stress": 5.78,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 5,
+            "n2": 11,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 4.76,
+            "tau_mpa": 0.28,
+            "sf_stress": 3.79,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 6,
+            "n2": 12,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 2.82,
+            "tau_mpa": 0.32,
+            "sf_stress": 6.39,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 7,
+            "n2": 2,
+            "kind": "diag_web",
+            "sigma_peak_mpa": 21.51,
+            "tau_mpa": 0.11,
+            "sf_stress": 0.84,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 2,
+            "n2": 9,
+            "kind": "diag_web",
+            "sigma_peak_mpa": 6.4,
+            "tau_mpa": 0.02,
+            "sf_stress": 3.13,
+            "sf_buck": 1.45
+          },
+          {
+            "n1": 9,
+            "n2": 4,
+            "kind": "diag_web",
+            "sigma_peak_mpa": 3.54,
+            "tau_mpa": 0.0,
+            "sf_stress": 5.08,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 4,
+            "n2": 11,
+            "kind": "diag_web",
+            "sigma_peak_mpa": 3.42,
+            "tau_mpa": 0.0,
+            "sf_stress": 5.85,
+            "sf_buck": 1.72
+          },
+          {
+            "n1": 11,
+            "n2": 6,
+            "kind": "diag_web",
+            "sigma_peak_mpa": 3.29,
+            "tau_mpa": 0.01,
+            "sf_stress": 5.48,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 6,
+            "n2": 13,
+            "kind": "te_batten",
+            "sigma_peak_mpa": 6.84,
+            "tau_mpa": 0.04,
+            "sf_stress": 2.92,
+            "sf_buck": 3.46
+          },
+          {
+            "n1": 12,
+            "n2": 13,
+            "kind": "te_batten",
+            "sigma_peak_mpa": 6.48,
+            "tau_mpa": 0.03,
+            "sf_stress": 2.78,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 13,
+            "n2": 14,
+            "kind": "te_batten",
+            "sigma_peak_mpa": 10.98,
+            "tau_mpa": 0.11,
+            "sf_stress": 1.64,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 14,
+            "n2": 15,
+            "kind": "te_batten",
+            "sigma_peak_mpa": 0.75,
+            "tau_mpa": 0.01,
+            "sf_stress": 23.96,
+            "sf_buck": 99.0
+          }
+        ],
+        "rib_idx": 5,
+        "eta": 0.64,
+        "chord_mm": 370.5
+      },
+      {
+        "material": "Bambu PLA-Aero",
+        "f_rib_n": 6.16,
+        "rib_mass_g": 3.16,
+        "max_sigma_mpa": 182.39,
+        "te_tip_deflect_mm": 140.84,
+        "sf_stress": 0.1,
+        "sf_buckling": 0.69,
+        "sf_collar_bearing": 99.0,
+        "min_sf": 0.1,
+        "governing_member": "collar_arm",
+        "elements": [
+          {
+            "n1": 0,
+            "n2": 1,
+            "kind": "collar_arm",
+            "sigma_peak_mpa": 144.44,
+            "tau_mpa": 4.34,
+            "sf_stress": 0.14,
+            "sf_buck": 3.56
+          },
+          {
+            "n1": 0,
+            "n2": 7,
+            "kind": "collar_arm",
+            "sigma_peak_mpa": 182.39,
+            "tau_mpa": 7.22,
+            "sf_stress": 0.1,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 1,
+            "n2": 2,
+            "kind": "upper_cap",
+            "sigma_peak_mpa": 30.53,
+            "tau_mpa": 0.22,
+            "sf_stress": 0.66,
+            "sf_buck": 0.69
+          },
+          {
+            "n1": 7,
+            "n2": 8,
+            "kind": "lower_cap",
+            "sigma_peak_mpa": 27.33,
+            "tau_mpa": 0.23,
+            "sf_stress": 0.66,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 2,
+            "n2": 3,
+            "kind": "upper_cap",
+            "sigma_peak_mpa": 11.45,
+            "tau_mpa": 0.05,
+            "sf_stress": 1.75,
+            "sf_buck": 1.25
+          },
+          {
+            "n1": 8,
+            "n2": 9,
+            "kind": "lower_cap",
+            "sigma_peak_mpa": 12.7,
+            "tau_mpa": 0.04,
+            "sf_stress": 1.42,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 3,
+            "n2": 4,
+            "kind": "upper_cap",
+            "sigma_peak_mpa": 7.89,
+            "tau_mpa": 0.0,
+            "sf_stress": 2.53,
+            "sf_buck": 1.27
+          },
+          {
+            "n1": 9,
+            "n2": 10,
+            "kind": "lower_cap",
+            "sigma_peak_mpa": 6.26,
+            "tau_mpa": 0.0,
+            "sf_stress": 2.87,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 4,
+            "n2": 5,
+            "kind": "upper_cap",
+            "sigma_peak_mpa": 5.41,
+            "tau_mpa": 0.01,
+            "sf_stress": 3.7,
+            "sf_buck": 2.23
+          },
+          {
+            "n1": 10,
+            "n2": 11,
+            "kind": "lower_cap",
+            "sigma_peak_mpa": 6.78,
+            "tau_mpa": 0.01,
+            "sf_stress": 2.65,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 5,
+            "n2": 6,
+            "kind": "upper_cap",
+            "sigma_peak_mpa": 5.66,
+            "tau_mpa": 0.02,
+            "sf_stress": 3.53,
+            "sf_buck": 2.32
+          },
+          {
+            "n1": 11,
+            "n2": 12,
+            "kind": "lower_cap",
+            "sigma_peak_mpa": 4.41,
+            "tau_mpa": 0.02,
+            "sf_stress": 4.08,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 1,
+            "n2": 7,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 63.03,
+            "tau_mpa": 1.72,
+            "sf_stress": 0.29,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 2,
+            "n2": 8,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 8.45,
+            "tau_mpa": 0.24,
+            "sf_stress": 2.13,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 3,
+            "n2": 9,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 4.83,
+            "tau_mpa": 0.13,
+            "sf_stress": 3.73,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 4,
+            "n2": 10,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 2.72,
+            "tau_mpa": 0.11,
+            "sf_stress": 6.63,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 5,
+            "n2": 11,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 4.26,
+            "tau_mpa": 0.27,
+            "sf_stress": 4.23,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 6,
+            "n2": 12,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 2.59,
+            "tau_mpa": 0.3,
+            "sf_stress": 7.02,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 7,
+            "n2": 2,
+            "kind": "diag_web",
+            "sigma_peak_mpa": 17.53,
+            "tau_mpa": 0.09,
+            "sf_stress": 1.03,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 2,
+            "n2": 9,
+            "kind": "diag_web",
+            "sigma_peak_mpa": 5.33,
+            "tau_mpa": 0.02,
+            "sf_stress": 3.75,
+            "sf_buck": 1.84
+          },
+          {
+            "n1": 9,
+            "n2": 4,
+            "kind": "diag_web",
+            "sigma_peak_mpa": 3.04,
+            "tau_mpa": 0.0,
+            "sf_stress": 5.91,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 4,
+            "n2": 11,
+            "kind": "diag_web",
+            "sigma_peak_mpa": 2.92,
+            "tau_mpa": 0.0,
+            "sf_stress": 6.86,
+            "sf_buck": 2.19
+          },
+          {
+            "n1": 11,
+            "n2": 6,
+            "kind": "diag_web",
+            "sigma_peak_mpa": 2.93,
+            "tau_mpa": 0.01,
+            "sf_stress": 6.14,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 6,
+            "n2": 13,
+            "kind": "te_batten",
+            "sigma_peak_mpa": 5.59,
+            "tau_mpa": 0.03,
+            "sf_stress": 3.58,
+            "sf_buck": 4.56
+          },
+          {
+            "n1": 12,
+            "n2": 13,
+            "kind": "te_batten",
+            "sigma_peak_mpa": 5.28,
+            "tau_mpa": 0.02,
+            "sf_stress": 3.41,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 13,
+            "n2": 14,
+            "kind": "te_batten",
+            "sigma_peak_mpa": 8.95,
+            "tau_mpa": 0.09,
+            "sf_stress": 2.02,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 14,
+            "n2": 15,
+            "kind": "te_batten",
+            "sigma_peak_mpa": 0.61,
+            "tau_mpa": 0.01,
+            "sf_stress": 29.39,
+            "sf_buck": 99.0
+          }
+        ],
+        "rib_idx": 6,
+        "eta": 0.76,
+        "chord_mm": 357.1
+      },
+      {
+        "material": "Bambu PLA-Aero",
+        "f_rib_n": 4.67,
+        "rib_mass_g": 2.69,
+        "max_sigma_mpa": 116.52,
+        "te_tip_deflect_mm": 67.47,
+        "sf_stress": 0.15,
+        "sf_buckling": 1.3,
+        "sf_collar_bearing": 99.0,
+        "min_sf": 0.15,
+        "governing_member": "collar_arm",
+        "elements": [
+          {
+            "n1": 0,
+            "n2": 1,
+            "kind": "collar_arm",
+            "sigma_peak_mpa": 93.08,
+            "tau_mpa": 3.28,
+            "sf_stress": 0.21,
+            "sf_buck": 6.73
+          },
+          {
+            "n1": 0,
+            "n2": 7,
+            "kind": "collar_arm",
+            "sigma_peak_mpa": 116.52,
+            "tau_mpa": 5.43,
+            "sf_stress": 0.15,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 1,
+            "n2": 2,
+            "kind": "upper_cap",
+            "sigma_peak_mpa": 19.89,
+            "tau_mpa": 0.16,
+            "sf_stress": 1.01,
+            "sf_buck": 1.3
+          },
+          {
+            "n1": 7,
+            "n2": 8,
+            "kind": "lower_cap",
+            "sigma_peak_mpa": 17.31,
+            "tau_mpa": 0.16,
+            "sf_stress": 1.04,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 2,
+            "n2": 3,
+            "kind": "upper_cap",
+            "sigma_peak_mpa": 8.34,
+            "tau_mpa": 0.03,
+            "sf_stress": 2.4,
+            "sf_buck": 2.36
+          },
+          {
+            "n1": 8,
+            "n2": 9,
+            "kind": "lower_cap",
+            "sigma_peak_mpa": 9.35,
+            "tau_mpa": 0.03,
+            "sf_stress": 1.93,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 3,
+            "n2": 4,
+            "kind": "upper_cap",
+            "sigma_peak_mpa": 6.23,
+            "tau_mpa": 0.01,
+            "sf_stress": 3.21,
+            "sf_buck": 2.4
+          },
+          {
+            "n1": 9,
+            "n2": 10,
+            "kind": "lower_cap",
+            "sigma_peak_mpa": 5.03,
+            "tau_mpa": 0.01,
+            "sf_stress": 3.58,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 4,
+            "n2": 5,
+            "kind": "upper_cap",
+            "sigma_peak_mpa": 4.27,
+            "tau_mpa": 0.01,
+            "sf_stress": 4.69,
+            "sf_buck": 4.23
+          },
+          {
+            "n1": 10,
+            "n2": 11,
+            "kind": "lower_cap",
+            "sigma_peak_mpa": 5.3,
+            "tau_mpa": 0.01,
+            "sf_stress": 3.39,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 5,
+            "n2": 6,
+            "kind": "upper_cap",
+            "sigma_peak_mpa": 4.69,
+            "tau_mpa": 0.03,
+            "sf_stress": 4.27,
+            "sf_buck": 4.55
+          },
+          {
+            "n1": 11,
+            "n2": 12,
+            "kind": "lower_cap",
+            "sigma_peak_mpa": 3.6,
+            "tau_mpa": 0.03,
+            "sf_stress": 5.0,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 1,
+            "n2": 7,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 40.23,
+            "tau_mpa": 1.29,
+            "sf_stress": 0.45,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 2,
+            "n2": 8,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 4.63,
+            "tau_mpa": 0.15,
+            "sf_stress": 3.88,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 3,
+            "n2": 9,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 3.64,
+            "tau_mpa": 0.12,
+            "sf_stress": 4.94,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 4,
+            "n2": 10,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 2.38,
+            "tau_mpa": 0.12,
+            "sf_stress": 7.56,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 5,
+            "n2": 11,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 4.06,
+            "tau_mpa": 0.31,
+            "sf_stress": 4.44,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 6,
+            "n2": 12,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 2.57,
+            "tau_mpa": 0.29,
+            "sf_stress": 7.23,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 7,
+            "n2": 2,
+            "kind": "diag_web",
+            "sigma_peak_mpa": 11.06,
+            "tau_mpa": 0.06,
+            "sf_stress": 1.63,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 2,
+            "n2": 9,
+            "kind": "diag_web",
+            "sigma_peak_mpa": 3.8,
+            "tau_mpa": 0.01,
+            "sf_stress": 5.27,
+            "sf_buck": 3.44
+          },
+          {
+            "n1": 9,
+            "n2": 4,
+            "kind": "diag_web",
+            "sigma_peak_mpa": 2.48,
+            "tau_mpa": 0.0,
+            "sf_stress": 7.26,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 4,
+            "n2": 11,
+            "kind": "diag_web",
+            "sigma_peak_mpa": 2.31,
+            "tau_mpa": 0.0,
+            "sf_stress": 8.68,
+            "sf_buck": 4.17
+          },
+          {
+            "n1": 11,
+            "n2": 6,
+            "kind": "diag_web",
+            "sigma_peak_mpa": 2.7,
+            "tau_mpa": 0.01,
+            "sf_stress": 6.66,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 6,
+            "n2": 13,
+            "kind": "te_batten",
+            "sigma_peak_mpa": 3.57,
+            "tau_mpa": 0.03,
+            "sf_stress": 5.6,
+            "sf_buck": 10.05
+          },
+          {
+            "n1": 12,
+            "n2": 13,
+            "kind": "te_batten",
+            "sigma_peak_mpa": 3.36,
+            "tau_mpa": 0.02,
+            "sf_stress": 5.36,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 13,
+            "n2": 14,
+            "kind": "te_batten",
+            "sigma_peak_mpa": 5.69,
+            "tau_mpa": 0.07,
+            "sf_stress": 3.17,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 14,
+            "n2": 15,
+            "kind": "te_batten",
+            "sigma_peak_mpa": 0.39,
+            "tau_mpa": 0.0,
+            "sf_stress": 46.22,
+            "sf_buck": 99.0
+          }
+        ],
+        "rib_idx": 7,
+        "eta": 0.87,
+        "chord_mm": 299.3
+      },
+      {
+        "material": "Bambu PLA-Aero",
+        "f_rib_n": 2.65,
+        "rib_mass_g": 1.9,
+        "max_sigma_mpa": 42.4,
+        "te_tip_deflect_mm": 11.33,
+        "sf_stress": 0.42,
+        "sf_buckling": 8.45,
+        "sf_collar_bearing": 99.0,
+        "min_sf": 0.42,
+        "governing_member": "collar_arm",
+        "elements": [
+          {
+            "n1": 0,
+            "n2": 1,
+            "kind": "collar_arm",
+            "sigma_peak_mpa": 33.41,
+            "tau_mpa": 1.56,
+            "sf_stress": 0.6,
+            "sf_buck": 34.65
+          },
+          {
+            "n1": 0,
+            "n2": 7,
+            "kind": "collar_arm",
+            "sigma_peak_mpa": 42.4,
+            "tau_mpa": 2.75,
+            "sf_stress": 0.42,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 1,
+            "n2": 2,
+            "kind": "upper_cap",
+            "sigma_peak_mpa": 8.24,
+            "tau_mpa": 0.11,
+            "sf_stress": 2.43,
+            "sf_buck": 8.45
+          },
+          {
+            "n1": 7,
+            "n2": 8,
+            "kind": "lower_cap",
+            "sigma_peak_mpa": 6.89,
+            "tau_mpa": 0.1,
+            "sf_stress": 2.61,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 2,
+            "n2": 3,
+            "kind": "upper_cap",
+            "sigma_peak_mpa": 3.29,
+            "tau_mpa": 0.02,
+            "sf_stress": 6.09,
+            "sf_buck": 15.46
+          },
+          {
+            "n1": 8,
+            "n2": 9,
+            "kind": "lower_cap",
+            "sigma_peak_mpa": 3.57,
+            "tau_mpa": 0.02,
+            "sf_stress": 5.04,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 3,
+            "n2": 4,
+            "kind": "upper_cap",
+            "sigma_peak_mpa": 2.21,
+            "tau_mpa": 0.0,
+            "sf_stress": 9.06,
+            "sf_buck": 15.57
+          },
+          {
+            "n1": 9,
+            "n2": 10,
+            "kind": "lower_cap",
+            "sigma_peak_mpa": 1.81,
+            "tau_mpa": 0.0,
+            "sf_stress": 9.96,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 4,
+            "n2": 5,
+            "kind": "upper_cap",
+            "sigma_peak_mpa": 1.57,
+            "tau_mpa": 0.01,
+            "sf_stress": 12.71,
+            "sf_buck": 27.48
+          },
+          {
+            "n1": 10,
+            "n2": 11,
+            "kind": "lower_cap",
+            "sigma_peak_mpa": 1.94,
+            "tau_mpa": 0.01,
+            "sf_stress": 9.29,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 5,
+            "n2": 6,
+            "kind": "upper_cap",
+            "sigma_peak_mpa": 1.69,
+            "tau_mpa": 0.01,
+            "sf_stress": 11.83,
+            "sf_buck": 29.45
+          },
+          {
+            "n1": 11,
+            "n2": 12,
+            "kind": "lower_cap",
+            "sigma_peak_mpa": 1.29,
+            "tau_mpa": 0.01,
+            "sf_stress": 14.0,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 1,
+            "n2": 7,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 11.9,
+            "tau_mpa": 0.37,
+            "sf_stress": 1.51,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 2,
+            "n2": 8,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 1.41,
+            "tau_mpa": 0.05,
+            "sf_stress": 12.79,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 3,
+            "n2": 9,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 1.28,
+            "tau_mpa": 0.04,
+            "sf_stress": 14.04,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 4,
+            "n2": 10,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 0.74,
+            "tau_mpa": 0.04,
+            "sf_stress": 24.43,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 5,
+            "n2": 11,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 1.36,
+            "tau_mpa": 0.1,
+            "sf_stress": 13.23,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 6,
+            "n2": 12,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 0.82,
+            "tau_mpa": 0.09,
+            "sf_stress": 23.19,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 7,
+            "n2": 2,
+            "kind": "diag_web",
+            "sigma_peak_mpa": 4.44,
+            "tau_mpa": 0.03,
+            "sf_stress": 4.05,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 2,
+            "n2": 9,
+            "kind": "diag_web",
+            "sigma_peak_mpa": 1.46,
+            "tau_mpa": 0.01,
+            "sf_stress": 13.67,
+            "sf_buck": 19.18
+          },
+          {
+            "n1": 9,
+            "n2": 4,
+            "kind": "diag_web",
+            "sigma_peak_mpa": 0.91,
+            "tau_mpa": 0.0,
+            "sf_stress": 19.8,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 4,
+            "n2": 11,
+            "kind": "diag_web",
+            "sigma_peak_mpa": 0.85,
+            "tau_mpa": 0.0,
+            "sf_stress": 23.61,
+            "sf_buck": 24.06
+          },
+          {
+            "n1": 11,
+            "n2": 6,
+            "kind": "diag_web",
+            "sigma_peak_mpa": 0.99,
+            "tau_mpa": 0.01,
+            "sf_stress": 18.25,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 6,
+            "n2": 13,
+            "kind": "te_batten",
+            "sigma_peak_mpa": 1.31,
+            "tau_mpa": 0.01,
+            "sf_stress": 15.25,
+            "sf_buck": 64.47
+          },
+          {
+            "n1": 12,
+            "n2": 13,
+            "kind": "te_batten",
+            "sigma_peak_mpa": 1.23,
+            "tau_mpa": 0.01,
+            "sf_stress": 14.64,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 13,
+            "n2": 14,
+            "kind": "te_batten",
+            "sigma_peak_mpa": 2.08,
+            "tau_mpa": 0.04,
+            "sf_stress": 8.68,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 14,
+            "n2": 15,
+            "kind": "te_batten",
+            "sigma_peak_mpa": 0.14,
+            "tau_mpa": 0.0,
+            "sf_stress": 99.0,
+            "sf_buck": 99.0
+          }
+        ],
+        "rib_idx": 8,
+        "eta": 0.96,
+        "chord_mm": 192.6
+      }
+    ],
+    "final_upgraded_ribs": [
+      {
+        "material": "FibreSeek X-CCF",
+        "f_rib_n": 9.46,
+        "rib_mass_g": 10.61,
+        "max_sigma_mpa": 16.74,
+        "te_tip_deflect_mm": 1.52,
+        "sf_stress": 8.83,
+        "sf_buckling": 36.58,
+        "sf_collar_bearing": 99.0,
+        "min_sf": 8.83,
+        "governing_member": "collar_arm",
+        "elements": [
+          {
+            "n1": 0,
+            "n2": 1,
+            "kind": "collar_arm",
+            "sigma_peak_mpa": 13.51,
+            "tau_mpa": 0.51,
+            "sf_stress": 9.99,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 0,
+            "n2": 7,
+            "kind": "collar_arm",
+            "sigma_peak_mpa": 16.74,
+            "tau_mpa": 0.86,
+            "sf_stress": 8.83,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 1,
+            "n2": 2,
+            "kind": "upper_cap",
+            "sigma_peak_mpa": 4.3,
+            "tau_mpa": 0.05,
+            "sf_stress": 31.41,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 7,
+            "n2": 8,
+            "kind": "lower_cap",
+            "sigma_peak_mpa": 4.91,
+            "tau_mpa": 0.05,
+            "sf_stress": 36.65,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 2,
+            "n2": 3,
+            "kind": "upper_cap",
+            "sigma_peak_mpa": 5.98,
+            "tau_mpa": 0.02,
+            "sf_stress": 22.58,
+            "sf_buck": 44.55
+          },
+          {
+            "n1": 8,
+            "n2": 9,
+            "kind": "lower_cap",
+            "sigma_peak_mpa": 4.16,
+            "tau_mpa": 0.02,
+            "sf_stress": 43.27,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 3,
+            "n2": 4,
+            "kind": "upper_cap",
+            "sigma_peak_mpa": 5.79,
+            "tau_mpa": 0.02,
+            "sf_stress": 23.33,
+            "sf_buck": 44.23
+          },
+          {
+            "n1": 9,
+            "n2": 10,
+            "kind": "lower_cap",
+            "sigma_peak_mpa": 4.9,
+            "tau_mpa": 0.02,
+            "sf_stress": 36.71,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 4,
+            "n2": 5,
+            "kind": "upper_cap",
+            "sigma_peak_mpa": 3.34,
+            "tau_mpa": 0.01,
+            "sf_stress": 40.42,
+            "sf_buck": 76.71
+          },
+          {
+            "n1": 10,
+            "n2": 11,
+            "kind": "lower_cap",
+            "sigma_peak_mpa": 4.2,
+            "tau_mpa": 0.01,
+            "sf_stress": 42.83,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 5,
+            "n2": 6,
+            "kind": "upper_cap",
+            "sigma_peak_mpa": 3.35,
+            "tau_mpa": 0.01,
+            "sf_stress": 40.28,
+            "sf_buck": 78.46
+          },
+          {
+            "n1": 11,
+            "n2": 12,
+            "kind": "lower_cap",
+            "sigma_peak_mpa": 2.75,
+            "tau_mpa": 0.01,
+            "sf_stress": 65.54,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 1,
+            "n2": 7,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 5.02,
+            "tau_mpa": 0.1,
+            "sf_stress": 35.87,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 2,
+            "n2": 8,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 3.49,
+            "tau_mpa": 0.09,
+            "sf_stress": 50.75,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 3,
+            "n2": 9,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 1.14,
+            "tau_mpa": 0.02,
+            "sf_stress": 99.0,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 4,
+            "n2": 10,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 2.41,
+            "tau_mpa": 0.09,
+            "sf_stress": 74.57,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 5,
+            "n2": 11,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 2.65,
+            "tau_mpa": 0.15,
+            "sf_stress": 67.87,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 6,
+            "n2": 12,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 1.72,
+            "tau_mpa": 0.21,
+            "sf_stress": 80.35,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 7,
+            "n2": 2,
+            "kind": "diag_web",
+            "sigma_peak_mpa": 2.73,
+            "tau_mpa": 0.01,
+            "sf_stress": 49.53,
+            "sf_buck": 36.58
+          },
+          {
+            "n1": 2,
+            "n2": 9,
+            "kind": "diag_web",
+            "sigma_peak_mpa": 4.21,
+            "tau_mpa": 0.01,
+            "sf_stress": 42.73,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 9,
+            "n2": 4,
+            "kind": "diag_web",
+            "sigma_peak_mpa": 2.55,
+            "tau_mpa": 0.01,
+            "sf_stress": 70.45,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 4,
+            "n2": 11,
+            "kind": "diag_web",
+            "sigma_peak_mpa": 1.91,
+            "tau_mpa": 0.0,
+            "sf_stress": 70.58,
+            "sf_buck": 58.2
+          },
+          {
+            "n1": 11,
+            "n2": 6,
+            "kind": "diag_web",
+            "sigma_peak_mpa": 1.55,
+            "tau_mpa": 0.0,
+            "sf_stress": 99.0,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 6,
+            "n2": 13,
+            "kind": "te_batten",
+            "sigma_peak_mpa": 4.21,
+            "tau_mpa": 0.02,
+            "sf_stress": 32.1,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 12,
+            "n2": 13,
+            "kind": "te_batten",
+            "sigma_peak_mpa": 3.98,
+            "tau_mpa": 0.01,
+            "sf_stress": 45.26,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 13,
+            "n2": 14,
+            "kind": "te_batten",
+            "sigma_peak_mpa": 6.57,
+            "tau_mpa": 0.08,
+            "sf_stress": 20.54,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 14,
+            "n2": 15,
+            "kind": "te_batten",
+            "sigma_peak_mpa": 0.45,
+            "tau_mpa": 0.01,
+            "sf_stress": 99.0,
+            "sf_buck": 99.0
+          }
+        ],
+        "rib_idx": 0,
+        "eta": 0.04,
+        "chord_mm": 366.7,
+        "has_sec_spar_pin": true,
+        "k_sec_spar_n_m": 45000.0,
+        "upgraded_by_fem": true,
+        "dims_mm": {
+          "w_y": 2.8,
+          "h_cap": 3.2,
+          "h_web": 2.0,
+          "h_bat": 2.6
+        }
+      },
+      {
+        "material": "FibreSeek X-CCF",
+        "f_rib_n": 9.35,
+        "rib_mass_g": 10.62,
+        "max_sigma_mpa": 16.52,
+        "te_tip_deflect_mm": 1.5,
+        "sf_stress": 8.95,
+        "sf_buckling": 36.9,
+        "sf_collar_bearing": 99.0,
+        "min_sf": 8.95,
+        "governing_member": "collar_arm",
+        "elements": [
+          {
+            "n1": 0,
+            "n2": 1,
+            "kind": "collar_arm",
+            "sigma_peak_mpa": 13.33,
+            "tau_mpa": 0.5,
+            "sf_stress": 10.13,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 0,
+            "n2": 7,
+            "kind": "collar_arm",
+            "sigma_peak_mpa": 16.52,
+            "tau_mpa": 0.85,
+            "sf_stress": 8.95,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 1,
+            "n2": 2,
+            "kind": "upper_cap",
+            "sigma_peak_mpa": 4.24,
+            "tau_mpa": 0.05,
+            "sf_stress": 31.82,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 7,
+            "n2": 8,
+            "kind": "lower_cap",
+            "sigma_peak_mpa": 4.85,
+            "tau_mpa": 0.05,
+            "sf_stress": 37.1,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 2,
+            "n2": 3,
+            "kind": "upper_cap",
+            "sigma_peak_mpa": 5.91,
+            "tau_mpa": 0.02,
+            "sf_stress": 22.83,
+            "sf_buck": 44.97
+          },
+          {
+            "n1": 8,
+            "n2": 9,
+            "kind": "lower_cap",
+            "sigma_peak_mpa": 4.11,
+            "tau_mpa": 0.02,
+            "sf_stress": 43.76,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 3,
+            "n2": 4,
+            "kind": "upper_cap",
+            "sigma_peak_mpa": 5.72,
+            "tau_mpa": 0.02,
+            "sf_stress": 23.59,
+            "sf_buck": 44.65
+          },
+          {
+            "n1": 9,
+            "n2": 10,
+            "kind": "lower_cap",
+            "sigma_peak_mpa": 4.85,
+            "tau_mpa": 0.02,
+            "sf_stress": 37.13,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 4,
+            "n2": 5,
+            "kind": "upper_cap",
+            "sigma_peak_mpa": 3.3,
+            "tau_mpa": 0.01,
+            "sf_stress": 40.88,
+            "sf_buck": 77.44
+          },
+          {
+            "n1": 10,
+            "n2": 11,
+            "kind": "lower_cap",
+            "sigma_peak_mpa": 4.16,
+            "tau_mpa": 0.01,
+            "sf_stress": 43.31,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 5,
+            "n2": 6,
+            "kind": "upper_cap",
+            "sigma_peak_mpa": 3.31,
+            "tau_mpa": 0.01,
+            "sf_stress": 40.73,
+            "sf_buck": 79.21
+          },
+          {
+            "n1": 11,
+            "n2": 12,
+            "kind": "lower_cap",
+            "sigma_peak_mpa": 2.72,
+            "tau_mpa": 0.01,
+            "sf_stress": 66.28,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 1,
+            "n2": 7,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 4.95,
+            "tau_mpa": 0.1,
+            "sf_stress": 36.34,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 2,
+            "n2": 8,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 3.45,
+            "tau_mpa": 0.09,
+            "sf_stress": 51.32,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 3,
+            "n2": 9,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 1.13,
+            "tau_mpa": 0.02,
+            "sf_stress": 99.0,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 4,
+            "n2": 10,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 2.39,
+            "tau_mpa": 0.09,
+            "sf_stress": 75.38,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 5,
+            "n2": 11,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 2.62,
+            "tau_mpa": 0.15,
+            "sf_stress": 68.63,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 6,
+            "n2": 12,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 1.7,
+            "tau_mpa": 0.21,
+            "sf_stress": 81.22,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 7,
+            "n2": 2,
+            "kind": "diag_web",
+            "sigma_peak_mpa": 2.7,
+            "tau_mpa": 0.01,
+            "sf_stress": 50.09,
+            "sf_buck": 36.9
+          },
+          {
+            "n1": 2,
+            "n2": 9,
+            "kind": "diag_web",
+            "sigma_peak_mpa": 4.17,
+            "tau_mpa": 0.01,
+            "sf_stress": 43.2,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 9,
+            "n2": 4,
+            "kind": "diag_web",
+            "sigma_peak_mpa": 2.53,
+            "tau_mpa": 0.01,
+            "sf_stress": 71.25,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 4,
+            "n2": 11,
+            "kind": "diag_web",
+            "sigma_peak_mpa": 1.89,
+            "tau_mpa": 0.0,
+            "sf_stress": 71.38,
+            "sf_buck": 58.76
+          },
+          {
+            "n1": 11,
+            "n2": 6,
+            "kind": "diag_web",
+            "sigma_peak_mpa": 1.53,
+            "tau_mpa": 0.0,
+            "sf_stress": 99.0,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 6,
+            "n2": 13,
+            "kind": "te_batten",
+            "sigma_peak_mpa": 4.16,
+            "tau_mpa": 0.02,
+            "sf_stress": 32.46,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 12,
+            "n2": 13,
+            "kind": "te_batten",
+            "sigma_peak_mpa": 3.93,
+            "tau_mpa": 0.01,
+            "sf_stress": 45.77,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 13,
+            "n2": 14,
+            "kind": "te_batten",
+            "sigma_peak_mpa": 6.5,
+            "tau_mpa": 0.08,
+            "sf_stress": 20.78,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 14,
+            "n2": 15,
+            "kind": "te_batten",
+            "sigma_peak_mpa": 0.45,
+            "tau_mpa": 0.01,
+            "sf_stress": 99.0,
+            "sf_buck": 99.0
+          }
+        ],
+        "rib_idx": 1,
+        "eta": 0.16,
+        "chord_mm": 367.0,
+        "has_sec_spar_pin": true,
+        "k_sec_spar_n_m": 45000.0,
+        "upgraded_by_fem": true,
+        "dims_mm": {
+          "w_y": 2.8,
+          "h_cap": 3.2,
+          "h_web": 2.0,
+          "h_bat": 2.6
+        }
+      },
+      {
+        "material": "FibreSeek X-CCF",
+        "f_rib_n": 9.09,
+        "rib_mass_g": 10.62,
+        "max_sigma_mpa": 16.07,
+        "te_tip_deflect_mm": 1.46,
+        "sf_stress": 9.2,
+        "sf_buckling": 37.94,
+        "sf_collar_bearing": 99.0,
+        "min_sf": 9.2,
+        "governing_member": "collar_arm",
+        "elements": [
+          {
+            "n1": 0,
+            "n2": 1,
+            "kind": "collar_arm",
+            "sigma_peak_mpa": 12.97,
+            "tau_mpa": 0.49,
+            "sf_stress": 10.41,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 0,
+            "n2": 7,
+            "kind": "collar_arm",
+            "sigma_peak_mpa": 16.07,
+            "tau_mpa": 0.83,
+            "sf_stress": 9.2,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 1,
+            "n2": 2,
+            "kind": "upper_cap",
+            "sigma_peak_mpa": 4.13,
+            "tau_mpa": 0.05,
+            "sf_stress": 32.72,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 7,
+            "n2": 8,
+            "kind": "lower_cap",
+            "sigma_peak_mpa": 4.72,
+            "tau_mpa": 0.04,
+            "sf_stress": 38.15,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 2,
+            "n2": 3,
+            "kind": "upper_cap",
+            "sigma_peak_mpa": 5.75,
+            "tau_mpa": 0.02,
+            "sf_stress": 23.48,
+            "sf_buck": 46.25
+          },
+          {
+            "n1": 8,
+            "n2": 9,
+            "kind": "lower_cap",
+            "sigma_peak_mpa": 4.0,
+            "tau_mpa": 0.02,
+            "sf_stress": 45.0,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 3,
+            "n2": 4,
+            "kind": "upper_cap",
+            "sigma_peak_mpa": 5.57,
+            "tau_mpa": 0.02,
+            "sf_stress": 24.26,
+            "sf_buck": 45.92
+          },
+          {
+            "n1": 9,
+            "n2": 10,
+            "kind": "lower_cap",
+            "sigma_peak_mpa": 4.71,
+            "tau_mpa": 0.02,
+            "sf_stress": 38.18,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 4,
+            "n2": 5,
+            "kind": "upper_cap",
+            "sigma_peak_mpa": 3.21,
+            "tau_mpa": 0.01,
+            "sf_stress": 42.03,
+            "sf_buck": 79.63
+          },
+          {
+            "n1": 10,
+            "n2": 11,
+            "kind": "lower_cap",
+            "sigma_peak_mpa": 4.04,
+            "tau_mpa": 0.01,
+            "sf_stress": 44.54,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 5,
+            "n2": 6,
+            "kind": "upper_cap",
+            "sigma_peak_mpa": 3.22,
+            "tau_mpa": 0.01,
+            "sf_stress": 41.88,
+            "sf_buck": 81.45
+          },
+          {
+            "n1": 11,
+            "n2": 12,
+            "kind": "lower_cap",
+            "sigma_peak_mpa": 2.64,
+            "tau_mpa": 0.01,
+            "sf_stress": 68.15,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 1,
+            "n2": 7,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 4.82,
+            "tau_mpa": 0.1,
+            "sf_stress": 37.36,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 2,
+            "n2": 8,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 3.35,
+            "tau_mpa": 0.09,
+            "sf_stress": 52.77,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 3,
+            "n2": 9,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 1.1,
+            "tau_mpa": 0.02,
+            "sf_stress": 99.0,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 4,
+            "n2": 10,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 2.32,
+            "tau_mpa": 0.09,
+            "sf_stress": 77.51,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 5,
+            "n2": 11,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 2.55,
+            "tau_mpa": 0.14,
+            "sf_stress": 70.57,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 6,
+            "n2": 12,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 1.65,
+            "tau_mpa": 0.21,
+            "sf_stress": 83.52,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 7,
+            "n2": 2,
+            "kind": "diag_web",
+            "sigma_peak_mpa": 2.62,
+            "tau_mpa": 0.01,
+            "sf_stress": 51.5,
+            "sf_buck": 37.94
+          },
+          {
+            "n1": 2,
+            "n2": 9,
+            "kind": "diag_web",
+            "sigma_peak_mpa": 4.05,
+            "tau_mpa": 0.01,
+            "sf_stress": 44.42,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 9,
+            "n2": 4,
+            "kind": "diag_web",
+            "sigma_peak_mpa": 2.46,
+            "tau_mpa": 0.01,
+            "sf_stress": 73.26,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 4,
+            "n2": 11,
+            "kind": "diag_web",
+            "sigma_peak_mpa": 1.84,
+            "tau_mpa": 0.0,
+            "sf_stress": 73.4,
+            "sf_buck": 60.43
+          },
+          {
+            "n1": 11,
+            "n2": 6,
+            "kind": "diag_web",
+            "sigma_peak_mpa": 1.49,
+            "tau_mpa": 0.0,
+            "sf_stress": 99.0,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 6,
+            "n2": 13,
+            "kind": "te_batten",
+            "sigma_peak_mpa": 4.04,
+            "tau_mpa": 0.02,
+            "sf_stress": 33.38,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 12,
+            "n2": 13,
+            "kind": "te_batten",
+            "sigma_peak_mpa": 3.82,
+            "tau_mpa": 0.01,
+            "sf_stress": 47.07,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 13,
+            "n2": 14,
+            "kind": "te_batten",
+            "sigma_peak_mpa": 6.32,
+            "tau_mpa": 0.08,
+            "sf_stress": 21.36,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 14,
+            "n2": 15,
+            "kind": "te_batten",
+            "sigma_peak_mpa": 0.43,
+            "tau_mpa": 0.01,
+            "sf_stress": 99.0,
+            "sf_buck": 99.0
+          }
+        ],
+        "rib_idx": 2,
+        "eta": 0.28,
+        "chord_mm": 367.0,
+        "has_sec_spar_pin": true,
+        "k_sec_spar_n_m": 45000.0,
+        "upgraded_by_fem": true,
+        "dims_mm": {
+          "w_y": 2.8,
+          "h_cap": 3.2,
+          "h_web": 2.0,
+          "h_bat": 2.6
+        }
+      },
+      {
+        "material": "FibreSeek X-CCF",
+        "f_rib_n": 8.68,
+        "rib_mass_g": 9.91,
+        "max_sigma_mpa": 15.65,
+        "te_tip_deflect_mm": 1.69,
+        "sf_stress": 9.92,
+        "sf_buckling": 37.68,
+        "sf_collar_bearing": 99.0,
+        "min_sf": 9.92,
+        "governing_member": "collar_arm",
+        "elements": [
+          {
+            "n1": 0,
+            "n2": 1,
+            "kind": "collar_arm",
+            "sigma_peak_mpa": 13.02,
+            "tau_mpa": 0.53,
+            "sf_stress": 10.37,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 0,
+            "n2": 7,
+            "kind": "collar_arm",
+            "sigma_peak_mpa": 15.65,
+            "tau_mpa": 0.84,
+            "sf_stress": 9.92,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 1,
+            "n2": 2,
+            "kind": "upper_cap",
+            "sigma_peak_mpa": 4.21,
+            "tau_mpa": 0.05,
+            "sf_stress": 32.04,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 7,
+            "n2": 8,
+            "kind": "lower_cap",
+            "sigma_peak_mpa": 5.07,
+            "tau_mpa": 0.05,
+            "sf_stress": 35.52,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 2,
+            "n2": 3,
+            "kind": "upper_cap",
+            "sigma_peak_mpa": 7.77,
+            "tau_mpa": 0.04,
+            "sf_stress": 17.39,
+            "sf_buck": 37.98
+          },
+          {
+            "n1": 8,
+            "n2": 9,
+            "kind": "lower_cap",
+            "sigma_peak_mpa": 5.69,
+            "tau_mpa": 0.04,
+            "sf_stress": 31.61,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 3,
+            "n2": 4,
+            "kind": "upper_cap",
+            "sigma_peak_mpa": 7.38,
+            "tau_mpa": 0.02,
+            "sf_stress": 18.3,
+            "sf_buck": 37.74
+          },
+          {
+            "n1": 9,
+            "n2": 10,
+            "kind": "lower_cap",
+            "sigma_peak_mpa": 6.42,
+            "tau_mpa": 0.03,
+            "sf_stress": 28.04,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 4,
+            "n2": 5,
+            "kind": "upper_cap",
+            "sigma_peak_mpa": 4.35,
+            "tau_mpa": 0.01,
+            "sf_stress": 31.0,
+            "sf_buck": 65.57
+          },
+          {
+            "n1": 10,
+            "n2": 11,
+            "kind": "lower_cap",
+            "sigma_peak_mpa": 5.39,
+            "tau_mpa": 0.01,
+            "sf_stress": 33.39,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 5,
+            "n2": 6,
+            "kind": "upper_cap",
+            "sigma_peak_mpa": 4.72,
+            "tau_mpa": 0.03,
+            "sf_stress": 28.63,
+            "sf_buck": 71.21
+          },
+          {
+            "n1": 11,
+            "n2": 12,
+            "kind": "lower_cap",
+            "sigma_peak_mpa": 3.81,
+            "tau_mpa": 0.03,
+            "sf_stress": 47.2,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 1,
+            "n2": 7,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 5.16,
+            "tau_mpa": 0.14,
+            "sf_stress": 34.9,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 2,
+            "n2": 8,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 5.03,
+            "tau_mpa": 0.18,
+            "sf_stress": 34.08,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 3,
+            "n2": 9,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 1.92,
+            "tau_mpa": 0.05,
+            "sf_stress": 93.84,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 4,
+            "n2": 10,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 3.85,
+            "tau_mpa": 0.21,
+            "sf_stress": 46.74,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 5,
+            "n2": 11,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 5.01,
+            "tau_mpa": 0.41,
+            "sf_stress": 31.21,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 6,
+            "n2": 12,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 3.47,
+            "tau_mpa": 0.44,
+            "sf_stress": 38.92,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 7,
+            "n2": 2,
+            "kind": "diag_web",
+            "sigma_peak_mpa": 2.8,
+            "tau_mpa": 0.01,
+            "sf_stress": 48.22,
+            "sf_buck": 37.68
+          },
+          {
+            "n1": 2,
+            "n2": 9,
+            "kind": "diag_web",
+            "sigma_peak_mpa": 5.22,
+            "tau_mpa": 0.01,
+            "sf_stress": 34.49,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 9,
+            "n2": 4,
+            "kind": "diag_web",
+            "sigma_peak_mpa": 3.27,
+            "tau_mpa": 0.01,
+            "sf_stress": 55.01,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 4,
+            "n2": 11,
+            "kind": "diag_web",
+            "sigma_peak_mpa": 2.46,
+            "tau_mpa": 0.0,
+            "sf_stress": 54.8,
+            "sf_buck": 53.41
+          },
+          {
+            "n1": 11,
+            "n2": 6,
+            "kind": "diag_web",
+            "sigma_peak_mpa": 2.57,
+            "tau_mpa": 0.01,
+            "sf_stress": 69.92,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 6,
+            "n2": 13,
+            "kind": "te_batten",
+            "sigma_peak_mpa": 3.88,
+            "tau_mpa": 0.02,
+            "sf_stress": 34.75,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 12,
+            "n2": 13,
+            "kind": "te_batten",
+            "sigma_peak_mpa": 3.65,
+            "tau_mpa": 0.01,
+            "sf_stress": 49.25,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 13,
+            "n2": 14,
+            "kind": "te_batten",
+            "sigma_peak_mpa": 6.0,
+            "tau_mpa": 0.08,
+            "sf_stress": 22.49,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 14,
+            "n2": 15,
+            "kind": "te_batten",
+            "sigma_peak_mpa": 0.41,
+            "tau_mpa": 0.0,
+            "sf_stress": 99.0,
+            "sf_buck": 99.0
+          }
+        ],
+        "rib_idx": 3,
+        "eta": 0.4,
+        "chord_mm": 365.1,
+        "has_sec_spar_pin": true,
+        "k_sec_spar_n_m": 45000.0,
+        "upgraded_by_fem": true,
+        "dims_mm": {
+          "w_y": 2.8,
+          "h_cap": 3.2,
+          "h_web": 2.0,
+          "h_bat": 2.6
+        }
+      },
+      {
+        "material": "FibreSeek X-CCF",
+        "f_rib_n": 8.09,
+        "rib_mass_g": 8.45,
+        "max_sigma_mpa": 15.14,
+        "te_tip_deflect_mm": 1.76,
+        "sf_stress": 10.31,
+        "sf_buckling": 25.75,
+        "sf_collar_bearing": 99.0,
+        "min_sf": 10.31,
+        "governing_member": "collar_arm",
+        "elements": [
+          {
+            "n1": 0,
+            "n2": 1,
+            "kind": "collar_arm",
+            "sigma_peak_mpa": 12.65,
+            "tau_mpa": 0.52,
+            "sf_stress": 10.67,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 0,
+            "n2": 7,
+            "kind": "collar_arm",
+            "sigma_peak_mpa": 15.14,
+            "tau_mpa": 0.82,
+            "sf_stress": 10.31,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 1,
+            "n2": 2,
+            "kind": "upper_cap",
+            "sigma_peak_mpa": 4.28,
+            "tau_mpa": 0.05,
+            "sf_stress": 31.56,
+            "sf_buck": 75.68
+          },
+          {
+            "n1": 7,
+            "n2": 8,
+            "kind": "lower_cap",
+            "sigma_peak_mpa": 5.29,
+            "tau_mpa": 0.05,
+            "sf_stress": 34.06,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 2,
+            "n2": 3,
+            "kind": "upper_cap",
+            "sigma_peak_mpa": 8.51,
+            "tau_mpa": 0.04,
+            "sf_stress": 15.87,
+            "sf_buck": 25.93
+          },
+          {
+            "n1": 8,
+            "n2": 9,
+            "kind": "lower_cap",
+            "sigma_peak_mpa": 6.18,
+            "tau_mpa": 0.05,
+            "sf_stress": 29.14,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 3,
+            "n2": 4,
+            "kind": "upper_cap",
+            "sigma_peak_mpa": 8.05,
+            "tau_mpa": 0.03,
+            "sf_stress": 16.77,
+            "sf_buck": 25.75
+          },
+          {
+            "n1": 9,
+            "n2": 10,
+            "kind": "lower_cap",
+            "sigma_peak_mpa": 7.02,
+            "tau_mpa": 0.03,
+            "sf_stress": 25.66,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 4,
+            "n2": 5,
+            "kind": "upper_cap",
+            "sigma_peak_mpa": 4.74,
+            "tau_mpa": 0.01,
+            "sf_stress": 28.49,
+            "sf_buck": 44.73
+          },
+          {
+            "n1": 10,
+            "n2": 11,
+            "kind": "lower_cap",
+            "sigma_peak_mpa": 5.86,
+            "tau_mpa": 0.01,
+            "sf_stress": 30.69,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 5,
+            "n2": 6,
+            "kind": "upper_cap",
+            "sigma_peak_mpa": 5.14,
+            "tau_mpa": 0.03,
+            "sf_stress": 26.28,
+            "sf_buck": 48.63
+          },
+          {
+            "n1": 11,
+            "n2": 12,
+            "kind": "lower_cap",
+            "sigma_peak_mpa": 4.15,
+            "tau_mpa": 0.03,
+            "sf_stress": 43.32,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 1,
+            "n2": 7,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 4.99,
+            "tau_mpa": 0.14,
+            "sf_stress": 36.06,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 2,
+            "n2": 8,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 5.52,
+            "tau_mpa": 0.2,
+            "sf_stress": 30.82,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 3,
+            "n2": 9,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 2.17,
+            "tau_mpa": 0.06,
+            "sf_stress": 82.92,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 4,
+            "n2": 10,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 4.21,
+            "tau_mpa": 0.23,
+            "sf_stress": 42.72,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 5,
+            "n2": 11,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 5.48,
+            "tau_mpa": 0.45,
+            "sf_stress": 28.53,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 6,
+            "n2": 12,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 3.79,
+            "tau_mpa": 0.48,
+            "sf_stress": 35.65,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 7,
+            "n2": 2,
+            "kind": "diag_web",
+            "sigma_peak_mpa": 3.1,
+            "tau_mpa": 0.01,
+            "sf_stress": 43.55,
+            "sf_buck": 32.61
+          },
+          {
+            "n1": 2,
+            "n2": 9,
+            "kind": "diag_web",
+            "sigma_peak_mpa": 5.83,
+            "tau_mpa": 0.01,
+            "sf_stress": 30.87,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 9,
+            "n2": 4,
+            "kind": "diag_web",
+            "sigma_peak_mpa": 3.57,
+            "tau_mpa": 0.01,
+            "sf_stress": 50.39,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 4,
+            "n2": 11,
+            "kind": "diag_web",
+            "sigma_peak_mpa": 2.68,
+            "tau_mpa": 0.0,
+            "sf_stress": 50.37,
+            "sf_buck": 49.57
+          },
+          {
+            "n1": 11,
+            "n2": 6,
+            "kind": "diag_web",
+            "sigma_peak_mpa": 2.81,
+            "tau_mpa": 0.01,
+            "sf_stress": 64.06,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 6,
+            "n2": 13,
+            "kind": "te_batten",
+            "sigma_peak_mpa": 4.21,
+            "tau_mpa": 0.02,
+            "sf_stress": 32.1,
+            "sf_buck": 92.95
+          },
+          {
+            "n1": 12,
+            "n2": 13,
+            "kind": "te_batten",
+            "sigma_peak_mpa": 3.96,
+            "tau_mpa": 0.01,
+            "sf_stress": 45.5,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 13,
+            "n2": 14,
+            "kind": "te_batten",
+            "sigma_peak_mpa": 6.5,
+            "tau_mpa": 0.08,
+            "sf_stress": 20.78,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 14,
+            "n2": 15,
+            "kind": "te_batten",
+            "sigma_peak_mpa": 0.45,
+            "tau_mpa": 0.01,
+            "sf_stress": 99.0,
+            "sf_buck": 99.0
+          }
+        ],
+        "rib_idx": 4,
+        "eta": 0.52,
+        "chord_mm": 363.5,
+        "has_sec_spar_pin": true,
+        "k_sec_spar_n_m": 45000.0,
+        "upgraded_by_fem": true,
+        "dims_mm": {
+          "w_y": 2.4,
+          "h_cap": 3.2,
+          "h_web": 2.0,
+          "h_bat": 2.6
+        }
+      },
+      {
+        "material": "FibreSeek X-CCF",
+        "f_rib_n": 7.28,
+        "rib_mass_g": 8.61,
+        "max_sigma_mpa": 13.31,
+        "te_tip_deflect_mm": 1.62,
+        "sf_stress": 11.72,
+        "sf_buckling": 27.51,
+        "sf_collar_bearing": 99.0,
+        "min_sf": 11.72,
+        "governing_member": "collar_arm",
+        "elements": [
+          {
+            "n1": 0,
+            "n2": 1,
+            "kind": "collar_arm",
+            "sigma_peak_mpa": 11.11,
+            "tau_mpa": 0.45,
+            "sf_stress": 12.15,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 0,
+            "n2": 7,
+            "kind": "collar_arm",
+            "sigma_peak_mpa": 13.31,
+            "tau_mpa": 0.71,
+            "sf_stress": 11.72,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 1,
+            "n2": 2,
+            "kind": "upper_cap",
+            "sigma_peak_mpa": 3.78,
+            "tau_mpa": 0.04,
+            "sf_stress": 35.72,
+            "sf_buck": 83.6
+          },
+          {
+            "n1": 7,
+            "n2": 8,
+            "kind": "lower_cap",
+            "sigma_peak_mpa": 4.72,
+            "tau_mpa": 0.04,
+            "sf_stress": 38.15,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 2,
+            "n2": 3,
+            "kind": "upper_cap",
+            "sigma_peak_mpa": 7.63,
+            "tau_mpa": 0.04,
+            "sf_stress": 17.69,
+            "sf_buck": 27.71
+          },
+          {
+            "n1": 8,
+            "n2": 9,
+            "kind": "lower_cap",
+            "sigma_peak_mpa": 5.5,
+            "tau_mpa": 0.04,
+            "sf_stress": 32.73,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 3,
+            "n2": 4,
+            "kind": "upper_cap",
+            "sigma_peak_mpa": 7.22,
+            "tau_mpa": 0.02,
+            "sf_stress": 18.7,
+            "sf_buck": 27.51
+          },
+          {
+            "n1": 9,
+            "n2": 10,
+            "kind": "lower_cap",
+            "sigma_peak_mpa": 6.28,
+            "tau_mpa": 0.03,
+            "sf_stress": 28.66,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 4,
+            "n2": 5,
+            "kind": "upper_cap",
+            "sigma_peak_mpa": 4.24,
+            "tau_mpa": 0.01,
+            "sf_stress": 31.84,
+            "sf_buck": 47.79
+          },
+          {
+            "n1": 10,
+            "n2": 11,
+            "kind": "lower_cap",
+            "sigma_peak_mpa": 5.25,
+            "tau_mpa": 0.01,
+            "sf_stress": 34.26,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 5,
+            "n2": 6,
+            "kind": "upper_cap",
+            "sigma_peak_mpa": 4.58,
+            "tau_mpa": 0.03,
+            "sf_stress": 29.46,
+            "sf_buck": 51.71
+          },
+          {
+            "n1": 11,
+            "n2": 12,
+            "kind": "lower_cap",
+            "sigma_peak_mpa": 3.71,
+            "tau_mpa": 0.03,
+            "sf_stress": 48.54,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 1,
+            "n2": 7,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 4.4,
+            "tau_mpa": 0.12,
+            "sf_stress": 40.93,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 2,
+            "n2": 8,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 4.94,
+            "tau_mpa": 0.17,
+            "sf_stress": 34.43,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 3,
+            "n2": 9,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 1.95,
+            "tau_mpa": 0.06,
+            "sf_stress": 92.28,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 4,
+            "n2": 10,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 3.75,
+            "tau_mpa": 0.2,
+            "sf_stress": 48.01,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 5,
+            "n2": 11,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 4.82,
+            "tau_mpa": 0.38,
+            "sf_stress": 32.6,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 6,
+            "n2": 12,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 3.35,
+            "tau_mpa": 0.43,
+            "sf_stress": 40.33,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 7,
+            "n2": 2,
+            "kind": "diag_web",
+            "sigma_peak_mpa": 2.83,
+            "tau_mpa": 0.01,
+            "sf_stress": 47.65,
+            "sf_buck": 34.01
+          },
+          {
+            "n1": 2,
+            "n2": 9,
+            "kind": "diag_web",
+            "sigma_peak_mpa": 5.28,
+            "tau_mpa": 0.01,
+            "sf_stress": 34.08,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 9,
+            "n2": 4,
+            "kind": "diag_web",
+            "sigma_peak_mpa": 3.2,
+            "tau_mpa": 0.01,
+            "sf_stress": 56.23,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 4,
+            "n2": 11,
+            "kind": "diag_web",
+            "sigma_peak_mpa": 2.4,
+            "tau_mpa": 0.0,
+            "sf_stress": 56.24,
+            "sf_buck": 52.93
+          },
+          {
+            "n1": 11,
+            "n2": 6,
+            "kind": "diag_web",
+            "sigma_peak_mpa": 2.49,
+            "tau_mpa": 0.01,
+            "sf_stress": 72.39,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 6,
+            "n2": 13,
+            "kind": "te_batten",
+            "sigma_peak_mpa": 3.85,
+            "tau_mpa": 0.02,
+            "sf_stress": 35.04,
+            "sf_buck": 97.76
+          },
+          {
+            "n1": 12,
+            "n2": 13,
+            "kind": "te_batten",
+            "sigma_peak_mpa": 3.63,
+            "tau_mpa": 0.01,
+            "sf_stress": 49.63,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 13,
+            "n2": 14,
+            "kind": "te_batten",
+            "sigma_peak_mpa": 5.96,
+            "tau_mpa": 0.07,
+            "sf_stress": 22.66,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 14,
+            "n2": 15,
+            "kind": "te_batten",
+            "sigma_peak_mpa": 0.41,
+            "tau_mpa": 0.0,
+            "sf_stress": 99.0,
+            "sf_buck": 99.0
+          }
+        ],
+        "rib_idx": 5,
+        "eta": 0.64,
+        "chord_mm": 370.5,
+        "has_sec_spar_pin": true,
+        "k_sec_spar_n_m": 45000.0,
+        "upgraded_by_fem": true,
+        "dims_mm": {
+          "w_y": 2.4,
+          "h_cap": 3.2,
+          "h_web": 2.0,
+          "h_bat": 2.6
+        }
+      },
+      {
+        "material": "FibreSeek X-CCF",
+        "f_rib_n": 6.16,
+        "rib_mass_g": 11.29,
+        "max_sigma_mpa": 16.94,
+        "te_tip_deflect_mm": 1.11,
+        "sf_stress": 9.22,
+        "sf_buckling": 68.8,
+        "sf_collar_bearing": 99.0,
+        "min_sf": 9.22,
+        "governing_member": "collar_arm",
+        "elements": [
+          {
+            "n1": 0,
+            "n2": 1,
+            "kind": "collar_arm",
+            "sigma_peak_mpa": 14.11,
+            "tau_mpa": 0.68,
+            "sf_stress": 9.56,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 0,
+            "n2": 7,
+            "kind": "collar_arm",
+            "sigma_peak_mpa": 16.94,
+            "tau_mpa": 1.08,
+            "sf_stress": 9.22,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 1,
+            "n2": 2,
+            "kind": "upper_cap",
+            "sigma_peak_mpa": 3.9,
+            "tau_mpa": 0.04,
+            "sf_stress": 34.64,
+            "sf_buck": 91.8
+          },
+          {
+            "n1": 7,
+            "n2": 8,
+            "kind": "lower_cap",
+            "sigma_peak_mpa": 3.76,
+            "tau_mpa": 0.04,
+            "sf_stress": 47.88,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 2,
+            "n2": 3,
+            "kind": "upper_cap",
+            "sigma_peak_mpa": 4.49,
+            "tau_mpa": 0.02,
+            "sf_stress": 30.08,
+            "sf_buck": 68.9
+          },
+          {
+            "n1": 8,
+            "n2": 9,
+            "kind": "lower_cap",
+            "sigma_peak_mpa": 3.86,
+            "tau_mpa": 0.02,
+            "sf_stress": 46.69,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 3,
+            "n2": 4,
+            "kind": "upper_cap",
+            "sigma_peak_mpa": 4.45,
+            "tau_mpa": 0.02,
+            "sf_stress": 30.31,
+            "sf_buck": 68.8
+          },
+          {
+            "n1": 9,
+            "n2": 10,
+            "kind": "lower_cap",
+            "sigma_peak_mpa": 3.91,
+            "tau_mpa": 0.02,
+            "sf_stress": 46.09,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 4,
+            "n2": 5,
+            "kind": "upper_cap",
+            "sigma_peak_mpa": 2.65,
+            "tau_mpa": 0.01,
+            "sf_stress": 50.98,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 10,
+            "n2": 11,
+            "kind": "lower_cap",
+            "sigma_peak_mpa": 3.23,
+            "tau_mpa": 0.01,
+            "sf_stress": 55.77,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 5,
+            "n2": 6,
+            "kind": "upper_cap",
+            "sigma_peak_mpa": 2.84,
+            "tau_mpa": 0.03,
+            "sf_stress": 47.51,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 11,
+            "n2": 12,
+            "kind": "lower_cap",
+            "sigma_peak_mpa": 2.35,
+            "tau_mpa": 0.03,
+            "sf_stress": 76.75,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 1,
+            "n2": 7,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 5.06,
+            "tau_mpa": 0.15,
+            "sf_stress": 35.56,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 2,
+            "n2": 8,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 2.86,
+            "tau_mpa": 0.1,
+            "sf_stress": 63.0,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 3,
+            "n2": 9,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 0.83,
+            "tau_mpa": 0.01,
+            "sf_stress": 99.0,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 4,
+            "n2": 10,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 3.02,
+            "tau_mpa": 0.17,
+            "sf_stress": 58.89,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 5,
+            "n2": 11,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 4.23,
+            "tau_mpa": 0.37,
+            "sf_stress": 35.68,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 6,
+            "n2": 12,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 2.98,
+            "tau_mpa": 0.36,
+            "sf_stress": 45.34,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 7,
+            "n2": 2,
+            "kind": "diag_web",
+            "sigma_peak_mpa": 0.78,
+            "tau_mpa": 0.01,
+            "sf_stress": 99.0,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 2,
+            "n2": 9,
+            "kind": "diag_web",
+            "sigma_peak_mpa": 2.25,
+            "tau_mpa": 0.0,
+            "sf_stress": 79.95,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 9,
+            "n2": 4,
+            "kind": "diag_web",
+            "sigma_peak_mpa": 2.05,
+            "tau_mpa": 0.0,
+            "sf_stress": 87.92,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 4,
+            "n2": 11,
+            "kind": "diag_web",
+            "sigma_peak_mpa": 1.61,
+            "tau_mpa": 0.0,
+            "sf_stress": 83.83,
+            "sf_buck": 79.41
+          },
+          {
+            "n1": 11,
+            "n2": 6,
+            "kind": "diag_web",
+            "sigma_peak_mpa": 1.61,
+            "tau_mpa": 0.01,
+            "sf_stress": 99.0,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 6,
+            "n2": 13,
+            "kind": "te_batten",
+            "sigma_peak_mpa": 2.07,
+            "tau_mpa": 0.01,
+            "sf_stress": 65.12,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 12,
+            "n2": 13,
+            "kind": "te_batten",
+            "sigma_peak_mpa": 1.95,
+            "tau_mpa": 0.01,
+            "sf_stress": 92.29,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 13,
+            "n2": 14,
+            "kind": "te_batten",
+            "sigma_peak_mpa": 3.13,
+            "tau_mpa": 0.05,
+            "sf_stress": 43.17,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 14,
+            "n2": 15,
+            "kind": "te_batten",
+            "sigma_peak_mpa": 0.21,
+            "tau_mpa": 0.0,
+            "sf_stress": 99.0,
+            "sf_buck": 99.0
+          }
+        ],
+        "rib_idx": 6,
+        "eta": 0.76,
+        "chord_mm": 357.1,
+        "has_sec_spar_pin": true,
+        "k_sec_spar_n_m": 25000.0,
+        "upgraded_by_fem": true,
+        "dims_mm": {
+          "w_y": 2.8,
+          "h_cap": 3.9,
+          "h_web": 2.0,
+          "h_bat": 3.0
+        }
+      },
+      {
+        "material": "FibreSeek X-CCF",
+        "f_rib_n": 4.67,
+        "rib_mass_g": 9.59,
+        "max_sigma_mpa": 13.88,
+        "te_tip_deflect_mm": 0.66,
+        "sf_stress": 11.5,
+        "sf_buckling": 99.0,
+        "sf_collar_bearing": 99.0,
+        "min_sf": 11.5,
+        "governing_member": "collar_arm",
+        "elements": [
+          {
+            "n1": 0,
+            "n2": 1,
+            "kind": "collar_arm",
+            "sigma_peak_mpa": 11.74,
+            "tau_mpa": 0.66,
+            "sf_stress": 11.5,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 0,
+            "n2": 7,
+            "kind": "collar_arm",
+            "sigma_peak_mpa": 13.88,
+            "tau_mpa": 1.03,
+            "sf_stress": 11.51,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 1,
+            "n2": 2,
+            "kind": "upper_cap",
+            "sigma_peak_mpa": 3.05,
+            "tau_mpa": 0.03,
+            "sf_stress": 44.29,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 7,
+            "n2": 8,
+            "kind": "lower_cap",
+            "sigma_peak_mpa": 2.71,
+            "tau_mpa": 0.03,
+            "sf_stress": 66.46,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 2,
+            "n2": 3,
+            "kind": "upper_cap",
+            "sigma_peak_mpa": 3.4,
+            "tau_mpa": 0.02,
+            "sf_stress": 39.69,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 8,
+            "n2": 9,
+            "kind": "lower_cap",
+            "sigma_peak_mpa": 3.16,
+            "tau_mpa": 0.02,
+            "sf_stress": 56.96,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 3,
+            "n2": 4,
+            "kind": "upper_cap",
+            "sigma_peak_mpa": 3.44,
+            "tau_mpa": 0.02,
+            "sf_stress": 39.29,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 9,
+            "n2": 10,
+            "kind": "lower_cap",
+            "sigma_peak_mpa": 3.04,
+            "tau_mpa": 0.02,
+            "sf_stress": 59.13,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 4,
+            "n2": 5,
+            "kind": "upper_cap",
+            "sigma_peak_mpa": 2.13,
+            "tau_mpa": 0.01,
+            "sf_stress": 63.53,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 10,
+            "n2": 11,
+            "kind": "lower_cap",
+            "sigma_peak_mpa": 2.55,
+            "tau_mpa": 0.01,
+            "sf_stress": 70.54,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 5,
+            "n2": 6,
+            "kind": "upper_cap",
+            "sigma_peak_mpa": 2.26,
+            "tau_mpa": 0.03,
+            "sf_stress": 59.75,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 11,
+            "n2": 12,
+            "kind": "lower_cap",
+            "sigma_peak_mpa": 1.87,
+            "tau_mpa": 0.03,
+            "sf_stress": 96.22,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 1,
+            "n2": 7,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 4.1,
+            "tau_mpa": 0.14,
+            "sf_stress": 43.95,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 2,
+            "n2": 8,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 1.79,
+            "tau_mpa": 0.07,
+            "sf_stress": 99.0,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 3,
+            "n2": 9,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 0.7,
+            "tau_mpa": 0.01,
+            "sf_stress": 99.0,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 4,
+            "n2": 10,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 2.51,
+            "tau_mpa": 0.17,
+            "sf_stress": 68.68,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 5,
+            "n2": 11,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 3.66,
+            "tau_mpa": 0.38,
+            "sf_stress": 39.95,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 6,
+            "n2": 12,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 2.31,
+            "tau_mpa": 0.28,
+            "sf_stress": 58.48,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 7,
+            "n2": 2,
+            "kind": "diag_web",
+            "sigma_peak_mpa": 0.57,
+            "tau_mpa": 0.0,
+            "sf_stress": 99.0,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 2,
+            "n2": 9,
+            "kind": "diag_web",
+            "sigma_peak_mpa": 1.29,
+            "tau_mpa": 0.0,
+            "sf_stress": 99.0,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 9,
+            "n2": 4,
+            "kind": "diag_web",
+            "sigma_peak_mpa": 1.57,
+            "tau_mpa": 0.0,
+            "sf_stress": 99.0,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 4,
+            "n2": 11,
+            "kind": "diag_web",
+            "sigma_peak_mpa": 1.26,
+            "tau_mpa": 0.0,
+            "sf_stress": 99.0,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 11,
+            "n2": 6,
+            "kind": "diag_web",
+            "sigma_peak_mpa": 1.31,
+            "tau_mpa": 0.01,
+            "sf_stress": 99.0,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 6,
+            "n2": 13,
+            "kind": "te_batten",
+            "sigma_peak_mpa": 1.33,
+            "tau_mpa": 0.01,
+            "sf_stress": 99.0,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 12,
+            "n2": 13,
+            "kind": "te_batten",
+            "sigma_peak_mpa": 1.25,
+            "tau_mpa": 0.01,
+            "sf_stress": 99.0,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 13,
+            "n2": 14,
+            "kind": "te_batten",
+            "sigma_peak_mpa": 1.99,
+            "tau_mpa": 0.04,
+            "sf_stress": 67.86,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 14,
+            "n2": 15,
+            "kind": "te_batten",
+            "sigma_peak_mpa": 0.14,
+            "tau_mpa": 0.0,
+            "sf_stress": 99.0,
+            "sf_buck": 99.0
+          }
+        ],
+        "rib_idx": 7,
+        "eta": 0.87,
+        "chord_mm": 299.3,
+        "has_sec_spar_pin": true,
+        "k_sec_spar_n_m": 25000.0,
+        "upgraded_by_fem": true,
+        "dims_mm": {
+          "w_y": 2.8,
+          "h_cap": 3.9,
+          "h_web": 2.0,
+          "h_bat": 3.0
+        }
+      },
+      {
+        "material": "FibreSeek X-CCF",
+        "f_rib_n": 2.65,
+        "rib_mass_g": 6.82,
+        "max_sigma_mpa": 10.0,
+        "te_tip_deflect_mm": 0.16,
+        "sf_stress": 15.1,
+        "sf_buckling": 99.0,
+        "sf_collar_bearing": 99.0,
+        "min_sf": 15.1,
+        "governing_member": "collar_arm",
+        "elements": [
+          {
+            "n1": 0,
+            "n2": 1,
+            "kind": "collar_arm",
+            "sigma_peak_mpa": 8.52,
+            "tau_mpa": 0.65,
+            "sf_stress": 15.84,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 0,
+            "n2": 7,
+            "kind": "collar_arm",
+            "sigma_peak_mpa": 10.0,
+            "tau_mpa": 1.05,
+            "sf_stress": 15.1,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 1,
+            "n2": 2,
+            "kind": "upper_cap",
+            "sigma_peak_mpa": 2.05,
+            "tau_mpa": 0.03,
+            "sf_stress": 65.74,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 7,
+            "n2": 8,
+            "kind": "lower_cap",
+            "sigma_peak_mpa": 1.33,
+            "tau_mpa": 0.02,
+            "sf_stress": 99.0,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 2,
+            "n2": 3,
+            "kind": "upper_cap",
+            "sigma_peak_mpa": 1.26,
+            "tau_mpa": 0.01,
+            "sf_stress": 99.0,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 8,
+            "n2": 9,
+            "kind": "lower_cap",
+            "sigma_peak_mpa": 1.38,
+            "tau_mpa": 0.0,
+            "sf_stress": 99.0,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 3,
+            "n2": 4,
+            "kind": "upper_cap",
+            "sigma_peak_mpa": 1.05,
+            "tau_mpa": 0.0,
+            "sf_stress": 99.0,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 9,
+            "n2": 10,
+            "kind": "lower_cap",
+            "sigma_peak_mpa": 0.93,
+            "tau_mpa": 0.0,
+            "sf_stress": 99.0,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 4,
+            "n2": 5,
+            "kind": "upper_cap",
+            "sigma_peak_mpa": 0.78,
+            "tau_mpa": 0.01,
+            "sf_stress": 99.0,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 10,
+            "n2": 11,
+            "kind": "lower_cap",
+            "sigma_peak_mpa": 0.91,
+            "tau_mpa": 0.01,
+            "sf_stress": 99.0,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 5,
+            "n2": 6,
+            "kind": "upper_cap",
+            "sigma_peak_mpa": 0.78,
+            "tau_mpa": 0.01,
+            "sf_stress": 99.0,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 11,
+            "n2": 12,
+            "kind": "lower_cap",
+            "sigma_peak_mpa": 0.64,
+            "tau_mpa": 0.02,
+            "sf_stress": 99.0,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 1,
+            "n2": 7,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 2.51,
+            "tau_mpa": 0.09,
+            "sf_stress": 71.72,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 2,
+            "n2": 8,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 0.58,
+            "tau_mpa": 0.02,
+            "sf_stress": 99.0,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 3,
+            "n2": 9,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 0.8,
+            "tau_mpa": 0.03,
+            "sf_stress": 99.0,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 4,
+            "n2": 10,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 0.72,
+            "tau_mpa": 0.05,
+            "sf_stress": 99.0,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 5,
+            "n2": 11,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 1.18,
+            "tau_mpa": 0.12,
+            "sf_stress": 99.0,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 6,
+            "n2": 12,
+            "kind": "vertical_web",
+            "sigma_peak_mpa": 0.71,
+            "tau_mpa": 0.09,
+            "sf_stress": 99.0,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 7,
+            "n2": 2,
+            "kind": "diag_web",
+            "sigma_peak_mpa": 1.09,
+            "tau_mpa": 0.0,
+            "sf_stress": 99.0,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 2,
+            "n2": 9,
+            "kind": "diag_web",
+            "sigma_peak_mpa": 0.6,
+            "tau_mpa": 0.0,
+            "sf_stress": 99.0,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 9,
+            "n2": 4,
+            "kind": "diag_web",
+            "sigma_peak_mpa": 0.56,
+            "tau_mpa": 0.0,
+            "sf_stress": 99.0,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 4,
+            "n2": 11,
+            "kind": "diag_web",
+            "sigma_peak_mpa": 0.46,
+            "tau_mpa": 0.0,
+            "sf_stress": 99.0,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 11,
+            "n2": 6,
+            "kind": "diag_web",
+            "sigma_peak_mpa": 0.48,
+            "tau_mpa": 0.0,
+            "sf_stress": 99.0,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 6,
+            "n2": 13,
+            "kind": "te_batten",
+            "sigma_peak_mpa": 0.49,
+            "tau_mpa": 0.01,
+            "sf_stress": 99.0,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 12,
+            "n2": 13,
+            "kind": "te_batten",
+            "sigma_peak_mpa": 0.46,
+            "tau_mpa": 0.0,
+            "sf_stress": 99.0,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 13,
+            "n2": 14,
+            "kind": "te_batten",
+            "sigma_peak_mpa": 0.73,
+            "tau_mpa": 0.02,
+            "sf_stress": 99.0,
+            "sf_buck": 99.0
+          },
+          {
+            "n1": 14,
+            "n2": 15,
+            "kind": "te_batten",
+            "sigma_peak_mpa": 0.05,
+            "tau_mpa": 0.0,
+            "sf_stress": 99.0,
+            "sf_buck": 99.0
+          }
+        ],
+        "rib_idx": 8,
+        "eta": 0.96,
+        "chord_mm": 192.6,
+        "has_sec_spar_pin": false,
+        "k_sec_spar_n_m": 0.0,
+        "upgraded_by_fem": true,
+        "dims_mm": {
+          "w_y": 2.8,
+          "h_cap": 4.0,
+          "h_web": 2.0,
+          "h_bat": 3.0
+        }
+      }
+    ]
+  },
+  "vtail_3d_vlm_comparison": {
+    "v3_huge_short_boom": {
+      "vt_arm_m": 0.8116,
+      "vt_span_m": 0.867,
+      "vt_chord_m": 0.2625,
+      "vt_dihedral_deg": 34.81,
+      "vt_inc_deg": -0.875,
+      "s_proj_m2": 0.2276,
+      "s_wet_blades_m2": 0.2772,
+      "V_H": 0.675,
+      "CL_alpha_per_rad": 5.613,
+      "Cm_alpha_per_rad": -1.583,
+      "static_margin_pct": 28.2,
+      "Cm_q_per_rad": -11.49,
+      "Cn_beta_per_rad": 0.0147,
+      "Cl_beta_per_rad": -0.0364,
+      "Cm_delta_elev_per_rad": 2.039,
+      "Cn_delta_rud_per_rad": 0.1196,
+      "vt_downwash_6deg_deg": 4.64
+    },
+    "v4_compact_long_boom": {
+      "vt_arm_m": 1.08,
+      "vt_span_m": 0.66,
+      "vt_chord_m": 0.2,
+      "vt_dihedral_deg": 40.0,
+      "vt_inc_deg": -1.2,
+      "s_proj_m2": 0.132,
+      "s_wet_blades_m2": 0.1723,
+      "V_H": 0.521,
+      "CL_alpha_per_rad": 5.302,
+      "Cm_alpha_per_rad": -1.369,
+      "static_margin_pct": 25.8,
+      "Cm_q_per_rad": -11.86,
+      "Cn_beta_per_rad": 0.0301,
+      "Cl_beta_per_rad": -0.0219,
+      "Cm_delta_elev_per_rad": 1.636,
+      "Cn_delta_rud_per_rad": 0.1149,
+      "vt_downwash_6deg_deg": 4.17
+    }
+  },
+  "vtail_area_reduction_pct": 42.0,
+  "cloud_owl_mac_m": 0.3518,
+  "dashboard_png": "/home/exuber/CODE/CORE/pythonProject1/AUTORESEARCH/FLUXV_RUNS/v5m-fa8eaca/artifacts/experiment/20261130_v4_cloudowl_tailfirst/m5_v4_rib_fem_and_vtail_dashboard.png"
+}

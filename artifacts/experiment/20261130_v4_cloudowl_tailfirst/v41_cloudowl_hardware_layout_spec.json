@@ -1,0 +1,492 @@
+{
+  "aircraft_name": "FLUXVortex V4.1 Cloud-Owl 36-DOF Autonomous Bipedal Ornithopter",
+  "coordinate_frame": {
+    "origin": "Torso reference origin (wing-shoulder plane; wing root LE at x=+30 mm, LUMOS flapping hinge at x=+32 mm, y=±35 mm, z=+2 mm)",
+    "axes": "+X forward (nose), +Y port/left wing, +Z upward (dorsal)",
+    "units": "mm for positions & dimensions, g / kg for mass, deg for angles"
+  },
+  "overall_geometry_and_cg": {
+    "total_mass_kg": 3.9539,
+    "standing_torso_z_m": 0.4907,
+    "cg_standing_torso_mm": [
+      -54.5,
+      -0.0,
+      -8.7
+    ],
+    "cg_cruise_tucked_torso_mm": [
+      -58.9,
+      0.0,
+      -34.0
+    ],
+    "cg_deploy_shift_mm": [
+      4.4,
+      -0.0,
+      25.3
+    ],
+    "mac_mm": 351.8,
+    "c_root_mm": 366.7,
+    "c_tip_mm": 119.9,
+    "aspect_ratio": 6.577,
+    "wing_loading_kg_m2": 5.08,
+    "wing_loading_n_m2": 49.84,
+    "overall_length_mm": 1495.0,
+    "overall_wingspan_mm": 2332.0,
+    "active_wingspan_mm": 2262.0
+  },
+  "design_params_v41": {
+    "span_m": 2.262,
+    "area_m2": 0.778,
+    "camber_scale": 0.92,
+    "spar_in_mm": "Ø22×20 (t=1.0)",
+    "spar_out_mm": "Ø12×10 (t=1.0)",
+    "step_eta": 0.384,
+    "sec_spar_in_mm": "Ø8×6 (η≤0.66)",
+    "sec_spar_out_mm": "Ø6×4.5 (0.66<η≤0.90)",
+    "vt_arm_m": 1.08,
+    "vt_span_proj_m": 0.66,
+    "vt_chord_mean_m": 0.2,
+    "vt_dihedral_deg": 40.0,
+    "vt_inc_deg": -1.2,
+    "ruddervator_chord_frac": 0.38,
+    "l_femur_m": 0.2172,
+    "l_tibia_m": 0.2527,
+    "x_hip_m": -0.071,
+    "y_hip_half_m": 0.0783,
+    "z_hip_m": -0.0834,
+    "x_tailskid_m": -0.78,
+    "z_tailskid_pad_m": -0.095,
+    "k_wing_cord_nm_rad": 0.55,
+    "k_knee_spring_nm_rad": 3.6,
+    "q_knee_eq_deg": -15.0
+  },
+  "aerodynamic_and_flight_metrics": {
+    "vlm_3d_static_margin_pct": 25.8,
+    "vlm_3d_V_H": 0.521,
+    "vlm_3d_CL_alpha_per_rad": 5.302,
+    "vlm_3d_Cm_alpha_per_rad": -1.369,
+    "vlm_3d_Cm_q_per_rad": -11.86,
+    "vlm_3d_Cn_beta_per_rad": 0.0301,
+    "vlm_3d_Cl_beta_per_rad": -0.0219,
+    "vlm_3d_Cm_de_per_rad": 1.636,
+    "vlm_3d_Cn_dr_per_rad": 0.1149,
+    "ten_scenario_strict_pass": "8/10",
+    "ten_scenario_wingtip_strikes": 0,
+    "nominal_min_gimbal_z_m": 0.163,
+    "nominal_rest_pitch_deg": 14.8,
+    "nominal_fsi_bend_twist_billow_deg": [
+      15.4,
+      14.1,
+      24.1
+    ],
+    "online_500hz_nominal_min_rib_sf": 2.759,
+    "online_500hz_worst10_min_rib_sf": 2.733,
+    "online_500hz_worst10_fatigue_hours": 6864000.0
+  },
+  "equipment_layout": [
+    {
+      "id": "EQ-01",
+      "subsystem": "Payload / Sensing",
+      "name": "3-Axis Stabilized Nose Gimbal & EO/IR Camera",
+      "qty": 1,
+      "mass_total_g": 177.0,
+      "pos_mm": [
+        245.0,
+        0.0,
+        -50.0
+      ],
+      "dims_mm": "Ø64 sphere + Ø30×18 lens (bottom z=-82 mm)",
+      "mount_and_notes": "Forward nose bulkhead; guarded by tail-first landing (+163 mm min clearance, 0 strikes)"
+    },
+    {
+      "id": "EQ-02",
+      "subsystem": "Propulsion (Wing)",
+      "name": "LUMOS-P-60-30 Direct-Drive Flapping Actuators (L/R)",
+      "qty": 2,
+      "mass_total_g": 1140.0,
+      "pos_mm": [
+        12.0,
+        "±35.0",
+        10.0
+      ],
+      "dims_mm": "Ø64 × 58 mm each (570 g bare / 600 g w/ CNC hub)",
+      "mount_and_notes": "48 V bus, 30:1 planetary, 22.8 Nm rated / 60 Nm ctrl limit / 102 Nm peak, 160 rpm max; root hinge @ (32, ±35, 2) mm"
+    },
+    {
+      "id": "EQ-03",
+      "subsystem": "Energy / Power",
+      "name": "48 V High-Discharge Flight Battery Pack (222 Wh, Sliding Rail)",
+      "qty": 1,
+      "mass_total_g": 500.0,
+      "pos_mm": [
+        -46.9,
+        0.0,
+        -12.0
+      ],
+      "dims_mm": "140 × 64 × 48 mm envelope (adjustable ±25 mm on CG rail)",
+      "mount_and_notes": "Centred inside dorsal/mid fairing bay for fine static-margin tuning (SM=25.8%)"
+    },
+    {
+      "id": "EQ-04",
+      "subsystem": "Avionics",
+      "name": "Autopilot Flight Controller + IMU + Dual-CAN-FD PDB",
+      "qty": 1,
+      "mass_total_g": 100.0,
+      "pos_mm": [
+        -75.0,
+        0.0,
+        26.0
+      ],
+      "dims_mm": "72 × 46 × 22 mm vibration-isolated deck",
+      "mount_and_notes": "Mounted dorsal of battery bay near CG; runs 100 Hz PPO + 500 Hz MIT impedance / rib-FEM monitor"
+    },
+    {
+      "id": "EQ-05",
+      "subsystem": "Comms",
+      "name": "3-in-1 Digital Telemetry / VTX / RC Data Link",
+      "qty": 1,
+      "mass_total_g": 132.0,
+      "pos_mm": [
+        -140.0,
+        0.0,
+        20.0
+      ],
+      "dims_mm": "78 × 48 × 18 mm",
+      "mount_and_notes": "Aft avionics bay behind FC; twin dipole antennas exiting dorsal fairing"
+    },
+    {
+      "id": "EQ-06",
+      "subsystem": "Actuators (Leg)",
+      "name": "Unitree YS-342026-J288 Hip-Roll Servos + 5:1 Ext. Gear (L/R)",
+      "qty": 2,
+      "mass_total_g": 136.0,
+      "pos_mm": [
+        -71.0,
+        "±78.3",
+        -83.4
+      ],
+      "dims_mm": "20 × 34 × 26 mm servo + Ø30×32 mm housing (68 g ea w/ 5:1)",
+      "mount_and_notes": "25.2 V, 6.75 Nm peak (η=0.90), range ±32°; handles stance roll & crosswind lateral balance (2.8% gnd sat)"
+    },
+    {
+      "id": "EQ-07",
+      "subsystem": "Actuators (Leg)",
+      "name": "LM-N-3806-25 Hip-Pitch Cycloidal/Planetary Motors (L/R)",
+      "qty": 2,
+      "mass_total_g": 386.0,
+      "pos_mm": [
+        -71.0,
+        "±78.3",
+        -83.4
+      ],
+      "dims_mm": "Ø42 × 46.4 mm each (193 g ea)",
+      "mount_and_notes": "48 V CAN FD, 25:1, 2.7 Nm rated / 9.0 Nm peak, 239.7 rpm no-load; range -85°..+112° (6.5% gnd sat, 3.56 Nm RMS)"
+    },
+    {
+      "id": "EQ-08",
+      "subsystem": "Actuators (Leg)",
+      "name": "LM-N-3806-25 Proximal Knee-Pitch Motors + Belt/Link Drive (L/R)",
+      "qty": 2,
+      "mass_total_g": 386.0,
+      "pos_mm": [
+        -107.0,
+        "±78.3",
+        -93.4
+      ],
+      "dims_mm": "Ø42 × 46.4 mm each (193 g ea, co-located in hip cluster)",
+      "mount_and_notes": "Proximal mass concentration (89% leg mass at hip); range -138°..-3°; aided by 3.6 Nm/rad knee unloading tendon (12.1% sat)"
+    },
+    {
+      "id": "EQ-09",
+      "subsystem": "Legs / Landing",
+      "name": "Reverse-Knee Point-Foot Legs + Unidirectional Knee Tendons (L/R)",
+      "qty": 2,
+      "mass_total_g": 135.5,
+      "pos_mm": [
+        -71.0,
+        "±78.3",
+        "-83.4 → -553.3"
+      ],
+      "dims_mm": "Femur Ø14×12×217.2 mm; Tibia Ø12×10×252.7 mm; Rubber sphere foot Ø44 mm",
+      "mount_and_notes": "14 g/pair parallel knee tendon (k=3.6 Nm/rad, q_eq=-15°, 100% slack in aft cruise); 100% horizontal-aft cruise tuck"
+    },
+    {
+      "id": "EQ-10",
+      "subsystem": "Elastic Unloading",
+      "name": "Ventral Wing Elastic Unloading Cords (L/R)",
+      "qty": 2,
+      "mass_total_g": 43.0,
+      "pos_mm": [
+        "+10→+32",
+        "±20→±235",
+        "-68→-8"
+      ],
+      "dims_mm": "3× Ø6×3 mm natural latex tubes / wing (k_wing=0.55 Nm/rad, φ_eq=-12°)",
+      "mount_and_notes": "Spans belly anchors (10, ±20, -68) mm to wing horn sites (32, ±235, -8) mm; shaves downstroke LUMOS torque"
+    },
+    {
+      "id": "EQ-11",
+      "subsystem": "Fuselage / Boom",
+      "name": "Streamlined PLA-Aero Fairing + Central Stepped Carbon Spine Boom",
+      "qty": 1,
+      "mass_total_g": 266.0,
+      "pos_mm": [
+        "+305 → -1190",
+        0.0,
+        "-84 → +60"
+      ],
+      "dims_mm": "Fairing 695×160×144 mm; Fwd tube Ø22×20 (x=+160..-450, z=-46); Aft upswept Ø21×19 (x=-450..-1190, z=-46..+54)",
+      "mount_and_notes": "Includes 68 g CNC motor/hip saddle, 62 g fairing, ~136 g lengthened 1,354 mm upswept spine boom (+86 mm aft clearance)"
+    },
+    {
+      "id": "EQ-12",
+      "subsystem": "Landing Protection",
+      "name": "Compliant Carbon/Silicone Tail Skid + Ventral Belly Keel Skid",
+      "qty": 1,
+      "mass_total_g": 34.0,
+      "pos_mm": [
+        -780.0,
+        0.0,
+        -95.0
+      ],
+      "dims_mm": "Tail skid Ø36 mm silicone pad (bottom z=-113 mm) on twin Ø11/9 mm carbon V-struts; Belly skid 280×164×24 mm @ (-80,0,-100) mm",
+      "mount_and_notes": "Tail skid hits FIRST during +22°..+28° flare -> stable +14.8° 3-point taildragger stance protecting nose gimbal"
+    },
+    {
+      "id": "EQ-13",
+      "subsystem": "Empennage (V-Tail)",
+      "name": "Flush Compact Articulated V-Tail + 2× Digital Ruddervator Servos",
+      "qty": 1,
+      "mass_total_g": 68.0,
+      "pos_mm": [
+        -1050.0,
+        0.0,
+        64.0
+      ],
+      "dims_mm": "Arm L_vt=1,080 mm; Proj span 660 mm (blade 430.8 mm ea @ Γ=40°); c_root=236 / c_tip=164 mm; 38%c hinged ruddervators (±38°); 2× 32×16×22 mm servos @ (-1070, ±17, 48) mm",
+      "mount_and_notes": "Seated FLUSH on boom collar (x=-980..-1190, 0 mm gap); -42.0% area vs V3; SM=25.8%, Cn_β=+0.0301/rad, Cm_δe=+1.636/rad"
+    },
+    {
+      "id": "EQ-14",
+      "subsystem": "Wing Structure",
+      "name": "Cloud-Owl Fig. 7 Flexible Twin-Spar Wing + 18 Hollowed X-CCF Ribs",
+      "qty": 2,
+      "mass_total_g": 428.4,
+      "pos_mm": [
+        32.0,
+        "±35 → ±1166",
+        2.0
+      ],
+      "dims_mm": "Active span b=2,262 mm (tip-to-tip 2,332 mm), S=0.778 m², MAC=351.8 mm; LE spar Ø22×20 (η≤0.384) → Ø12×10 mm; 2nd spar Ø8×6 (η≤0.66) → Ø6×4.5 mm (η≤0.90); 18 X-CCF ribs (173.0 g); 1.2 mm Icarex E378 skin (92% camber)",
+      "mount_and_notes": "500 Hz Online FEM verified across 10 scenarios: Min SF(t)=2.76 Nom / 2.73 Worst-of-10 (ALL 18 PASS), fatigue life ≥6.86×10⁶ h"
+    }
+  ],
+  "hollowed_rib_schedule_per_wing": [
+    {
+      "rib_idx": 0,
+      "eta": 0.04,
+      "y_from_centerline_mm": 80.2,
+      "chord_mm": 366.7,
+      "le_spar_od_mm": 22.0,
+      "sec_spar_od_mm": 8.0,
+      "material": "FibreSeek X-CCF",
+      "dims_mm": {
+        "w_y": 2.8,
+        "h_cap": 3.2,
+        "h_web": 2.0,
+        "h_bat": 2.6
+      },
+      "mass_each_g": 10.61,
+      "static_3p375g_sf": 8.83,
+      "online_500hz_worst10_sf": 15.76,
+      "online_500hz_peak_sigma_mpa": 9.4,
+      "online_500hz_peak_fa_n": 5.7,
+      "online_500hz_peak_fi_n": 1.6,
+      "online_500hz_peak_an_g": 14.4,
+      "miner_fatigue_hours": 10000000.0
+    },
+    {
+      "rib_idx": 1,
+      "eta": 0.16,
+      "y_from_centerline_mm": 216.0,
+      "chord_mm": 367.0,
+      "le_spar_od_mm": 22.0,
+      "sec_spar_od_mm": 8.0,
+      "material": "FibreSeek X-CCF",
+      "dims_mm": {
+        "w_y": 2.8,
+        "h_cap": 3.2,
+        "h_web": 2.0,
+        "h_bat": 2.6
+      },
+      "mass_each_g": 10.62,
+      "static_3p375g_sf": 8.95,
+      "online_500hz_worst10_sf": 13.01,
+      "online_500hz_peak_sigma_mpa": 11.4,
+      "online_500hz_peak_fa_n": 6.9,
+      "online_500hz_peak_fi_n": 4.8,
+      "online_500hz_peak_an_g": 42.3,
+      "miner_fatigue_hours": 10000000.0
+    },
+    {
+      "rib_idx": 2,
+      "eta": 0.28,
+      "y_from_centerline_mm": 351.7,
+      "chord_mm": 367.0,
+      "le_spar_od_mm": 22.0,
+      "sec_spar_od_mm": 8.0,
+      "material": "FibreSeek X-CCF",
+      "dims_mm": {
+        "w_y": 2.8,
+        "h_cap": 3.2,
+        "h_web": 2.0,
+        "h_bat": 2.6
+      },
+      "mass_each_g": 10.62,
+      "static_3p375g_sf": 9.2,
+      "online_500hz_worst10_sf": 8.48,
+      "online_500hz_peak_sigma_mpa": 17.4,
+      "online_500hz_peak_fa_n": 10.3,
+      "online_500hz_peak_fi_n": 6.6,
+      "online_500hz_peak_an_g": 58.4,
+      "miner_fatigue_hours": 10000000.0
+    },
+    {
+      "rib_idx": 3,
+      "eta": 0.4,
+      "y_from_centerline_mm": 487.4,
+      "chord_mm": 365.1,
+      "le_spar_od_mm": 12.0,
+      "sec_spar_od_mm": 8.0,
+      "material": "FibreSeek X-CCF",
+      "dims_mm": {
+        "w_y": 2.8,
+        "h_cap": 3.2,
+        "h_web": 2.0,
+        "h_bat": 2.6
+      },
+      "mass_each_g": 9.91,
+      "static_3p375g_sf": 9.92,
+      "online_500hz_worst10_sf": 8.23,
+      "online_500hz_peak_sigma_mpa": 18.9,
+      "online_500hz_peak_fa_n": 10.9,
+      "online_500hz_peak_fi_n": 6.7,
+      "online_500hz_peak_an_g": 60.6,
+      "miner_fatigue_hours": 10000000.0
+    },
+    {
+      "rib_idx": 4,
+      "eta": 0.52,
+      "y_from_centerline_mm": 623.1,
+      "chord_mm": 363.5,
+      "le_spar_od_mm": 12.0,
+      "sec_spar_od_mm": 8.0,
+      "material": "FibreSeek X-CCF",
+      "dims_mm": {
+        "w_y": 2.4,
+        "h_cap": 3.2,
+        "h_web": 2.0,
+        "h_bat": 2.6
+      },
+      "mass_each_g": 8.45,
+      "static_3p375g_sf": 10.31,
+      "online_500hz_worst10_sf": 6.18,
+      "online_500hz_peak_sigma_mpa": 25.2,
+      "online_500hz_peak_fa_n": 13.9,
+      "online_500hz_peak_fi_n": 5.4,
+      "online_500hz_peak_an_g": 55.8,
+      "miner_fatigue_hours": 10000000.0
+    },
+    {
+      "rib_idx": 5,
+      "eta": 0.64,
+      "y_from_centerline_mm": 758.8,
+      "chord_mm": 370.5,
+      "le_spar_od_mm": 12.0,
+      "sec_spar_od_mm": 8.0,
+      "material": "FibreSeek X-CCF",
+      "dims_mm": {
+        "w_y": 2.4,
+        "h_cap": 3.2,
+        "h_web": 2.0,
+        "h_bat": 2.6
+      },
+      "mass_each_g": 8.61,
+      "static_3p375g_sf": 11.72,
+      "online_500hz_worst10_sf": 5.56,
+      "online_500hz_peak_sigma_mpa": 28.0,
+      "online_500hz_peak_fa_n": 15.7,
+      "online_500hz_peak_fi_n": 4.9,
+      "online_500hz_peak_an_g": 49.6,
+      "miner_fatigue_hours": 10000000.0
+    },
+    {
+      "rib_idx": 6,
+      "eta": 0.76,
+      "y_from_centerline_mm": 894.6,
+      "chord_mm": 357.1,
+      "le_spar_od_mm": 12.0,
+      "sec_spar_od_mm": 6.0,
+      "material": "FibreSeek X-CCF",
+      "dims_mm": {
+        "w_y": 2.8,
+        "h_cap": 3.9,
+        "h_web": 2.0,
+        "h_bat": 3.0
+      },
+      "mass_each_g": 11.29,
+      "static_3p375g_sf": 9.22,
+      "online_500hz_worst10_sf": 2.88,
+      "online_500hz_peak_sigma_mpa": 54.3,
+      "online_500hz_peak_fa_n": 20.2,
+      "online_500hz_peak_fi_n": 5.5,
+      "online_500hz_peak_an_g": 45.3,
+      "miner_fatigue_hours": 10000000.0
+    },
+    {
+      "rib_idx": 7,
+      "eta": 0.87,
+      "y_from_centerline_mm": 1019.0,
+      "chord_mm": 299.3,
+      "le_spar_od_mm": 12.0,
+      "sec_spar_od_mm": 6.0,
+      "material": "FibreSeek X-CCF",
+      "dims_mm": {
+        "w_y": 2.8,
+        "h_cap": 3.9,
+        "h_web": 2.0,
+        "h_bat": 3.0
+      },
+      "mass_each_g": 9.59,
+      "static_3p375g_sf": 11.5,
+      "online_500hz_worst10_sf": 2.73,
+      "online_500hz_peak_sigma_mpa": 58.4,
+      "online_500hz_peak_fa_n": 20.1,
+      "online_500hz_peak_fi_n": 4.8,
+      "online_500hz_peak_an_g": 48.1,
+      "miner_fatigue_hours": 6864000.0
+    },
+    {
+      "rib_idx": 8,
+      "eta": 0.96,
+      "y_from_centerline_mm": 1120.8,
+      "chord_mm": 192.6,
+      "le_spar_od_mm": 12.0,
+      "sec_spar_od_mm": 0.0,
+      "material": "FibreSeek X-CCF",
+      "dims_mm": {
+        "w_y": 2.8,
+        "h_cap": 4.0,
+        "h_web": 2.0,
+        "h_bat": 3.0
+      },
+      "mass_each_g": 6.82,
+      "static_3p375g_sf": 15.1,
+      "online_500hz_worst10_sf": 3.78,
+      "online_500hz_peak_sigma_mpa": 39.9,
+      "online_500hz_peak_fa_n": 10.9,
+      "online_500hz_peak_fi_n": 3.6,
+      "online_500hz_peak_an_g": 54.2,
+      "miner_fatigue_hours": 10000000.0
+    }
+  ]
+}

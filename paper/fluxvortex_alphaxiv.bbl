@@ -1,4 +1,4 @@
-\begin{thebibliography}{21}
+\begin{thebibliography}{25}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -82,6 +82,11 @@ Pisit Rojratsirikul, Mustafa~S. Genc, Zhijin Wang, and Ismet Gursul.
 \newblock \emph{Journal of Fluids and Structures}, 27\penalty0 (8):\penalty0 1296--1309, 2011.
 \newblock \doi{10.1016/j.jfluidstructs.2011.06.007}.
 
+\bibitem[Macklin(2022)]{macklin2022warp}
+Miles Macklin.
+\newblock {Warp}: A high-performance {Python} framework for {GPU} simulation and graphics.
+\newblock \url{https://github.com/NVIDIA/warp}, 2022.
+
 \bibitem[Katz and Plotkin(2001)]{katz2001lowspeed}
 Joseph Katz and Allen Plotkin.
 \newblock \emph{Low-Speed Aerodynamics}.
@@ -124,5 +129,23 @@ Vivek Kumar, S.~S. Padhee, and R.~Samanta.
 G.~Mart{\'i}nez-Carmena, X.~He, K.~Mulleners, and K.~Ramesh.
 \newblock Modulation of the leading-edge vortex shedding rate in discrete-vortex methods.
 \newblock In \emph{AIAA SCITECH Forum}, 2023.
+
+\bibitem[Earls(2000)]{earls2000kinematics}
+Kathleen~D. Earls.
+\newblock Kinematics and mechanics of ground take-off in the starling \textit{Sturnus vulgaris} and the quail \textit{Coturnix coturnix}.
+\newblock \emph{Journal of Experimental Biology}, 203\penalty0 (4):\penalty0 725--739, 2000.
+\newblock \doi{10.1242/jeb.203.4.725}.
+
+\bibitem[Tsai and Wu(1971)]{tsai1971strength}
+Stephen~W. Tsai and Edward~M. Wu.
+\newblock A general theory of strength for anisotropic materials.
+\newblock \emph{Journal of Composite Materials}, 5\penalty0 (1):\penalty0 58--80, 1971.
+\newblock \doi{10.1177/002199837100500106}.
+
+\bibitem[Brazier(1927)]{brazier1927flexure}
+Leslie~G. Brazier.
+\newblock On the flexure of thin cylindrical shells and other ``thin'' sections.
+\newblock \emph{Proceedings of the Royal Society of London. Series A}, 116\penalty0 (773):\penalty0 104--114, 1927.
+\newblock \doi{10.1098/rspa.1927.0125}.
 
 \end{thebibliography}

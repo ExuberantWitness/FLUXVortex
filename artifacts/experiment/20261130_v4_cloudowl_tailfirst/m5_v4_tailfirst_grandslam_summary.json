@@ -1,0 +1,878 @@
+{
+  "experiment": "V4 Cloud-Owl 36-DOF + Tail-First Protective Landing Grand Slam",
+  "design_params": {
+    "span_m": 2.262,
+    "area_m2": 0.778,
+    "camber_scale": 0.92,
+    "spar_in_od_mm": 22.0,
+    "spar_in_t_mm": 1.0,
+    "spar_out_od_mm": 12.0,
+    "spar_out_t_mm": 1.0,
+    "step_eta": 0.384,
+    "sec_spar_eta_end": 0.66,
+    "vt_span_m": 0.66,
+    "vt_chord_m": 0.2,
+    "vt_dihedral_deg": 40.0,
+    "vt_arm_m": 1.08,
+    "vt_inc_deg": -1.2,
+    "l_femur_m": 0.2172,
+    "l_tibia_m": 0.2527,
+    "x_hip_m": -0.071,
+    "y_hip_half_m": 0.0783,
+    "z_hip_m": -0.0834,
+    "n_roll": 5.0,
+    "k_wing_cord_nm_rad": 0.55,
+    "k_knee_spring_nm_rad": 3.6,
+    "q_knee_eq_deg": -15.0,
+    "k_hip_spring_nm_rad": 0.0,
+    "q_hip_eq_deg": 68.0,
+    "x_tailskid_m": -0.78,
+    "z_tailskid_pad_m": -0.095,
+    "total_mass_kg": 3.954,
+    "m_leg_links_feet_pair_g": 135.52
+  },
+  "aligned_prior_params": [
+    3.5119,
+    0.0741,
+    12.0835,
+    1.9904,
+    2.6386,
+    0.3689,
+    0.4647,
+    3.0366,
+    37.5241,
+    18.8846,
+    5.416,
+    1.6652,
+    0.077,
+    0.0726,
+    2.4146,
+    0.8279,
+    1.4459,
+    1.0635,
+    32.551,
+    0.9366
+  ],
+  "headline": {
+    "strict_pass_10": 8,
+    "zero_crash_10": 8,
+    "tail_first_10": 8,
+    "total_wingtip_strikes_10": 0,
+    "total_gimbal_strikes_10": 2,
+    "min_wingtip_z_10_m": 0.188,
+    "min_gimbal_z_10_m": -0.005,
+    "mean_reward_10": 399.54,
+    "nom_hip_gnd_sat_pct": 6.5,
+    "nom_hip_gnd_rms_nm": 3.56,
+    "nom_knee_gnd_sat_pct": 12.1,
+    "nom_knee_gnd_rms_nm": 4.28,
+    "nom_roll_gnd_sat_pct": 2.8,
+    "nom_lumos_cruise_peak_nm": 30.58,
+    "nom_lumos_cruise_rms_nm": 15.21,
+    "nom_fsi_bend_deg": 15.4,
+    "nom_fsi_tors_deg": 14.1,
+    "nom_fsi_billow_deg": 24.1,
+    "nom_final_pitch_deg": 14.8,
+    "ppo_total_steps": 494769,
+    "wall_s": 675.1,
+    "min_gimbal_z_passing_m": 0.163
+  },
+  "cem_history": [
+    {
+      "gen": 1,
+      "pass_10": 7,
+      "zcr_10": 7,
+      "min_tip_m": 0.169,
+      "min_gimbal_m": 0.003
+    },
+    {
+      "gen": 2,
+      "pass_10": 7,
+      "zcr_10": 7,
+      "min_tip_m": 0.006,
+      "min_gimbal_m": 0.011
+    },
+    {
+      "gen": 3,
+      "pass_10": 8,
+      "zcr_10": 8,
+      "min_tip_m": 0.344,
+      "min_gimbal_m": 0.008
+    },
+    {
+      "gen": 4,
+      "pass_10": 8,
+      "zcr_10": 8,
+      "min_tip_m": 0.001,
+      "min_gimbal_m": -0.001
+    },
+    {
+      "gen": 5,
+      "pass_10": 8,
+      "zcr_10": 8,
+      "min_tip_m": 0.001,
+      "min_gimbal_m": -0.001
+    },
+    {
+      "gen": 6,
+      "pass_10": 8,
+      "zcr_10": 8,
+      "min_tip_m": 0.001,
+      "min_gimbal_m": -0.001
+    },
+    {
+      "gen": 7,
+      "pass_10": 8,
+      "zcr_10": 8,
+      "min_tip_m": 0.001,
+      "min_gimbal_m": -0.001
+    },
+    {
+      "gen": 8,
+      "pass_10": 8,
+      "zcr_10": 8,
+      "min_tip_m": 0.001,
+      "min_gimbal_m": -0.001
+    },
+    {
+      "gen": 9,
+      "pass_10": 8,
+      "zcr_10": 8,
+      "min_tip_m": 0.001,
+      "min_gimbal_m": -0.001
+    },
+    {
+      "gen": 10,
+      "pass_10": 8,
+      "zcr_10": 8,
+      "min_tip_m": 0.001,
+      "min_gimbal_m": -0.001
+    }
+  ],
+  "ppo_history": [
+    {
+      "iter": 1,
+      "stoch_rew": 382.8,
+      "stoch_pass": 7,
+      "det_eval": null
+    },
+    {
+      "iter": 2,
+      "stoch_rew": 379.6,
+      "stoch_pass": 6,
+      "det_eval": null
+    },
+    {
+      "iter": 3,
+      "stoch_rew": 394.9,
+      "stoch_pass": 7,
+      "det_eval": null
+    },
+    {
+      "iter": 4,
+      "stoch_rew": 397.6,
+      "stoch_pass": 8,
+      "det_eval": null
+    },
+    {
+      "iter": 5,
+      "stoch_rew": 334.4,
+      "stoch_pass": 6,
+      "det_eval": {
+        "strict_pass": 9,
+        "zero_crash": 9,
+        "tail_first": 9,
+        "min_tip_m": 0.249,
+        "min_gimbal_m": -0.001,
+        "mean_rew": 447.3
+      }
+    },
+    {
+      "iter": 6,
+      "stoch_rew": 398.9,
+      "stoch_pass": 8,
+      "det_eval": null
+    },
+    {
+      "iter": 7,
+      "stoch_rew": 381.7,
+      "stoch_pass": 7,
+      "det_eval": null
+    },
+    {
+      "iter": 8,
+      "stoch_rew": 396.9,
+      "stoch_pass": 7,
+      "det_eval": null
+    },
+    {
+      "iter": 9,
+      "stoch_rew": 353.3,
+      "stoch_pass": 7,
+      "det_eval": null
+    },
+    {
+      "iter": 10,
+      "stoch_rew": 395.8,
+      "stoch_pass": 7,
+      "det_eval": {
+        "strict_pass": 8,
+        "zero_crash": 9,
+        "tail_first": 9,
+        "min_tip_m": 0.15,
+        "min_gimbal_m": -0.0,
+        "mean_rew": 447.8
+      }
+    },
+    {
+      "iter": 11,
+      "stoch_rew": 395.5,
+      "stoch_pass": 7,
+      "det_eval": null
+    },
+    {
+      "iter": 12,
+      "stoch_rew": 246.4,
+      "stoch_pass": 4,
+      "det_eval": null
+    },
+    {
+      "iter": 13,
+      "stoch_rew": 394.3,
+      "stoch_pass": 8,
+      "det_eval": null
+    },
+    {
+      "iter": 14,
+      "stoch_rew": 346.7,
+      "stoch_pass": 6,
+      "det_eval": null
+    },
+    {
+      "iter": 15,
+      "stoch_rew": 394.5,
+      "stoch_pass": 7,
+      "det_eval": {
+        "strict_pass": 7,
+        "zero_crash": 9,
+        "tail_first": 9,
+        "min_tip_m": 0.151,
+        "min_gimbal_m": -0.001,
+        "mean_rew": 446.5
+      }
+    },
+    {
+      "iter": 16,
+      "stoch_rew": 348.3,
+      "stoch_pass": 7,
+      "det_eval": null
+    },
+    {
+      "iter": 17,
+      "stoch_rew": 287.7,
+      "stoch_pass": 5,
+      "det_eval": null
+    },
+    {
+      "iter": 18,
+      "stoch_rew": 397.7,
+      "stoch_pass": 8,
+      "det_eval": null
+    },
+    {
+      "iter": 19,
+      "stoch_rew": 402.2,
+      "stoch_pass": 7,
+      "det_eval": null
+    },
+    {
+      "iter": 20,
+      "stoch_rew": 350.4,
+      "stoch_pass": 7,
+      "det_eval": {
+        "strict_pass": 7,
+        "zero_crash": 7,
+        "tail_first": 8,
+        "min_tip_m": 0.005,
+        "min_gimbal_m": 0.0,
+        "mean_rew": 378.7
+      }
+    },
+    {
+      "iter": 21,
+      "stoch_rew": 393.8,
+      "stoch_pass": 8,
+      "det_eval": null
+    },
+    {
+      "iter": 22,
+      "stoch_rew": 380.0,
+      "stoch_pass": 6,
+      "det_eval": null
+    },
+    {
+      "iter": 23,
+      "stoch_rew": 380.9,
+      "stoch_pass": 7,
+      "det_eval": null
+    },
+    {
+      "iter": 24,
+      "stoch_rew": 413.7,
+      "stoch_pass": 7,
+      "det_eval": null
+    },
+    {
+      "iter": 25,
+      "stoch_rew": 398.1,
+      "stoch_pass": 7,
+      "det_eval": {
+        "strict_pass": 8,
+        "zero_crash": 8,
+        "tail_first": 8,
+        "min_tip_m": 0.204,
+        "min_gimbal_m": -0.0,
+        "mean_rew": 395.7
+      }
+    },
+    {
+      "iter": 26,
+      "stoch_rew": 374.7,
+      "stoch_pass": 6,
+      "det_eval": null
+    },
+    {
+      "iter": 27,
+      "stoch_rew": 399.1,
+      "stoch_pass": 8,
+      "det_eval": null
+    },
+    {
+      "iter": 28,
+      "stoch_rew": 398.2,
+      "stoch_pass": 8,
+      "det_eval": null
+    },
+    {
+      "iter": 29,
+      "stoch_rew": 384.8,
+      "stoch_pass": 7,
+      "det_eval": null
+    },
+    {
+      "iter": 30,
+      "stoch_rew": 403.9,
+      "stoch_pass": 7,
+      "det_eval": {
+        "strict_pass": 7,
+        "zero_crash": 8,
+        "tail_first": 8,
+        "min_tip_m": 0.1,
+        "min_gimbal_m": -0.001,
+        "mean_rew": 393.8
+      }
+    }
+  ],
+  "eval_10_scenarios": [
+    {
+      "success": true,
+      "crashed": false,
+      "crash_reason": "",
+      "reward": 492.96,
+      "max_phase": 7,
+      "final_t": 21.03,
+      "final_vx": 0.0,
+      "final_z": 0.306,
+      "final_pitch_deg": 14.8,
+      "final_roll_deg": 0.2,
+      "tailskid_touched": true,
+      "tail_before_belly": true,
+      "min_gimbal_z_all_m": 0.163,
+      "gimbal_strikes": 0,
+      "min_wingtip_z_all_m": 0.395,
+      "wingtip_strikes": 0,
+      "max_grf_land_n": 171.1,
+      "max_fsi_bend_deg": 15.4,
+      "max_fsi_tors_deg": 14.1,
+      "max_fsi_billow_deg": 24.1,
+      "actuators": {
+        "lumos_all": {
+          "peak_nm": 60.0,
+          "rms_nm": 16.12,
+          "sat_pct": 2.8
+        },
+        "lumos_cruise": {
+          "peak_nm": 30.58,
+          "rms_nm": 15.21,
+          "sat_pct": 0.0
+        },
+        "lm3806_hip_gnd": {
+          "peak_nm": 9.0,
+          "rms_nm": 3.56,
+          "sat_pct": 6.5
+        },
+        "lm3806_knee_gnd": {
+          "peak_nm": 9.0,
+          "rms_nm": 4.28,
+          "sat_pct": 12.1
+        },
+        "j288_roll_gnd": {
+          "peak_nm": 6.26,
+          "rms_nm": 1.82,
+          "sat_pct": 2.8
+        }
+      },
+      "name": "1. Nominal Calm"
+    },
+    {
+      "success": true,
+      "crashed": false,
+      "crash_reason": "",
+      "reward": 517.75,
+      "max_phase": 7,
+      "final_t": 20.81,
+      "final_vx": -0.0,
+      "final_z": 0.3,
+      "final_pitch_deg": 14.1,
+      "final_roll_deg": 5.7,
+      "tailskid_touched": true,
+      "tail_before_belly": true,
+      "min_gimbal_z_all_m": 0.256,
+      "gimbal_strikes": 0,
+      "min_wingtip_z_all_m": 0.5,
+      "wingtip_strikes": 0,
+      "max_grf_land_n": 170.3,
+      "max_fsi_bend_deg": 16.8,
+      "max_fsi_tors_deg": 13.3,
+      "max_fsi_billow_deg": 22.4,
+      "actuators": {
+        "lumos_all": {
+          "peak_nm": 60.0,
+          "rms_nm": 14.9,
+          "sat_pct": 1.9
+        },
+        "lumos_cruise": {
+          "peak_nm": 30.68,
+          "rms_nm": 15.2,
+          "sat_pct": 0.0
+        },
+        "lm3806_hip_gnd": {
+          "peak_nm": 9.0,
+          "rms_nm": 3.3,
+          "sat_pct": 4.6
+        },
+        "lm3806_knee_gnd": {
+          "peak_nm": 9.0,
+          "rms_nm": 4.25,
+          "sat_pct": 10.6
+        },
+        "j288_roll_gnd": {
+          "peak_nm": 6.12,
+          "rms_nm": 1.83,
+          "sat_pct": 2.3
+        }
+      },
+      "name": "2. Headwind -1.5 m/s"
+    },
+    {
+      "success": true,
+      "crashed": false,
+      "crash_reason": "",
+      "reward": 518.68,
+      "max_phase": 7,
+      "final_t": 20.8,
+      "final_vx": -0.0,
+      "final_z": 0.315,
+      "final_pitch_deg": 15.3,
+      "final_roll_deg": 0.2,
+      "tailskid_touched": true,
+      "tail_before_belly": true,
+      "min_gimbal_z_all_m": 0.3,
+      "gimbal_strikes": 0,
+      "min_wingtip_z_all_m": 0.471,
+      "wingtip_strikes": 0,
+      "max_grf_land_n": 168.2,
+      "max_fsi_bend_deg": 15.3,
+      "max_fsi_tors_deg": 13.4,
+      "max_fsi_billow_deg": 22.2,
+      "actuators": {
+        "lumos_all": {
+          "peak_nm": 60.0,
+          "rms_nm": 14.92,
+          "sat_pct": 2.0
+        },
+        "lumos_cruise": {
+          "peak_nm": 30.69,
+          "rms_nm": 15.17,
+          "sat_pct": 0.0
+        },
+        "lm3806_hip_gnd": {
+          "peak_nm": 9.0,
+          "rms_nm": 2.86,
+          "sat_pct": 3.1
+        },
+        "lm3806_knee_gnd": {
+          "peak_nm": 9.0,
+          "rms_nm": 4.02,
+          "sat_pct": 8.2
+        },
+        "j288_roll_gnd": {
+          "peak_nm": 6.66,
+          "rms_nm": 1.7,
+          "sat_pct": 0.6
+        }
+      },
+      "name": "3. Strong Headwind -2.5 m/s"
+    },
+    {
+      "success": false,
+      "crashed": true,
+      "crash_reason": "Crash @ t=1.91s ph=3:CLIMB_TUCK (z=0.18, vx=2.1, wt=0.79, gimb=-0.00, r=4\u00b0, p=-27\u00b0, gimbC=True, tipC=False)",
+      "reward": 8.23,
+      "max_phase": 3,
+      "final_t": 1.91,
+      "final_vx": 2.05,
+      "final_z": 0.177,
+      "final_pitch_deg": -27.1,
+      "final_roll_deg": 4.2,
+      "tailskid_touched": false,
+      "tail_before_belly": false,
+      "min_gimbal_z_all_m": -0.005,
+      "gimbal_strikes": 1,
+      "min_wingtip_z_all_m": 0.188,
+      "wingtip_strikes": 0,
+      "max_grf_land_n": 0.0,
+      "max_fsi_bend_deg": 10.9,
+      "max_fsi_tors_deg": 12.6,
+      "max_fsi_billow_deg": 21.6,
+      "actuators": {
+        "lumos_all": {
+          "peak_nm": 60.0,
+          "rms_nm": 12.74,
+          "sat_pct": 2.6
+        },
+        "lumos_cruise": {
+          "peak_nm": 0.0,
+          "rms_nm": 0.0,
+          "sat_pct": 0.0
+        },
+        "lm3806_hip_gnd": {
+          "peak_nm": 9.0,
+          "rms_nm": 4.61,
+          "sat_pct": 27.0
+        },
+        "lm3806_knee_gnd": {
+          "peak_nm": 9.0,
+          "rms_nm": 5.13,
+          "sat_pct": 19.7
+        },
+        "j288_roll_gnd": {
+          "peak_nm": 5.56,
+          "rms_nm": 1.37,
+          "sat_pct": 0.0
+        }
+      },
+      "name": "4. Tailwind +1.2 m/s"
+    },
+    {
+      "success": false,
+      "crashed": true,
+      "crash_reason": "Crash @ t=1.50s ph=1:SPRINT_WAIR (z=0.21, vx=1.6, wt=0.20, gimb=0.00, r=-12\u00b0, p=-36\u00b0, gimbC=True, tipC=False)",
+      "reward": -33.65,
+      "max_phase": 1,
+      "final_t": 1.5,
+      "final_vx": 1.61,
+      "final_z": 0.208,
+      "final_pitch_deg": -35.6,
+      "final_roll_deg": -12.2,
+      "tailskid_touched": false,
+      "tail_before_belly": false,
+      "min_gimbal_z_all_m": 0.002,
+      "gimbal_strikes": 1,
+      "min_wingtip_z_all_m": 0.203,
+      "wingtip_strikes": 0,
+      "max_grf_land_n": 0.0,
+      "max_fsi_bend_deg": 0.0,
+      "max_fsi_tors_deg": 0.0,
+      "max_fsi_billow_deg": 0.0,
+      "actuators": {
+        "lumos_all": {
+          "peak_nm": 16.74,
+          "rms_nm": 6.7,
+          "sat_pct": 0.0
+        },
+        "lumos_cruise": {
+          "peak_nm": 0.0,
+          "rms_nm": 0.0,
+          "sat_pct": 0.0
+        },
+        "lm3806_hip_gnd": {
+          "peak_nm": 9.0,
+          "rms_nm": 4.85,
+          "sat_pct": 23.3
+        },
+        "lm3806_knee_gnd": {
+          "peak_nm": 9.0,
+          "rms_nm": 4.89,
+          "sat_pct": 16.0
+        },
+        "j288_roll_gnd": {
+          "peak_nm": 6.7,
+          "rms_nm": 2.43,
+          "sat_pct": 10.7
+        }
+      },
+      "name": "5. Crosswind +0.8 m/s"
+    },
+    {
+      "success": true,
+      "crashed": false,
+      "crash_reason": "",
+      "reward": 489.92,
+      "max_phase": 7,
+      "final_t": 20.96,
+      "final_vx": 0.0,
+      "final_z": 0.306,
+      "final_pitch_deg": 14.8,
+      "final_roll_deg": -0.2,
+      "tailskid_touched": true,
+      "tail_before_belly": true,
+      "min_gimbal_z_all_m": 0.215,
+      "gimbal_strikes": 0,
+      "min_wingtip_z_all_m": 0.325,
+      "wingtip_strikes": 0,
+      "max_grf_land_n": 173.7,
+      "max_fsi_bend_deg": 15.4,
+      "max_fsi_tors_deg": 14.2,
+      "max_fsi_billow_deg": 24.0,
+      "actuators": {
+        "lumos_all": {
+          "peak_nm": 60.0,
+          "rms_nm": 16.11,
+          "sat_pct": 2.6
+        },
+        "lumos_cruise": {
+          "peak_nm": 30.65,
+          "rms_nm": 15.54,
+          "sat_pct": 0.0
+        },
+        "lm3806_hip_gnd": {
+          "peak_nm": 9.0,
+          "rms_nm": 4.01,
+          "sat_pct": 6.2
+        },
+        "lm3806_knee_gnd": {
+          "peak_nm": 9.0,
+          "rms_nm": 4.72,
+          "sat_pct": 15.3
+        },
+        "j288_roll_gnd": {
+          "peak_nm": 6.35,
+          "rms_nm": 1.78,
+          "sat_pct": 2.8
+        }
+      },
+      "name": "6. Crosswind -0.8 m/s"
+    },
+    {
+      "success": true,
+      "crashed": false,
+      "crash_reason": "",
+      "reward": 496.82,
+      "max_phase": 7,
+      "final_t": 21.02,
+      "final_vx": -0.0,
+      "final_z": 0.309,
+      "final_pitch_deg": 15.1,
+      "final_roll_deg": -0.0,
+      "tailskid_touched": true,
+      "tail_before_belly": true,
+      "min_gimbal_z_all_m": 0.19,
+      "gimbal_strikes": 0,
+      "min_wingtip_z_all_m": 0.394,
+      "wingtip_strikes": 0,
+      "max_grf_land_n": 169.3,
+      "max_fsi_bend_deg": 15.5,
+      "max_fsi_tors_deg": 14.2,
+      "max_fsi_billow_deg": 23.7,
+      "actuators": {
+        "lumos_all": {
+          "peak_nm": 60.0,
+          "rms_nm": 16.09,
+          "sat_pct": 2.6
+        },
+        "lumos_cruise": {
+          "peak_nm": 30.61,
+          "rms_nm": 15.33,
+          "sat_pct": 0.0
+        },
+        "lm3806_hip_gnd": {
+          "peak_nm": 9.0,
+          "rms_nm": 3.55,
+          "sat_pct": 7.5
+        },
+        "lm3806_knee_gnd": {
+          "peak_nm": 9.0,
+          "rms_nm": 4.15,
+          "sat_pct": 10.6
+        },
+        "j288_roll_gnd": {
+          "peak_nm": 6.4,
+          "rms_nm": 1.91,
+          "sat_pct": 3.1
+        }
+      },
+      "name": "7. Wet Tarmac mu=0.80"
+    },
+    {
+      "success": true,
+      "crashed": false,
+      "crash_reason": "",
+      "reward": 497.0,
+      "max_phase": 7,
+      "final_t": 21.12,
+      "final_vx": -0.0,
+      "final_z": 0.304,
+      "final_pitch_deg": 14.7,
+      "final_roll_deg": 0.0,
+      "tailskid_touched": true,
+      "tail_before_belly": true,
+      "min_gimbal_z_all_m": 0.202,
+      "gimbal_strikes": 0,
+      "min_wingtip_z_all_m": 0.392,
+      "wingtip_strikes": 0,
+      "max_grf_land_n": 167.0,
+      "max_fsi_bend_deg": 15.7,
+      "max_fsi_tors_deg": 14.0,
+      "max_fsi_billow_deg": 24.7,
+      "actuators": {
+        "lumos_all": {
+          "peak_nm": 60.0,
+          "rms_nm": 16.72,
+          "sat_pct": 2.8
+        },
+        "lumos_cruise": {
+          "peak_nm": 31.11,
+          "rms_nm": 15.61,
+          "sat_pct": 0.0
+        },
+        "lm3806_hip_gnd": {
+          "peak_nm": 9.0,
+          "rms_nm": 3.3,
+          "sat_pct": 6.2
+        },
+        "lm3806_knee_gnd": {
+          "peak_nm": 9.0,
+          "rms_nm": 4.0,
+          "sat_pct": 10.3
+        },
+        "j288_roll_gnd": {
+          "peak_nm": 6.49,
+          "rms_nm": 1.92,
+          "sat_pct": 2.8
+        }
+      },
+      "name": "8. Heavy Payload +4%"
+    },
+    {
+      "success": true,
+      "crashed": false,
+      "crash_reason": "",
+      "reward": 499.8,
+      "max_phase": 7,
+      "final_t": 20.95,
+      "final_vx": -0.0,
+      "final_z": 0.307,
+      "final_pitch_deg": 14.9,
+      "final_roll_deg": 0.0,
+      "tailskid_touched": true,
+      "tail_before_belly": true,
+      "min_gimbal_z_all_m": 0.238,
+      "gimbal_strikes": 0,
+      "min_wingtip_z_all_m": 0.391,
+      "wingtip_strikes": 0,
+      "max_grf_land_n": 158.1,
+      "max_fsi_bend_deg": 15.7,
+      "max_fsi_tors_deg": 14.1,
+      "max_fsi_billow_deg": 23.6,
+      "actuators": {
+        "lumos_all": {
+          "peak_nm": 60.0,
+          "rms_nm": 15.6,
+          "sat_pct": 2.3
+        },
+        "lumos_cruise": {
+          "peak_nm": 30.07,
+          "rms_nm": 14.93,
+          "sat_pct": 0.0
+        },
+        "lm3806_hip_gnd": {
+          "peak_nm": 9.0,
+          "rms_nm": 3.28,
+          "sat_pct": 6.5
+        },
+        "lm3806_knee_gnd": {
+          "peak_nm": 9.0,
+          "rms_nm": 3.97,
+          "sat_pct": 8.1
+        },
+        "j288_roll_gnd": {
+          "peak_nm": 5.69,
+          "rms_nm": 1.84,
+          "sat_pct": 2.2
+        }
+      },
+      "name": "9. Light Battery -3%"
+    },
+    {
+      "success": true,
+      "crashed": false,
+      "crash_reason": "",
+      "reward": 507.91,
+      "max_phase": 7,
+      "final_t": 20.71,
+      "final_vx": -0.0,
+      "final_z": 0.308,
+      "final_pitch_deg": 15.0,
+      "final_roll_deg": -3.8,
+      "tailskid_touched": true,
+      "tail_before_belly": true,
+      "min_gimbal_z_all_m": 0.222,
+      "gimbal_strikes": 0,
+      "min_wingtip_z_all_m": 0.512,
+      "wingtip_strikes": 0,
+      "max_grf_land_n": 166.8,
+      "max_fsi_bend_deg": 17.2,
+      "max_fsi_tors_deg": 13.5,
+      "max_fsi_billow_deg": 23.0,
+      "actuators": {
+        "lumos_all": {
+          "peak_nm": 60.0,
+          "rms_nm": 15.62,
+          "sat_pct": 2.3
+        },
+        "lumos_cruise": {
+          "peak_nm": 31.12,
+          "rms_nm": 15.59,
+          "sat_pct": 0.0
+        },
+        "lm3806_hip_gnd": {
+          "peak_nm": 9.0,
+          "rms_nm": 3.78,
+          "sat_pct": 4.7
+        },
+        "lm3806_knee_gnd": {
+          "peak_nm": 9.0,
+          "rms_nm": 4.68,
+          "sat_pct": 11.6
+        },
+        "j288_roll_gnd": {
+          "peak_nm": 6.71,
+          "rms_nm": 2.1,
+          "sat_pct": 5.6
+        }
+      },
+      "name": "10. Combined Gust+Wet+Heavy"
+    }
+  ]
+}
