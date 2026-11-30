@@ -99,3 +99,29 @@ def test_aero_vlm_3d_arbitrary_airfoil_and_planform() -> None:
     assert derivs["CL_alpha"] > 3.5
     assert derivs["Cm_alpha"] < 0.0  # Statically pitch stable!
     assert derivs["static_margin_pct"] > 5.0
+
+
+def test_v43_le_opt_4spar_wing():
+    """Verify V4.3 LE-optimized 4-spar wing (Ø3x2 LE tube + Ø3x2 18%c stringer + graded Mylar)."""
+    v43 = fxk.make_v43_le_opt_cloudowl_wing()
+    assert len(v43.spars) == 4
+    clr = v43.check_upper_surface_clearance()
+    assert clr["all_clear_under_upper_skin"] is True
+    assert clr["min_clearance_mm"] >= 0.0
+
+    # Verify Mylar & ASA-Aero cards registered
+    assert v43.materials.get("Mylar_PET_75um").areal_density_kg_m2 > 0.10
+    assert v43.materials.get("Mylar_PET_50um").areal_density_kg_m2 > 0.06
+    assert v43.materials.get("Bambu_ASA_Aero").density_kg_m3 == 600.0
+
+    # 3D 4-spar Space-Frame FEM under 3.375g peak load
+    sf = fxk.SpaceFrame3DSolver(v43).solve(total_lift_1wing_n=65.43, total_drag_1wing_n=8.0, pitching_moment_1wing_nm=-3.8)
+    assert sf.min_sf_all_spars >= 4.0
+    assert sf.min_sf_brazier >= 7.0
+    assert 120.0 <= sf.spar_mass_1wing_g <= 132.0
+    assert abs(sf.tip_twist_deg) >= 6.0  # Preserves passive aeroelastic pronation twist!
+
+    # 500 Hz Online 18-Rib FEM stress operator
+    op = fxk.OnlineRibStressOperator(v43)
+    res = op.eval_step(np.full((2, 4), 16.0), np.full((2, 9), 30.0))
+    assert res["min_rib_sf"] >= 5.0

@@ -827,8 +827,8 @@ class WholeAircraftSystemV42:
                 # Physical aerodynamic center: 24.5%c in steady cruise (st_d=0), shifting forward to 18.5%c under strong LEV suction!
                 xi_ac_eff = 0.245 - 0.060 * min(st_d, 1.0)
                 x_ac_loc = (self.seg_xi_main[i_s] - xi_ac_eff) * cm_seg
-                x_sp_loc = -0.02 * cm_seg
-                x_te_loc = float(self.assets["seg_te_hinge_loc"][i_s][0]) - 0.15 * cm_seg
+                x_sp_loc = float(self.model.body_ipos[bid, 0])
+                x_te_loc = float(self.assets["seg_te_hinge_loc"][i_s][0]) + float(self.model.body_ipos[te_bid, 0])
                 dx_transfer = 0.86 * (x_ac_loc - x_sp_loc) + 0.14 * (x_ac_loc - x_te_loc)
 
                 F_sp_w = R_seg @ np.array([dFx, 0.0, 0.86 * dFn])

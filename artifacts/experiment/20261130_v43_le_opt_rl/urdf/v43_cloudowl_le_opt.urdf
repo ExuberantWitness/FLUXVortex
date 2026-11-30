@@ -1,0 +1,57 @@
+<?xml version="1.0"?>
+<robot name="cloudowl_v43_le_opt_4spar">
+  <mujoco><compiler meshdir="meshes" strippath="true" balanceinertia="true" discardvisual="false"/></mujoco>
+  <link name="torso">
+    <inertial><origin xyz="-0.0545 0 -0.040"/><mass value="3.526"/><inertia ixx="0.015" ixy="0" ixz="0" iyy="0.095" iyz="0" izz="0.098"/></inertial>
+    <visual name="spine_boom"><geometry><mesh filename="meshes/spine_boom.stl"/></geometry><material name="m_cfrp"><color rgba="0.10 0.11 0.13 1"/></material></visual>
+    <visual name="gimbal_pod"><geometry><mesh filename="meshes/gimbal_pod.stl"/></geometry><material name="m_dark"><color rgba="0.22 0.25 0.30 1"/></material></visual>
+    <visual name="battery_48v"><geometry><mesh filename="meshes/battery_48v.stl"/></geometry><material name="m_bat"><color rgba="0.16 0.48 0.85 1"/></material></visual>
+    <visual name="lumos_pair"><geometry><mesh filename="meshes/lumos_pair.stl"/></geometry><material name="m_lum"><color rgba="0.78 0.18 0.14 1"/></material></visual>
+  </link>
+  <link name="wing_left">
+    <inertial><origin xyz="0.002 0.515 0.010"/><mass value="0.255"/><inertia ixx="0.094" ixy="0" ixz="0" iyy="0.002" iyz="0" izz="0.095"/></inertial>
+    <visual name="l_main_spar"><geometry><mesh filename="meshes/wing_l_main_spar.stl"/></geometry><material name="m_main_spar"><color rgba="0.10 0.11 0.13 1.0"/></material></visual>
+    <visual name="l_oblique_rear_spar"><geometry><mesh filename="meshes/wing_l_oblique_rear_spar.stl"/></geometry><material name="m_oblique_rear_spar"><color rgba="0.92 0.58 0.10 1.0"/></material></visual>
+    <visual name="l_le_carbon_tube"><geometry><mesh filename="meshes/wing_l_le_carbon_tube.stl"/></geometry><material name="m_le_carbon_tube"><color rgba="0.06 0.76 0.86 1.0"/></material></visual>
+    <visual name="l_nose_stringer_18c"><geometry><mesh filename="meshes/wing_l_nose_stringer_18c.stl"/></geometry><material name="m_nose_stringer_18c"><color rgba="0.22 0.52 0.94 1.0"/></material></visual>
+    <visual name="l_rib_0"><origin xyz="-0.00000 0.04524 -0.00069"/><geometry><mesh filename="meshes/wing_l_rib_0.stl"/></geometry><material name="m_rib"><color rgba="0.18 0.22 0.28 1.0"/></material></visual>
+    <visual name="l_rib_1"><origin xyz="0.00000 0.18096 -0.00276"/><geometry><mesh filename="meshes/wing_l_rib_1.stl"/></geometry><material name="m_rib"><color rgba="0.18 0.22 0.28 1.0"/></material></visual>
+    <visual name="l_rib_2"><origin xyz="0.00000 0.31668 -0.00482"/><geometry><mesh filename="meshes/wing_l_rib_2.stl"/></geometry><material name="m_rib"><color rgba="0.18 0.22 0.28 1.0"/></material></visual>
+    <visual name="l_rib_3"><origin xyz="0.00000 0.45240 -0.00689"/><geometry><mesh filename="meshes/wing_l_rib_3.stl"/></geometry><material name="m_rib"><color rgba="0.18 0.22 0.28 1.0"/></material></visual>
+    <visual name="l_rib_4"><origin xyz="0.00000 0.58812 -0.00896"/><geometry><mesh filename="meshes/wing_l_rib_4.stl"/></geometry><material name="m_rib"><color rgba="0.18 0.22 0.28 1.0"/></material></visual>
+    <visual name="l_rib_5"><origin xyz="0.00000 0.72384 -0.01102"/><geometry><mesh filename="meshes/wing_l_rib_5.stl"/></geometry><material name="m_rib"><color rgba="0.18 0.22 0.28 1.0"/></material></visual>
+    <visual name="l_rib_6"><origin xyz="0.00000 0.85956 -0.01309"/><geometry><mesh filename="meshes/wing_l_rib_6.stl"/></geometry><material name="m_rib"><color rgba="0.18 0.22 0.28 1.0"/></material></visual>
+    <visual name="l_rib_7"><origin xyz="0.00000 0.98397 -0.01498"/><geometry><mesh filename="meshes/wing_l_rib_7.stl"/></geometry><material name="m_rib"><color rgba="0.18 0.22 0.28 1.0"/></material></visual>
+    <visual name="l_rib_8"><origin xyz="0.00000 1.08576 -0.01653"/><geometry><mesh filename="meshes/wing_l_rib_8.stl"/></geometry><material name="m_rib"><color rgba="0.18 0.22 0.28 1.0"/></material></visual>
+    <visual name="l_skin_mylar_nose"><geometry><mesh filename="meshes/wing_l_skin_mylar_nose.stl"/></geometry><material name="m_skin_mylar_nose"><color rgba="0.75 0.91 0.99 0.45"/></material></visual>
+    <visual name="l_skin_icarex_aft"><geometry><mesh filename="meshes/wing_l_skin_icarex_aft.stl"/></geometry><material name="m_skin_icarex_aft"><color rgba="0.94 0.96 0.99 0.55"/></material></visual>
+  </link>
+  <joint name="wing_flap_l" type="revolute">
+    <parent link="torso"/><child link="wing_left"/>
+    <origin xyz="-0.10201 0.03500 0.02004"/>
+    <axis xyz="1 0 0"/><limit lower="-0.94" upper="1.38" effort="60" velocity="15"/>
+  </joint>
+  <link name="wing_right">
+    <inertial><origin xyz="0.002 -0.515 0.010"/><mass value="0.255"/><inertia ixx="0.094" ixy="0" ixz="0" iyy="0.002" iyz="0" izz="0.095"/></inertial>
+    <visual name="r_main_spar"><geometry><mesh filename="meshes/wing_r_main_spar.stl"/></geometry><material name="m_main_spar"><color rgba="0.10 0.11 0.13 1.0"/></material></visual>
+    <visual name="r_oblique_rear_spar"><geometry><mesh filename="meshes/wing_r_oblique_rear_spar.stl"/></geometry><material name="m_oblique_rear_spar"><color rgba="0.92 0.58 0.10 1.0"/></material></visual>
+    <visual name="r_le_carbon_tube"><geometry><mesh filename="meshes/wing_r_le_carbon_tube.stl"/></geometry><material name="m_le_carbon_tube"><color rgba="0.06 0.76 0.86 1.0"/></material></visual>
+    <visual name="r_nose_stringer_18c"><geometry><mesh filename="meshes/wing_r_nose_stringer_18c.stl"/></geometry><material name="m_nose_stringer_18c"><color rgba="0.22 0.52 0.94 1.0"/></material></visual>
+    <visual name="r_rib_0"><origin xyz="-0.00000 -0.04524 -0.00069"/><geometry><mesh filename="meshes/wing_r_rib_0.stl"/></geometry><material name="m_rib"><color rgba="0.18 0.22 0.28 1.0"/></material></visual>
+    <visual name="r_rib_1"><origin xyz="0.00000 -0.18096 -0.00276"/><geometry><mesh filename="meshes/wing_r_rib_1.stl"/></geometry><material name="m_rib"><color rgba="0.18 0.22 0.28 1.0"/></material></visual>
+    <visual name="r_rib_2"><origin xyz="0.00000 -0.31668 -0.00482"/><geometry><mesh filename="meshes/wing_r_rib_2.stl"/></geometry><material name="m_rib"><color rgba="0.18 0.22 0.28 1.0"/></material></visual>
+    <visual name="r_rib_3"><origin xyz="0.00000 -0.45240 -0.00689"/><geometry><mesh filename="meshes/wing_r_rib_3.stl"/></geometry><material name="m_rib"><color rgba="0.18 0.22 0.28 1.0"/></material></visual>
+    <visual name="r_rib_4"><origin xyz="0.00000 -0.58812 -0.00896"/><geometry><mesh filename="meshes/wing_r_rib_4.stl"/></geometry><material name="m_rib"><color rgba="0.18 0.22 0.28 1.0"/></material></visual>
+    <visual name="r_rib_5"><origin xyz="0.00000 -0.72384 -0.01102"/><geometry><mesh filename="meshes/wing_r_rib_5.stl"/></geometry><material name="m_rib"><color rgba="0.18 0.22 0.28 1.0"/></material></visual>
+    <visual name="r_rib_6"><origin xyz="0.00000 -0.85956 -0.01309"/><geometry><mesh filename="meshes/wing_r_rib_6.stl"/></geometry><material name="m_rib"><color rgba="0.18 0.22 0.28 1.0"/></material></visual>
+    <visual name="r_rib_7"><origin xyz="0.00000 -0.98397 -0.01498"/><geometry><mesh filename="meshes/wing_r_rib_7.stl"/></geometry><material name="m_rib"><color rgba="0.18 0.22 0.28 1.0"/></material></visual>
+    <visual name="r_rib_8"><origin xyz="0.00000 -1.08576 -0.01653"/><geometry><mesh filename="meshes/wing_r_rib_8.stl"/></geometry><material name="m_rib"><color rgba="0.18 0.22 0.28 1.0"/></material></visual>
+    <visual name="r_skin_mylar_nose"><geometry><mesh filename="meshes/wing_r_skin_mylar_nose.stl"/></geometry><material name="m_skin_mylar_nose"><color rgba="0.75 0.91 0.99 0.45"/></material></visual>
+    <visual name="r_skin_icarex_aft"><geometry><mesh filename="meshes/wing_r_skin_icarex_aft.stl"/></geometry><material name="m_skin_icarex_aft"><color rgba="0.94 0.96 0.99 0.55"/></material></visual>
+  </link>
+  <joint name="wing_flap_r" type="revolute">
+    <parent link="torso"/><child link="wing_right"/>
+    <origin xyz="-0.10201 -0.03500 0.02004"/>
+    <axis xyz="-1 0 0"/><limit lower="-0.94" upper="1.38" effort="60" velocity="15"/>
+  </joint>
+</robot>

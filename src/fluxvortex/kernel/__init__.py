@@ -37,12 +37,14 @@ from .structural_model import (
     TubeSectionStep,
     WingStructureModel,
     make_v42_triangulated_cloudowl_wing,
+    make_v43_le_opt_cloudowl_wing,
 )
 
 __all__ = [
     "MaterialCard", "MaterialLibrary", "DEFAULT_MATERIALS",
     "DatumFrame", "AirfoilModel", "WingGeometryModel", "VTailGeometryModel",
-    "TubeSectionStep", "SparSpec", "RibStationSpec", "WingStructureModel", "make_v42_triangulated_cloudowl_wing",
+    "TubeSectionStep", "SparSpec", "RibStationSpec", "WingStructureModel",
+    "make_v42_triangulated_cloudowl_wing", "make_v43_le_opt_cloudowl_wing",
     "SpaceFrame3DSolver", "SpaceFrame3DResult",
     "RibFrame2DSolver", "OnlineRibStressOperator", "build_general_hollowed_rib_2d",
     "rainflow_count_astm_e1049", "palmgren_miner_fatigue",

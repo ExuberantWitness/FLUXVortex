@@ -137,10 +137,12 @@ class SparSpec:
         join_target_point_m: np.ndarray | None = None,
     ) -> float:
         """Return the exact local chord fraction xi in [0, 1] where this spar intersects rib station `eta`."""
+        u = float(np.clip((eta - self.eta_start) / max(self.eta_end - self.eta_start, 1e-9), 0.0, 1.0))
+        if not self.use_straight_x_line:
+            return float(np.clip((1.0 - u) * self.xi_start + u * self.xi_end, 0.0, 1.0))
         p0, p1 = self.endpoints_torso_m(wing, side=side)
         if join_target_point_m is not None:
             p1 = np.asarray(join_target_point_m, dtype=np.float64)
-        u = float(np.clip((eta - self.eta_start) / max(self.eta_end - self.eta_start, 1e-9), 0.0, 1.0))
         x_sp = (1.0 - u) * p0[0] + u * p1[0]
         c_e, xle_aft, _ = wing.chord_and_le_aft(eta)
         x_le_torso = wing.root_le_torso_m[0] - xle_aft
@@ -302,4 +304,71 @@ def make_v42_triangulated_cloudowl_wing(
         ribs=ribs,
         skin_material_name="Icarex_PC31_Ripstop",
         materials=materials or DEFAULT_MATERIALS,
+    )
+
+
+def make_v43_le_opt_cloudowl_wing(
+    *,
+    main_spar_xi: float = 0.36,
+    sec_spar_root_xi: float = 0.76,
+    sec_spar_join_eta: float = 0.90,
+    le_tube_od_mm: float = 3.0,
+    le_tube_id_mm: float = 2.0,
+    nose_stringer_xi: float = 0.18,
+    nose_stringer_od_mm: float = 3.0,
+    nose_stringer_id_mm: float = 2.0,
+    camber_scale: float = 1.00,
+    materials: MaterialLibrary | None = None,
+) -> WingStructureModel:
+    """Factory for the V4.3 Leading-Edge-Optimized Cloud-Owl Wing Architecture (Pareto Opt-8b):
+      - Retains the V4.2 36%c straight Main Spar (Ø20->Ø12->Ø8) + 76%c->36%c Oblique Triangulated Rear Spar
+      - Upgrades Concept 1a/1b/1c via TWO hollow Ø3.0x2.0 mm roll-wrapped T700 CFRP tubes:
+          1) `le_carbon_tube` at xi=0.00 (R=1.5 mm matches Eppler E378 LE radius; 20% lighter & +48% stiffer than Ø2.5 solid rod!)
+          2) `nose_stringer_18c` at xi=0.18 (splits 132 mm 0..36%c nose bay into two 66 mm arcs strictly under the E378 arch!)
+      - Combined with spanwise-graded PET/Mylar nose shaping film (75 um inboard 0..55%, 50 um outboard 55..96%):
+          * Total 1-wing added mass: only +21.6 g (+43.3 g both wings, +1.09% MTOW)
+          * Flapping inertia ΔI_xx: only +8.8% | Outboard torsional stiffness ΔGJ: only +1.2% (100% preserves passive pronation thrust!)
+          * Cuts 0..36%c nose pillowing by -62% in cruise (1.98 -> 0.75 mm) and -59% at climb suction peak (2.84 -> 1.16 mm)!
+    """
+    base = make_v42_triangulated_cloudowl_wing(
+        main_spar_xi=main_spar_xi,
+        sec_spar_root_xi=sec_spar_root_xi,
+        sec_spar_join_eta=sec_spar_join_eta,
+        camber_scale=camber_scale,
+        materials=materials,
+    )
+    le_carbon_tube = SparSpec(
+        name="le_carbon_tube",
+        material_name="T700_CFRP_Tube",
+        eta_start=0.04,
+        eta_end=0.96,
+        xi_start=0.00,
+        xi_end=0.00,
+        steps=[TubeSectionStep(0.04, 0.96, le_tube_od_mm, le_tube_id_mm)],
+        use_straight_x_line=False,  # Flexes smoothly along curved Cloud-Owl E378 leading edge
+        constant_x_at_xi_start=False,
+        root_bc="free",             # Rib-supported leading-edge contour tube (zero artificial root stress spike)
+        tip_join_to_spar=None,
+        upper_skin_clearance_mm=0.2,
+    )
+    nose_stringer = SparSpec(
+        name="nose_stringer_18c",
+        material_name="T700_CFRP_Tube",
+        eta_start=0.04,
+        eta_end=sec_spar_join_eta,  # Terminates cleanly at eta=0.90 (aligned with oblique rear spar join; saves tip y^2 inertia!)
+        xi_start=nose_stringer_xi,
+        xi_end=nose_stringer_xi,
+        steps=[TubeSectionStep(0.04, sec_spar_join_eta, nose_stringer_od_mm, nose_stringer_id_mm)],
+        use_straight_x_line=False,  # Follows exact xi=0.18 E378 suction-peak ridge strictly beneath upper skin
+        constant_x_at_xi_start=False,
+        root_bc="free",             # Supported by hollowed X-CCF ribs (zero torsion lockup!)
+        tip_join_to_spar=None,
+        upper_skin_clearance_mm=0.5,
+    )
+    return WingStructureModel(
+        wing=base.wing,
+        spars=[base.spars[0], base.spars[1], le_carbon_tube, nose_stringer],
+        ribs=base.ribs,
+        skin_material_name="Icarex_PC31_Ripstop",
+        materials=base.materials,
     )

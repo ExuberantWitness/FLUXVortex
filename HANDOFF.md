@@ -1,17 +1,56 @@
-# FLUXVortex 通用 CAE 内核与 V4.2 Cloud-Owl 三角双梁 36-DOF 双足扑翼飞行器工程交接手册 (`HANDOFF.md`)
+# FLUXVortex 通用 CAE 内核与 V4.3 Cloud-Owl 四梁前缘优化 36-DOF 双足扑翼飞行器工程交接手册 (`HANDOFF.md`)
 
-> **版本状态**：`V4.2 Triangulated Cloud-Owl + ANSYS-Style CAE Kernel`（2026-11-30）
+> **当前最新版本**：`V4.3 LE-Opt 4-Spar Cloud-Owl + Graded Mylar + 9/10 Strict PASS RL`（2026-11-30）
 > **仓库地址**：`https://github.com/ExuberantWitness/FLUXVortex`（分支 `run/q16-lev-tev-pc-fsi-20260821`）
-> **核心交付物**：
-> 1. **类 ANSYS 通用航空 CAE 求解内核 (`src/fluxvortex/kernel/`)**：与具体机型解耦，支持任意翼型（E378 / NACA / 自定义）、任意平面形状、可扩展工程材料库（复材碳管 / FDM 连续碳纤 / 金属 / 蒙皮）、任意多梁拓扑（直梁/阶梯梁/斜向交汇桁架）、6-DOF 三维空间桁架有限元、2D 多梁镂空翼肋有限元与 500 Hz 实时线性叠加应力算子、3D VLM 气动稳定性求解器及真实尺寸 Binary STL / URDF / 交互式 Three.js 三维浏览器导出。
-> 2. **V4.2 Cloud-Owl 气动与结构重构**：主碳梁由破坏前缘的 `4.5%c` 移至 **Eppler E378 最大相对弯度穹顶（`36.0%c`，相对弯度 `~8.0%c`）且全展严格藏于上表面之下（零凸出、净空 `≥ +1.0 mm`）**；副梁自翼根后缘区 **`76.0%c`** 斜向前伸并**在 `η = 0.90` 处与主梁物理刚接汇合**形成三维闭合三角 A 型双传力路径（主梁根部扭矩骤降 **`-55.1%`**，500 Hz 10 工况全 18 翼肋最劣安全系数提升至 **`Min SF = 3.57`**）。
-> 3. **机身主梁最前端基准 (`O_boom = (0, 0, 0)`) 全机三维坐标明细** + **FluxWeave / ROS 2 / MuJoCo 4.0.1 兼容真实尺寸 URDF (`38` 个二进制 STL / `39` 个几何体零警告)** 与交互式网页 3D 装配浏览器 (`v42_urdf_3d_viewer.html`)。
-
-![V4.2 Real-Scale URDF + Binary STL 3D Assembly 4-View (MuJoCo 4.0.1 Google Filament PBR)](artifacts/experiment/20261130_v42_triangulated_kernel/v42_real_urdf_3d_assembly_4view.png)
 
 ---
 
-## 1. 全局基准坐标系定义（`O_boom`）与 V4.2 结构气动验证总览
+## 0. V4.3 最新工程进展总览（前缘加强帕累托优化 + `9/10` 全任务 RL 突破）
+
+在 V4.2（`36%c` 下沉主梁 + `76%c→36%c` 斜副梁）的基础上，V4.3 针对 **`0..36%c` 前缘抗鼓包加强** 完成了轻质发泡壳（Bambu PLA-Aero / ASA-Aero）与碳管/定型膜（思路 1a/1b/1c）的定量气弹权衡，并锁定了**天然乳胶管卸载 + 双 `Ø3.0×2.0 mm` 空心碳管 + 分区 `75/50 µm` Mylar 前缘膜**的 V4.3 最优构型：
+
+* **为什么淘汰全展长 0.8 mm 发泡闭合 D 盒（PLA-Aero / ASA-Aero）**：PLA-Aero 热变形温度仅 `53–54°C`（户外易翘曲）；即便采用耐热 `85°C` 的 ASA-Aero，全展长 `0.8 mm` 闭合 D 盒双翼净增重高达 `+273.7 g`、`ΔI_xx = +49.2%`，且 Bredt-Batho 闭室效应令外翼扭转刚度 `GJ` 暴涨 `+166%`，锁死外翼被动旋前扭转（`12.7° → 6.4°`），在 36-DOF FSI 起飞仿真中直接饱和失速。
+* **V4.3 帕累托最优前缘架构（`make_v43_le_opt_cloudowl_wing()`）**：
+  1. **前缘随形空心碳管 (`0%c`, `Ø3.0×2.0 mm`, `η=0.04..0.96`)**：较 `Ø2.5` 实心杆轻 20%（`6.3 g`/翼）且弯曲刚度 `EI` 提升 `+48%`，`R=1.5 mm` 平滑贴合 E378 前缘半径。
+  2. **中鼻桁空心碳管 (`18%c`, `Ø3.0×2.0 mm`, `η=0.04..0.90`)**：将 `132 mm` 前缘薄膜跨距一分为二（双 `66 mm` 拱格），`6.0 g`/翼，全展严格藏于 E378 上翼面之下（零凸出）。
+  3. **展向分区 PET/Mylar 前缘定型膜 (`0..36%c`)**：内翼 `η=0..0.55` 采用 `75 µm` Mylar、外翼 `η=0.55..0.96` 采用 `50 µm` Mylar（替换前段 `Icarex PC31`）。
+  * **量化收益**：双翼仅净增重 **`+41.3 g`**（`+20.6 g`/翼，起飞全重 `3.996 kg`，`48V` 电池在滑轨后移 `2.2 mm` 至 `X=-209.1 mm` 锁定 **`SM = 25.4% MAC`**）；扑动惯量 `ΔI_xx` 仅 `+8.5%`（MJCF `+5.9%`），外翼 `ΔGJ` 仅 `+1.2%`；**前缘鼓包骤降 `-62%`（巡航 `1.98 → 0.75 mm`）与 `-59%`（爬升吸力峰 `2.84 → 1.16 mm`）**。
+* **V4.3 4 梁 3D FEM & 10 场景全任务 36-DOF PPO RL 验证**：
+  * **4 梁 3.375g 极限载荷 FEM**：单翼 4 梁重 `126.7 g`，最小安全系数 `Min SF = 3.96`（主梁 `3.96` / 斜副梁 `6.63` / 前缘管 `5.23` / `18%c` 中鼻桁 `17.40`，Brazier `7.89`）。
+  * **全任务 10 场景 PPO RL（`699,859` 步，超越 V4.2）**：**Strict PASS = `9/10`**（攻克 `+0.8 m/s` 侧风，仅 `+1.2 m/s` 顺风爬升未过）、**Zero-Crash = `9/10`**、**Tail-First 着陆 = `9/9`**、**全 10 场景触地碰撞 = `0` 次**、**500 Hz 18 肋最劣安全系数 `Min SF = 3.71`（疲劳寿命 `≥ 1.00 × 10⁷ h`）**。
+
+![V4.3 Real-Scale URDF/STL 3-View & Isometric CAD Blueprint](artifacts/experiment/20261130_v43_le_opt_rl/v43_real_urdf_3view_and_iso.png)
+
+![V4.3 Left-Wing 1:1 Engineering Planform Blueprint (O_boom Datum)](artifacts/experiment/20261130_v43_le_opt_rl/v43_left_wing_planform_blueprint.png)
+
+![V4.3 Leading-Edge Pareto Trade-Off & 4-Spar FEM Audit](artifacts/experiment/20261130_v43_le_opt_rl/v43_le_opt_pareto_and_4spar_audit.png)
+
+![V4.3 Full-Mission 10-Scenario PPO RL Audit Dashboard](artifacts/experiment/20261130_v43_le_opt_rl/v43_rl_mission_grandslam_dashboard.png)
+
+![V4.3 4-Spar Wing Live FSI & Tail-First Landing Macro Showcase](artifacts/experiment/20261130_v43_le_opt_rl/v43_fsi_and_4spar_wing_4panel.png)
+
+### V4.3 关键资产与复现命令
+
+* **完整 `O_boom` 坐标与 BOM JSON**：[`artifacts/experiment/20261130_v43_le_opt_rl/v43_boom_datum_coordinates_and_bom.json`](artifacts/experiment/20261130_v43_le_opt_rl/v43_boom_datum_coordinates_and_bom.json)
+* **真实尺寸 URDF & 3D 交互浏览器**：[`v43_cloudowl_le_opt.urdf`](artifacts/experiment/20261130_v43_le_opt_rl/urdf/v43_cloudowl_le_opt.urdf) | [`v43_urdf_3d_viewer.html`](artifacts/experiment/20261130_v43_le_opt_rl/urdf/v43_urdf_3d_viewer.html)
+* **高清 PBR 飞行视频（1280×720, 50 FPS）**：[`full_mission_v43_le_opt_filament_hd.mp4`](artifacts/experiment/20261130_v43_le_opt_rl/full_mission_v43_le_opt_filament_hd.mp4) | [`v43_le_opt_fsi_slowmo_hd.mp4`](artifacts/experiment/20261130_v43_le_opt_rl/v43_le_opt_fsi_slowmo_hd.mp4)
+* **一键复现命令**：
+  ```bash
+  PYTHONPATH=src pytest -p no:launch_testing tests/test_ansys_cae_kernel.py -v
+  python platform/codesign/build_v43_urdf_and_audit.py
+  python platform/codesign/build_v43_bom_and_3view.py
+  python platform/codesign/plot_v43_single_wing_planform.py
+  python platform/codesign/train_v43_le_opt_rl.py
+  python platform/codesign/render_v43_le_opt_filament.py
+  ```
+
+---
+
+## 1. 全局基准坐标系定义（`O_boom`）与 V4.2→V4.3 结构气动验证总览
+
+> 下文保留 V4.2 三角双梁基准验证与全量器件明细（V4.3 仅在机翼新增 `0%c`/`18%c` 双 `Ø3×2` 碳管与 `75/50 µm` 分区 Mylar，并将 `DEV-04` 48V 电池由 `X=-206.9 mm` 微调至 `-209.1 mm`，全机起飞重由 `3,954 g` 更新为 `3,996 g`；V4.3 完整明细详见 [`v43_boom_datum_coordinates_and_bom.json`](artifacts/experiment/20261130_v43_le_opt_rl/v43_boom_datum_coordinates_and_bom.json)）。
+
+![V4.2 Real-Scale URDF + Binary STL 3D Assembly 4-View (MuJoCo 4.0.1 Google Filament PBR)](artifacts/experiment/20261130_v42_triangulated_kernel/v42_real_urdf_3d_assembly_4view.png)
 
 ### 1.1 全局工程坐标系约定（机身主梁最前端基准）
 
