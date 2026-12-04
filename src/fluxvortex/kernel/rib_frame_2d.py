@@ -181,6 +181,13 @@ def build_general_hollowed_rib_2d(
         l_s = 1 + n_tr + idx_sec_tr
         _add(sec_center_node, u_s, h_cap * 1.20, "sec_collar_arm")
         _add(sec_center_node, l_s, h_cap * 1.20, "sec_collar_arm")
+        if getattr(rib_spec, "solid_interspar_web", False):
+            # Solid shear web bridging closely spaced main & secondary spars (e.g., V4.4 R5 @ eta=0.63, 35 mm gap!)
+            _add(0, sec_center_node, h_cap * 2.20, "solid_interspar_web")
+            _add(0, u_s, h_cap * 1.50, "solid_interspar_web")
+            _add(0, l_s, h_cap * 1.50, "solid_interspar_web")
+            _add(sec_center_node, u_m, h_cap * 1.50, "solid_interspar_web")
+            _add(sec_center_node, l_m, h_cap * 1.50, "solid_interspar_web")
 
     # Open trailing-edge camber batten (from truss aft tip to TE xi=1.00)
     te0 = 1 + 2 * n_tr

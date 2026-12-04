@@ -1,0 +1,198 @@
+{
+  "model": "FLUXVortex V4.4-C2 Coplanar 30 mm Main Spar Left Wing",
+  "datum": "O_boom = (0,0,0) mm at Foremost Tip of Fuselage Main Spine (+X fwd, +Y left, +Z up)",
+  "wing_symmetry_plane_z_mm": 48.0,
+  "main_spar_o_boom_mm": {
+    "root_eta0": [
+      -160.0,
+      35.0,
+      48.0
+    ],
+    "step1_eta039": [
+      -160.0,
+      476.09,
+      48.0
+    ],
+    "join_eta075": [
+      -160.0,
+      1052.9,
+      48.0
+    ],
+    "tip_eta096": [
+      -160.0,
+      1120.76,
+      48.0
+    ],
+    "sections": "Ø16×14 (0..0.39) -> Ø12×10 (0.39..0.75) -> Ø8×6 (0.75..0.96), ±45°/0° 3K roll-wrapped CFRP"
+  },
+  "oblique_rear_spar_o_boom_mm": {
+    "root_68pct": [
+      -379.36,
+      35.0,
+      48.0
+    ],
+    "step_eta039": [
+      -284.3,
+      476.09,
+      48.0
+    ],
+    "join_eta075": [
+      -160.0,
+      1052.9,
+      48.0
+    ],
+    "join_angle_deg": 12.16,
+    "sections": "Ø9×7 (0..0.39) -> Ø7×5 (0.39..0.75), ±45°/0° 3K roll-wrapped CFRP"
+  },
+  "le_rod": "Ø1.5 mm solid pultruded T700/T800 carbon rod along exact Cloud-Owl LE (xi=0.00, Z=+48.0 mm, eta=0..0.985)",
+  "ribs": [
+    {
+      "rib_idx": 0,
+      "eta": 0.03,
+      "y_o_boom_mm": 68.9,
+      "chord_mm": 366.7,
+      "w_y_mm": 2.0,
+      "h_cap_mm": 2.6,
+      "od_main_mm": 18.0,
+      "has_sec_spar": true,
+      "n_cutouts": 4,
+      "solid_interspar_web": false
+    },
+    {
+      "rib_idx": 1,
+      "eta": 0.15,
+      "y_o_boom_mm": 204.7,
+      "chord_mm": 367.0,
+      "w_y_mm": 2.0,
+      "h_cap_mm": 2.6,
+      "od_main_mm": 18.0,
+      "has_sec_spar": true,
+      "n_cutouts": 4,
+      "solid_interspar_web": false
+    },
+    {
+      "rib_idx": 2,
+      "eta": 0.27,
+      "y_o_boom_mm": 340.4,
+      "chord_mm": 367.0,
+      "w_y_mm": 2.0,
+      "h_cap_mm": 2.6,
+      "od_main_mm": 18.0,
+      "has_sec_spar": true,
+      "n_cutouts": 3,
+      "solid_interspar_web": false
+    },
+    {
+      "rib_idx": 3,
+      "eta": 0.39,
+      "y_o_boom_mm": 476.1,
+      "chord_mm": 365.6,
+      "w_y_mm": 2.0,
+      "h_cap_mm": 2.6,
+      "od_main_mm": 18.0,
+      "has_sec_spar": true,
+      "n_cutouts": 3,
+      "solid_interspar_web": false
+    },
+    {
+      "rib_idx": 4,
+      "eta": 0.51,
+      "y_o_boom_mm": 611.8,
+      "chord_mm": 363.4,
+      "w_y_mm": 2.4,
+      "h_cap_mm": 3.4,
+      "od_main_mm": 14.0,
+      "has_sec_spar": true,
+      "n_cutouts": 2,
+      "solid_interspar_web": false
+    },
+    {
+      "rib_idx": 5,
+      "eta": 0.63,
+      "y_o_boom_mm": 747.5,
+      "chord_mm": 369.9,
+      "w_y_mm": 2.6,
+      "h_cap_mm": 3.8,
+      "od_main_mm": 14.0,
+      "has_sec_spar": true,
+      "n_cutouts": 1,
+      "solid_interspar_web": true
+    },
+    {
+      "rib_idx": 6,
+      "eta": 0.75,
+      "y_o_boom_mm": 883.2,
+      "chord_mm": 359.9,
+      "w_y_mm": 2.6,
+      "h_cap_mm": 3.8,
+      "od_main_mm": 14.0,
+      "has_sec_spar": true,
+      "n_cutouts": 1,
+      "solid_interspar_web": true
+    },
+    {
+      "rib_idx": 7,
+      "eta": 0.86,
+      "y_o_boom_mm": 1007.7,
+      "chord_mm": 306.8,
+      "w_y_mm": 3.0,
+      "h_cap_mm": 4.8,
+      "od_main_mm": 10.0,
+      "has_sec_spar": false,
+      "n_cutouts": 2,
+      "solid_interspar_web": false
+    },
+    {
+      "rib_idx": 8,
+      "eta": 0.96,
+      "y_o_boom_mm": 1120.8,
+      "chord_mm": 192.6,
+      "w_y_mm": 2.2,
+      "h_cap_mm": 3.0,
+      "od_main_mm": 10.0,
+      "has_sec_spar": false,
+      "n_cutouts": 0,
+      "solid_interspar_web": false
+    }
+  ],
+  "step_verification": {
+    "structure_only": {
+      "step_path": "/home/exuber/CODE/CORE/pythonProject1/AUTORESEARCH/FLUXV_RUNS/v5m-fa8eaca/artifacts/experiment/20261202_v44_wing_30mm_coplanar/v44_c2_left_wing_structure_30mm_coplanar.stp",
+      "size_kb": 1988.2,
+      "n_brep_solids": 18,
+      "roundtrip_triangles": 387514,
+      "bounds_o_boom_mm": [
+        [
+          -496.71,
+          25.0,
+          35.4
+        ],
+        [
+          -117.38,
+          1149.04,
+          77.48
+        ]
+      ],
+      "glb_path": "/home/exuber/CODE/CORE/pythonProject1/AUTORESEARCH/FLUXV_RUNS/v5m-fa8eaca/artifacts/experiment/20261202_v44_wing_30mm_coplanar/v44_c2_left_wing_structure_30mm_coplanar.verify.glb"
+    },
+    "full_with_skin": {
+      "step_path": "/home/exuber/CODE/CORE/pythonProject1/AUTORESEARCH/FLUXV_RUNS/v5m-fa8eaca/artifacts/experiment/20261202_v44_wing_30mm_coplanar/v44_c2_left_wing_full_with_e378_skin.stp",
+      "size_kb": 2077.9,
+      "n_brep_solids": 19,
+      "roundtrip_triangles": 615920,
+      "bounds_o_boom_mm": [
+        [
+          -496.93,
+          25.0,
+          35.4
+        ],
+        [
+          -117.2,
+          1154.69,
+          77.73
+        ]
+      ],
+      "glb_path": "/home/exuber/CODE/CORE/pythonProject1/AUTORESEARCH/FLUXV_RUNS/v5m-fa8eaca/artifacts/experiment/20261202_v44_wing_30mm_coplanar/v44_c2_left_wing_full_with_e378_skin.verify.glb"
+    }
+  }
+}

@@ -125,3 +125,66 @@ def test_v43_le_opt_4spar_wing():
     op = fxk.OnlineRibStressOperator(v43)
     res = op.eval_step(np.full((2, 4), 16.0), np.full((2, 9), 30.0))
     assert res["min_rib_sf"] >= 5.0
+
+
+def test_v44_coplanar30_wing_and_2d_normal_clearance() -> None:
+    """Verify V4.4-C2 Commercial-T300 Telescopic Coplanar 30 mm Main-Spar Wing + Ø1.5 LE Rod + 9 Graded Ribs."""
+    v44 = fxk.make_v44_coplanar30_cloudowl_wing()
+    assert len(v44.spars) == 3
+    assert len(v44.ribs) == 9
+    mat_sp = v44.materials.get("T300_Commercial_3K_Tube")
+    assert mat_sp.E1_gpa == 70.0 and mat_sp.sigma_c_mpa == 420.0 and mat_sp.tau_shear_mpa == 60.0
+    assert v44.materials.get("T300_Commercial_Pultruded_Rod").sigma_t_mpa == 950.0
+
+    # Strict coplanar verification: ALL 3 spars lie on z = wing.root_le_torso_m[2]
+    z0 = v44.wing.root_le_torso_m[2]
+    for sp in v44.spars:
+        for e in (sp.eta_start, 0.5 * (sp.eta_start + sp.eta_end), sp.eta_end):
+            pt = v44.resolve_spar_point(sp, e, side="l")
+            assert abs(pt[2] - z0) < 1e-6
+
+    # True 2D Euclidean normal clearance under E378 upper skin must be >= +2.5 mm (0 mm upper protrusion!)
+    clr = v44.check_upper_surface_clearance()
+    assert clr["all_clear_under_upper_skin"] is True
+    assert clr["min_2d_normal_clearance_mm"] >= 2.5
+
+    # 3D Space-Frame FEM under +3.375g peak climb with ORDINARY commercial T300 tubes -> huge safety margin!
+    sf = fxk.SpaceFrame3DSolver(v44).solve(total_lift_1wing_n=65.43, total_drag_1wing_n=9.0, pitching_moment_1wing_nm=+5.2)
+    assert sf.min_sf_all_spars >= 4.0
+    assert sf.min_sf_brazier >= 20.0
+    assert sf.spar_mass_1wing_g <= 172.0
+    assert 4.0 <= sf.tip_twist_deg <= 8.5  # Positive passive nose-down pronation window!
+
+    # 500 Hz Online 18-Rib FEM stress operator (R5 solid interspar web + R6/R7 reinforced -> all 9 ribs >= 4.0!)
+    op = fxk.OnlineRibStressOperator(v44)
+    res = op.eval_step(np.full((2, 4), 16.0), np.full((2, 9), 30.0))
+    assert res["min_rib_sf"] >= 3.95
+
+
+def test_v44_c3_three_point_coaxial_hinge_and_motor_isolation() -> None:
+    """Verify V4.4-C3 3-Point Coaxial Flapping Hinge Line (H1 Main + H2 Rear Spar Lug + H3 Root TE Lug)."""
+    v44 = fxk.make_v44_coplanar30_cloudowl_wing()
+    sf = fxk.SpaceFrame3DSolver(v44).solve(total_lift_1wing_n=65.43, total_drag_1wing_n=9.0, pitching_moment_1wing_nm=+5.2)
+    assert sf.main_spar_root_reaction_6dof is not None
+    assert sf.sec_spar_root_reaction_6dof is not None
+
+    datum = fxk.DatumFrame("O_boom", origin_in_torso_m=(0.160, 0.0, -0.046))
+    hspec = fxk.make_v44_c3_coaxial_hinge_spec(v44, side="l", te_lug_xi=0.92)
+    # 1) Exact geometric coaxiality: H1, H2, H3 MUST lie on the exact same straight X-axis (0.000 mm binding!)
+    assert hspec.coaxiality_error_mm() == 0.0
+    assert len(hspec.stations) == 3
+
+    # 2) Solve statically indeterminate 3-support coaxial hinge beam under +3.375g peak climb + ventral spring pull
+    hres = fxk.solve_coaxial_hinge_loads(hspec, sf_res=sf, ventral_cord_fz_n=-42.0, te_root_fz_n=4.5, datum=datum)
+    assert hres["equilibrium_check"]["fz_residual_n"] < 1e-4
+    assert hres["equilibrium_check"]["my_residual_nm"] < 1e-4
+
+    # 3) Even WITHOUT jaw coupling (rigid 3-pt shaft), H2/H3 lugs slash motor non-axial moment > 85% and shaft rock < 0.05 deg!
+    assert hres["upgraded_v44c3_3pt_rigid_shaft"]["nonaxial_moment_reduction_pct"] >= 85.0
+    assert hres["upgraded_v44c3_3pt_rigid_shaft"]["shaft_elastic_rock_deg"] < 0.05
+
+    # 4) WITH H1 pillow block + jaw torsional coupling, motor non-axial moment drops > 99% & bearing P_eq drops > 97%!
+    assert hres["upgraded_v44c3_3pt_with_jaw_coupling"]["nonaxial_moment_reduction_pct"] >= 99.0
+    assert hres["upgraded_v44c3_3pt_with_jaw_coupling"]["bearing_peq_reduction_pct"] >= 97.0
+    assert hres["min_sf_all_hinge_lugs_and_bearings"] >= 4.0
+

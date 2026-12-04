@@ -84,6 +84,8 @@ class SpaceFrame3DResult:
     nodes_m: np.ndarray
     displacements_m: np.ndarray
     elements: list[dict[str, Any]]
+    main_spar_root_reaction_6dof: list[float] | None = None
+    sec_spar_root_reaction_6dof: list[float] | None = None
 
 
 class SpaceFrame3DSolver:
@@ -192,7 +194,8 @@ class SpaceFrame3DSolver:
                         d_tr = 0.016  # conservative effective truss cap separation
                         Iy_eff = 2.0 * (b_y * h_c * (0.5 * d_tr) ** 2)
                         Iz_eff = 2.0 * (h_c * (b_y ** 3) / 12.0)
-                        J_eff = 0.5 * min(Iy_eff, Iz_eff)
+                        # Free-floating contour rods (e.g., Ø1.5 mm LE rod) sit in rib pockets (translational support, no rigid torsion clamping)
+                        J_eff = 1e-12 if sec_sp.root_bc == "free" else 0.5 * min(Iy_eff, Iz_eff)
                         elements.append({
                             "kind": "rib_tie",
                             "spar_name": f"rib_{rb.rib_idx}",
@@ -241,7 +244,12 @@ class SpaceFrame3DSolver:
             fx_k = -total_drag_1wing_n * float(wt[k])
             my_k = pitching_moment_1wing_nm * float(wt[k])
             n_m = spar_node_map[main_sp.name][e]
-            sec_hits = [spar_node_map[sp.name][e] for sp in st.spars[1:] if e in spar_node_map[sp.name] and spar_node_map[sp.name][e] != n_m]
+            # Only load-bearing structural secondary spars (root_bc != "free") take the 28% lift / 35% torque split!
+            sec_hits = [
+                spar_node_map[sp.name][e]
+                for sp in st.spars[1:]
+                if sp.root_bc != "free" and e in spar_node_map[sp.name] and spar_node_map[sp.name][e] != n_m
+            ]
             if sec_hits:
                 F[6 * n_m + 0] += 0.75 * fx_k
                 F[6 * n_m + 2] += 0.72 * fz_k
@@ -325,16 +333,19 @@ class SpaceFrame3DSolver:
         tip_w_mm = float(u[6 * n_tip + 2] * 1000.0)
         tip_tw_deg = float(math.degrees(u[6 * n_tip + 4]))
 
-        # Root reactions
+        # Root reactions (full 6-DOF [Fx, Fy, Fz, Mx, My, Mz] exerted by supports on wing root)
         n_m0 = spar_node_map[main_sp.name][main_etas[0]]
+        main_react_6 = [round(float(R_react[6 * n_m0 + i]), 3) for i in range(6)]
         m_root_bend = math.hypot(float(R_react[6 * n_m0 + 3]), float(R_react[6 * n_m0 + 5]))
         m_root_tor = float(abs(R_react[6 * n_m0 + 4]))
         sec_react = [0.0, 0.0, 0.0]
+        sec_react_6 = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
         if len(st.spars) >= 2:
             sec0 = st.spars[1]
             sec_etas = sorted(spar_node_map[sec0.name].keys())
             n_s0 = spar_node_map[sec0.name][sec_etas[0]]
             sec_react = [round(float(R_react[6 * n_s0 + i]), 2) for i in range(3)]
+            sec_react_6 = [round(float(R_react[6 * n_s0 + i]), 3) for i in range(6)]
 
         return SpaceFrame3DResult(
             tip_deflection_z_mm=round(tip_w_mm, 2),
@@ -352,4 +363,6 @@ class SpaceFrame3DSolver:
             nodes_m=nodes_arr,
             displacements_m=u.reshape(n_nodes, 6),
             elements=[{k: v for k, v in el.items() if k not in ("mat", "T", "kl")} for el in elements],
+            main_spar_root_reaction_6dof=main_react_6,
+            sec_spar_root_reaction_6dof=sec_react_6,
         )

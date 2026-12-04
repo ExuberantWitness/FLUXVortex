@@ -22,6 +22,12 @@ from .exporters import (
     write_binary_stl,
 )
 from .geometry import AirfoilModel, DatumFrame, VTailGeometryModel, WingGeometryModel
+from .hinge_line import (
+    CoaxialHingeLineSpec,
+    HingeStationSpec,
+    make_v44_c3_coaxial_hinge_spec,
+    solve_coaxial_hinge_loads,
+)
 from .materials import DEFAULT_MATERIALS, MaterialCard, MaterialLibrary
 from .rib_frame_2d import (
     OnlineRibStressOperator,
@@ -38,14 +44,16 @@ from .structural_model import (
     WingStructureModel,
     make_v42_triangulated_cloudowl_wing,
     make_v43_le_opt_cloudowl_wing,
+    make_v44_coplanar30_cloudowl_wing,
 )
 
 __all__ = [
     "MaterialCard", "MaterialLibrary", "DEFAULT_MATERIALS",
     "DatumFrame", "AirfoilModel", "WingGeometryModel", "VTailGeometryModel",
     "TubeSectionStep", "SparSpec", "RibStationSpec", "WingStructureModel",
-    "make_v42_triangulated_cloudowl_wing", "make_v43_le_opt_cloudowl_wing",
+    "make_v42_triangulated_cloudowl_wing", "make_v43_le_opt_cloudowl_wing", "make_v44_coplanar30_cloudowl_wing",
     "SpaceFrame3DSolver", "SpaceFrame3DResult",
+    "HingeStationSpec", "CoaxialHingeLineSpec", "make_v44_c3_coaxial_hinge_spec", "solve_coaxial_hinge_loads",
     "RibFrame2DSolver", "OnlineRibStressOperator", "build_general_hollowed_rib_2d",
     "rainflow_count_astm_e1049", "palmgren_miner_fatigue",
     "AeroVLM3DSolver",

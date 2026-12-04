@@ -1,0 +1,447 @@
+{
+  "architecture": "FLUXVortex V4.4-C3 3-Point Coaxial Hinge (H1+H2+H3) + Commercial-T300 30 mm Wing Full Aircraft",
+  "datum_definition": {
+    "origin_name": "O_boom (Fuselage Main Carbon Spine Foremost Tip)",
+    "torso_offset_mm": [
+      160.0,
+      0.0,
+      -46.0
+    ],
+    "axes": "+X Forward, +Y Left Wing, +Z Upward"
+  },
+  "mtow_kg": 4.217,
+  "standing_cg_o_boom_mm": [
+    -215.89,
+    0.0,
+    50.21
+  ],
+  "cruise_tucked_cg_o_boom_mm": [
+    -220.03,
+    0.0,
+    14.12
+  ],
+  "vlm_neutral_point_o_boom_mm": [
+    -297.39,
+    0.0,
+    48.0
+  ],
+  "vlm_static_margin_pct": 25.0,
+  "coaxial_hinge_stations_o_boom_mm": {
+    "left": {
+      "H1_MAIN": [
+        -160.0,
+        35.0,
+        48.0
+      ],
+      "H2_REAR_SPAR": [
+        -379.36,
+        35.0,
+        48.0
+      ],
+      "H3_ROOT_TE": [
+        -467.37,
+        35.0,
+        48.0
+      ]
+    },
+    "right": {
+      "H1_MAIN": [
+        -160.0,
+        -35.0,
+        48.0
+      ],
+      "H2_REAR_SPAR": [
+        -379.36,
+        -35.0,
+        48.0
+      ],
+      "H3_ROOT_TE": [
+        -467.37,
+        -35.0,
+        48.0
+      ]
+    }
+  },
+  "bay_clearances_mm": {
+    "lumos_lr_centerline_gap_mm": 8.0,
+    "gimbal_to_lumos_mm": 141.0,
+    "lumos_to_h1_coupling_space_mm": 13.0,
+    "h1_pillow_to_battery_mm": 38.9,
+    "battery_to_bulkhead_f2_mm": 19.4,
+    "vtx_in_f2_f3_bay_margin_mm": 2.0
+  },
+  "rl_headline": {
+    "strict_pass_10": 9,
+    "zero_crash_10": 9,
+    "tail_first_10": 9,
+    "total_strikes_10": 0,
+    "min_wingtip_z_10_m": 0.289,
+    "min_gimbal_z_10_m": 0.101,
+    "worst_of_10_rib_sf": 2.92,
+    "worst_of_10_fatigue_hours": 8253000.0,
+    "worst_of_10_hinge_lug_sf": 4.13,
+    "peak_500hz_motor_nonax_base_nm": 55.2,
+    "peak_500hz_motor_nonax_c3_rigid_nm": 4.444,
+    "peak_500hz_motor_nonax_c3_coupled_nm": 0.089,
+    "nominal_sim_cruise_power_w": 222.7,
+    "nominal_sim_48v_endurance_min": 50.8,
+    "total_ppo_steps": 755323,
+    "wall_time_s": 1056.0
+  },
+  "equipment_bom": [
+    {
+      "id": "DEV-01",
+      "name": "3-Axis Stabilized Nose Gimbal (三轴稳像云台)",
+      "qty": 1,
+      "mass_g": 177.0,
+      "pos_o_boom_mm": [
+        85.0,
+        0.0,
+        -4.0
+      ],
+      "dims_mm": "Ø64 球体 + Ø30×18 镜头",
+      "notes": "机头前舱壁，尾先着陆离地安全"
+    },
+    {
+      "id": "DEV-02",
+      "name": "LUMOS-P-60-30 左翼主扑动电机 (严格同轴 Y=+35 mm)",
+      "qty": 1,
+      "mass_g": 570.0,
+      "pos_o_boom_mm": [
+        -113.0,
+        35.0,
+        48.0
+      ],
+      "dims_mm": "Ø62 × 50 mm (48V 30:1, 60 N·m)",
+      "notes": "前置 H1 之前 @ O_boom (-113, +35, +48) mm，左右双电机中心净空 +8 mm 零干涉，经 13 mm 柔性联轴器纯扭矩驱动主轴"
+    },
+    {
+      "id": "DEV-03",
+      "name": "LUMOS-P-60-30 右翼主扑动电机 (严格同轴 Y=-35 mm)",
+      "qty": 1,
+      "mass_g": 570.0,
+      "pos_o_boom_mm": [
+        -113.0,
+        -35.0,
+        48.0
+      ],
+      "dims_mm": "Ø62 × 50 mm (48V 30:1, 60 N·m)",
+      "notes": "右翼对称同轴去耦直驱，非轴向弯矩降低 99.84%–99.94%"
+    },
+    {
+      "id": "DEV-04",
+      "name": "48V 222Wh 动力电池包 (居中零干涉滑轨配平)",
+      "qty": 1,
+      "mass_g": 500.0,
+      "pos_o_boom_mm": [
+        -286.9,
+        0.0,
+        34.0
+      ],
+      "dims_mm": "140 × 64 × 48 mm (±20 mm 滑轨)",
+      "notes": "前距 H1 轴承座 +38.9 mm、后距 F2 副梁隔框 +19.4 mm，零配重锁定 SM=25.0–25.3%"
+    },
+    {
+      "id": "DEV-05",
+      "name": "飞控 + IMU + 双路 CAN-FD (重心上方减振甲板)",
+      "qty": 1,
+      "mass_g": 100.0,
+      "pos_o_boom_mm": [
+        -255.0,
+        0.0,
+        74.0
+      ],
+      "dims_mm": "72 × 46 × 22 mm",
+      "notes": "紧邻整机重心正上方减振甲板，最小化 IMU 杆臂加速干扰"
+    },
+    {
+      "id": "DEV-06",
+      "name": "三合一数字图传 / 数传 / 遥控链路 (F2–F3 后航电舱)",
+      "qty": 1,
+      "mass_g": 132.0,
+      "pos_o_boom_mm": [
+        -423.4,
+        0.0,
+        36.0
+      ],
+      "dims_mm": "78 × 48 × 18 mm",
+      "notes": "防振内嵌于 F2 与 F3 碳纤隔框之间 (O_boom X=-423.4 mm)，完美平衡前置双 LUMOS 重心"
+    },
+    {
+      "id": "DEV-07",
+      "name": "三点同轴铰链支承体系 (F1/F2/F3 隔框 + H1 6802 / H2 608 / H3 625 + 双联轴器)",
+      "qty": 1,
+      "mass_g": 118.0,
+      "pos_o_boom_mm": {
+        "H1_L": [
+          -160.0,
+          35.0,
+          48.0
+        ],
+        "H2_L": [
+          -379.36,
+          35.0,
+          48.0
+        ],
+        "H3_L": [
+          -467.37,
+          35.0,
+          48.0
+        ]
+      },
+      "dims_mm": "H1 6802-2RS+联轴器 @ -160 | H2 副梁双耳片 608-2RS(Ø8销) @ -379.4 | H3 后缘双耳片 625-2RS(Ø5销) @ -467.4",
+      "notes": "三点严格共线于 (Y=±35, Z=+48) mm 扑动轴 (同轴误差 0.000 mm)，500 Hz 实测满载起跳非轴向弯矩降 91.8%–99.84%，耳片轴承全工况最小 SF≥4.13 (静载 30.9)"
+    },
+    {
+      "id": "DEV-08",
+      "name": "Unitree J288 髋滚转舵机 + 5:1 减速箱 (左/右)",
+      "qty": 2,
+      "mass_g": 136.0,
+      "pos_o_boom_mm": {
+        "left": [
+          -231.0,
+          78.3,
+          -37.4
+        ],
+        "right": [
+          -231.0,
+          -78.3,
+          -37.4
+        ]
+      },
+      "dims_mm": "20×34×26 mm + Ø30×32 mm 外壳",
+      "notes": "髋关节外摆轴"
+    },
+    {
+      "id": "DEV-09",
+      "name": "LM-N-3806-25 髋俯仰电机 (左/右)",
+      "qty": 2,
+      "mass_g": 386.0,
+      "pos_o_boom_mm": {
+        "left": [
+          -231.0,
+          78.3,
+          -37.4
+        ],
+        "right": [
+          -231.0,
+          -78.3,
+          -37.4
+        ]
+      },
+      "dims_mm": "Ø42 × 46.4 mm (2.7/9.0 N·m)",
+      "notes": "48V CAN-FD 25:1"
+    },
+    {
+      "id": "DEV-10",
+      "name": "LM-N-3806-25 膝关节近端电机 (左/右)",
+      "qty": 2,
+      "mass_g": 386.0,
+      "pos_o_boom_mm": {
+        "left": [
+          -267.0,
+          78.3,
+          -47.4
+        ],
+        "right": [
+          -267.0,
+          -78.3,
+          -47.4
+        ]
+      },
+      "dims_mm": "Ø42 × 46.4 mm (并置髋部减惯量)",
+      "notes": "同步带驱动 + 3.6 N·m/rad 弹性腱"
+    },
+    {
+      "id": "DEV-11",
+      "name": "反曲双足机构 (站立态)",
+      "qty": 2,
+      "mass_g": 135.5,
+      "pos_o_boom_mm": {
+        "hip_l": [
+          -231.0,
+          78.3,
+          -37.4
+        ],
+        "knee_l": [
+          -361.27,
+          78.3,
+          -211.2
+        ],
+        "foot_center_l": [
+          -223.0,
+          78.3,
+          -422.72
+        ],
+        "foot_contact_l": [
+          -223.0,
+          78.3,
+          -444.72
+        ]
+      },
+      "dims_mm": "大腿 Ø14×12×217 mm; 小腿 Ø12×10×253 mm; 足球 Ø44 mm",
+      "notes": "巡航向后水平全收折"
+    },
+    {
+      "id": "DEV-12",
+      "name": "机身碳纤维主龙骨脊梁",
+      "qty": 1,
+      "mass_g": 136.0,
+      "pos_o_boom_mm": {
+        "origin_tip": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "bend_knee": [
+          -610.0,
+          0.0,
+          0.0
+        ],
+        "aft_end": [
+          -1350.0,
+          0.0,
+          100.0
+        ]
+      },
+      "dims_mm": "前段 Ø22×20 (610 mm) + 后上翘段 Ø21×19 (747 mm)",
+      "notes": "最前端为基准原点 O_boom，直连 F1/F2/F3 三隔框承载全机铰链载荷"
+    },
+    {
+      "id": "DEV-13",
+      "name": "调谐天然乳胶卸载拉索 (左/右, k=4.50 N·m/rad)",
+      "qty": 2,
+      "mass_g": 48.0,
+      "pos_o_boom_mm": {
+        "belly_l": [
+          -160.0,
+          20.0,
+          -22.0
+        ],
+        "wing_horn_l": [
+          -160.0,
+          235.0,
+          33.0
+        ]
+      },
+      "dims_mm": "天然乳胶管束 (k=4.50 N·m/rad, q_eq=-35°)",
+      "notes": "巡航 RMS 转矩降 24%、峰值降 20%，显著延长 48V 222Wh 续航"
+    },
+    {
+      "id": "DEV-14",
+      "name": "V4.4-C3 普通 T300 水平共面 30mm 机翼总成 (左+右)",
+      "qty": 2,
+      "mass_g": 594.4,
+      "pos_o_boom_mm": {
+        "root_le_l": [
+          -130.0,
+          35.0,
+          48.0
+        ],
+        "main_spar_root_l": [
+          -160.0,
+          35.0,
+          48.0
+        ],
+        "y_join_l": [
+          -160.0,
+          1052.9,
+          48.0
+        ]
+      },
+      "dims_mm": "展长 2262 mm, 普通 T300 直插主梁 Ø18×14→14×10→10×8 @ 30mm, 副梁 Ø10×8→8×6 (68%→η=0.90), Ø1.5 前缘杆, 9 级配肋",
+      "notes": "单翼 297.2 g (主梁 SF=4.06, 副梁 SF=4.27, Brazier SF=22.7, 零定制衬套)"
+    },
+    {
+      "id": "DEV-15",
+      "name": "全机重心 CG 与 3D VLM 中性点 NP",
+      "qty": 1,
+      "mass_g": 4216.8,
+      "pos_o_boom_mm": {
+        "standing_cg": [
+          -215.89,
+          0.0,
+          50.21
+        ],
+        "cruise_tucked_cg": [
+          -220.03,
+          0.0,
+          14.12
+        ],
+        "vlm_neutral_point": [
+          -297.39,
+          0.0,
+          48.0
+        ]
+      },
+      "dims_mm": "MTOW=4.217 kg | 3D VLM SM=25.00% MAC",
+      "notes": "零配重严格匹配站立与巡航气动配平"
+    }
+  ],
+  "vtail_corners": {
+    "left_blade": {
+      "root_le_mm": [
+        -1151.0,
+        6.0,
+        110.0
+      ],
+      "root_te_mm": [
+        -1387.0,
+        6.0,
+        110.0
+      ],
+      "tip_le_mm": [
+        -1214.0,
+        336.0,
+        386.9
+      ],
+      "tip_te_mm": [
+        -1378.0,
+        336.0,
+        386.9
+      ],
+      "hinge_root_mm": [
+        -1297.32,
+        6.0,
+        110.0
+      ],
+      "hinge_tip_mm": [
+        -1315.68,
+        336.0,
+        386.9
+      ]
+    },
+    "right_blade": {
+      "root_le_mm": [
+        -1151.0,
+        -6.0,
+        110.0
+      ],
+      "root_te_mm": [
+        -1387.0,
+        -6.0,
+        110.0
+      ],
+      "tip_le_mm": [
+        -1214.0,
+        -336.0,
+        386.9
+      ],
+      "tip_te_mm": [
+        -1378.0,
+        -336.0,
+        386.9
+      ],
+      "hinge_root_mm": [
+        -1297.32,
+        -6.0,
+        110.0
+      ],
+      "hinge_tip_mm": [
+        -1315.68,
+        -336.0,
+        386.9
+      ]
+    }
+  }
+}

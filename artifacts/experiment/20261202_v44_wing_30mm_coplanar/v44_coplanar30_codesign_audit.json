@@ -1,0 +1,883 @@
+{
+  "architecture": "V4.4-C3 3-Point Coaxial Hinge (H1+H2+H3) + Commercial-T300 Telescopic 30 mm Wing",
+  "mass_and_inertia": {
+    "v43": {
+      "spar_mass_g": 126.76,
+      "rib_mass_g": 103.17,
+      "skeleton_mass_g": 229.93,
+      "skin_mass_g": 20.91,
+      "fittings_mass_g": 16.0,
+      "total_1wing_mass_g": 266.84,
+      "total_1wing_ixx_gm2": 96.84,
+      "skeleton_ixx_gm2": 84.97,
+      "spar_breakdown": {
+        "main_spar": {
+          "mass_g": 73.85,
+          "ixx_gm2": 22.55
+        },
+        "oblique_rear_spar": {
+          "mass_g": 40.65,
+          "ixx_gm2": 12.71
+        },
+        "le_carbon_tube": {
+          "mass_g": 6.33,
+          "ixx_gm2": 2.6
+        },
+        "nose_stringer_18c": {
+          "mass_g": 5.93,
+          "ixx_gm2": 2.15
+        }
+      }
+    },
+    "v44": {
+      "spar_mass_g": 166.63,
+      "rib_mass_g": 107.88,
+      "skeleton_mass_g": 274.51,
+      "skin_mass_g": 12.54,
+      "fittings_mass_g": 10.5,
+      "total_1wing_mass_g": 297.55,
+      "total_1wing_ixx_gm2": 109.15,
+      "skeleton_ixx_gm2": 101.26,
+      "spar_breakdown": {
+        "main_spar": {
+          "mass_g": 124.52,
+          "ixx_gm2": 34.13
+        },
+        "oblique_rear_spar": {
+          "mass_g": 39.12,
+          "ixx_gm2": 12.3
+        },
+        "le_carbon_rod": {
+          "mass_g": 2.99,
+          "ixx_gm2": 1.24
+        }
+      }
+    },
+    "delta_1wing_mass_g": 30.71,
+    "delta_pair_mass_g": 61.42,
+    "delta_ixx_pct": 12.7,
+    "coaxial_hinge_and_bulkheads_mass_g": 118.0,
+    "v44_mtow_kg": 4.217
+  },
+  "upper_skin_clearance": {
+    "v43": {
+      "all_clear_under_upper_skin": true,
+      "min_clearance_mm": 0.2,
+      "min_clearance_location": "le_carbon_tube@eta=0.04(xi=0.00)",
+      "min_2d_normal_clearance_mm": 0.5,
+      "min_2d_normal_location": "nose_stringer_18c@eta=0.15(xi=0.18)"
+    },
+    "v44": {
+      "all_clear_under_upper_skin": true,
+      "min_clearance_mm": 0.0,
+      "min_clearance_location": "le_carbon_rod@eta=0.00(xi=0.00)",
+      "min_2d_normal_clearance_mm": 2.69,
+      "min_2d_normal_location": "main_spar@eta=0.00(xi=0.08)"
+    }
+  },
+  "coaxial_hinge_and_motor_isolation": {
+    "climb_3375g_with_cord": {
+      "coaxiality_error_mm": 0.0,
+      "hinge_baseline_h1_h2_mm": 219.36,
+      "hinge_baseline_h1_h3_mm": 307.37,
+      "equilibrium_check": {
+        "fz_residual_n": 0.0,
+        "my_residual_nm": 0.0
+      },
+      "applied_wing_root_loads": {
+        "axial_flap_torque_mx_nm": 40.43,
+        "drag_thrust_fx_n": -9.0,
+        "vertical_shear_fz_tot_n": 27.93,
+        "lateral_shear_fy_tot_n": 0.0,
+        "pitch_overturning_my_nm": 8.18,
+        "yaw_overturning_mz_nm": 5.56,
+        "combined_nonaxial_moment_nm": 9.89
+      },
+      "baseline_v44c2_cantilever_motor": {
+        "motor_nonaxial_moment_nm": 9.89,
+        "motor_radial_shear_n": 27.93,
+        "motor_internal_bearing_couple_n": 549.3,
+        "motor_equivalent_bearing_load_n": 577.2,
+        "shaft_elastic_rock_deg": 0.833
+      },
+      "upgraded_v44c3_3pt_rigid_shaft": {
+        "motor_nonaxial_moment_nm": 0.29,
+        "motor_radial_shear_n": 25.7,
+        "motor_equivalent_bearing_load_n": 41.8,
+        "nonaxial_moment_reduction_pct": 97.1,
+        "bearing_l10_life_multiplier": 2640.1,
+        "shaft_elastic_rock_deg": 0.0244
+      },
+      "upgraded_v44c3_3pt_with_jaw_coupling": {
+        "motor_nonaxial_moment_nm": 0.0058,
+        "motor_radial_shear_n": 0.77,
+        "motor_equivalent_bearing_load_n": 1.09,
+        "nonaxial_moment_reduction_pct": 99.94,
+        "bearing_peq_reduction_pct": 99.81,
+        "bearing_l10_life_multiplier": 99999.0,
+        "shaft_elastic_rock_deg": 0.0244
+      },
+      "min_sf_all_hinge_lugs_and_bearings": 33.16,
+      "stations": [
+        {
+          "station_id": "H1_MAIN",
+          "name": "主梁外置轴承座 + 柔性联轴器 (Bulkhead F1)",
+          "xi_root": 0.0818,
+          "pos_torso_m": [
+            0.0,
+            0.035,
+            0.002
+          ],
+          "pos_o_boom_mm": [
+            -160.0,
+            35.0,
+            48.0
+          ],
+          "bearing_code": "6802-2RS (Ø15×24×5)",
+          "pin_od_mm": 15.0,
+          "reaction_fz_n": -8.88,
+          "reaction_fy_n": 24.07,
+          "reaction_rad_n": 25.66,
+          "deflection_mm": 0.0053,
+          "slope_deg": 0.0244,
+          "safety_factors": {
+            "radial_load_n": 25.66,
+            "sf_pin_shear": 99.9,
+            "sf_lug_bearing": 99.9,
+            "sf_lug_tearout": 99.9,
+            "sf_lug_net_tension": 99.9,
+            "sf_ball_bearing_c0": 48.72,
+            "min_sf": 48.72
+          }
+        },
+        {
+          "station_id": "H2_REAR_SPAR",
+          "name": "副梁机身双耳片铰链 (68%c, Bulkhead F2)",
+          "xi_root": 0.68,
+          "pos_torso_m": [
+            -0.21936,
+            0.035,
+            0.002
+          ],
+          "pos_o_boom_mm": [
+            -379.36,
+            35.0,
+            48.0
+          ],
+          "bearing_code": "608-2RS (Ø8×22×7)",
+          "pin_od_mm": 8.0,
+          "reaction_fz_n": 35.65,
+          "reaction_fy_n": -20.9,
+          "reaction_rad_n": 41.32,
+          "deflection_mm": 0.0129,
+          "slope_deg": 0.0078,
+          "safety_factors": {
+            "radial_load_n": 41.32,
+            "sf_pin_shear": 99.9,
+            "sf_lug_bearing": 99.9,
+            "sf_lug_tearout": 99.9,
+            "sf_lug_net_tension": 99.9,
+            "sf_ball_bearing_c0": 33.16,
+            "min_sf": 33.16
+          }
+        },
+        {
+          "station_id": "H3_ROOT_TE",
+          "name": "后缘机身双耳片铰链 (92%c, Bulkhead F3)",
+          "xi_root": 0.92,
+          "pos_torso_m": [
+            -0.30737,
+            0.035,
+            0.002
+          ],
+          "pos_o_boom_mm": [
+            -467.37,
+            35.0,
+            48.0
+          ],
+          "bearing_code": "625-2RS (Ø5×16×5)",
+          "pin_od_mm": 5.0,
+          "reaction_fz_n": 1.16,
+          "reaction_fy_n": -3.18,
+          "reaction_rad_n": 3.38,
+          "deflection_mm": 0.0018,
+          "slope_deg": 0.0075,
+          "safety_factors": {
+            "radial_load_n": 3.38,
+            "sf_pin_shear": 99.9,
+            "sf_lug_bearing": 99.9,
+            "sf_lug_tearout": 99.9,
+            "sf_lug_net_tension": 99.9,
+            "sf_ball_bearing_c0": 99.9,
+            "min_sf": 99.9
+          }
+        }
+      ]
+    },
+    "climb_3375g_no_cord": {
+      "coaxiality_error_mm": 0.0,
+      "hinge_baseline_h1_h2_mm": 219.36,
+      "hinge_baseline_h1_h3_mm": 307.37,
+      "equilibrium_check": {
+        "fz_residual_n": 0.0,
+        "my_residual_nm": 0.0
+      },
+      "applied_wing_root_loads": {
+        "axial_flap_torque_mx_nm": 40.43,
+        "drag_thrust_fx_n": -9.0,
+        "vertical_shear_fz_tot_n": 69.93,
+        "lateral_shear_fy_tot_n": 0.0,
+        "pitch_overturning_my_nm": 8.18,
+        "yaw_overturning_mz_nm": 5.56,
+        "combined_nonaxial_moment_nm": 9.89
+      },
+      "baseline_v44c2_cantilever_motor": {
+        "motor_nonaxial_moment_nm": 9.89,
+        "motor_radial_shear_n": 69.93,
+        "motor_internal_bearing_couple_n": 549.3,
+        "motor_equivalent_bearing_load_n": 619.2,
+        "shaft_elastic_rock_deg": 0.833
+      },
+      "upgraded_v44c3_3pt_rigid_shaft": {
+        "motor_nonaxial_moment_nm": 0.265,
+        "motor_radial_shear_n": 40.4,
+        "motor_equivalent_bearing_load_n": 55.2,
+        "nonaxial_moment_reduction_pct": 97.3,
+        "bearing_l10_life_multiplier": 1415.5,
+        "shaft_elastic_rock_deg": 0.0223
+      },
+      "upgraded_v44c3_3pt_with_jaw_coupling": {
+        "motor_nonaxial_moment_nm": 0.0053,
+        "motor_radial_shear_n": 1.21,
+        "motor_equivalent_bearing_load_n": 1.51,
+        "nonaxial_moment_reduction_pct": 99.95,
+        "bearing_peq_reduction_pct": 99.76,
+        "bearing_l10_life_multiplier": 99999.0,
+        "shaft_elastic_rock_deg": 0.0223
+      },
+      "min_sf_all_hinge_lugs_and_bearings": 30.93,
+      "stations": [
+        {
+          "station_id": "H1_MAIN",
+          "name": "主梁外置轴承座 + 柔性联轴器 (Bulkhead F1)",
+          "xi_root": 0.0818,
+          "pos_torso_m": [
+            0.0,
+            0.035,
+            0.002
+          ],
+          "pos_o_boom_mm": [
+            -160.0,
+            35.0,
+            48.0
+          ],
+          "bearing_code": "6802-2RS (Ø15×24×5)",
+          "pin_od_mm": 15.0,
+          "reaction_fz_n": 32.46,
+          "reaction_fy_n": 24.07,
+          "reaction_rad_n": 40.42,
+          "deflection_mm": 0.0084,
+          "slope_deg": 0.0223,
+          "safety_factors": {
+            "radial_load_n": 40.42,
+            "sf_pin_shear": 99.9,
+            "sf_lug_bearing": 99.9,
+            "sf_lug_tearout": 99.9,
+            "sf_lug_net_tension": 99.9,
+            "sf_ball_bearing_c0": 30.93,
+            "min_sf": 30.93
+          }
+        },
+        {
+          "station_id": "H2_REAR_SPAR",
+          "name": "副梁机身双耳片铰链 (68%c, Bulkhead F2)",
+          "xi_root": 0.68,
+          "pos_torso_m": [
+            -0.21936,
+            0.035,
+            0.002
+          ],
+          "pos_o_boom_mm": [
+            -379.36,
+            35.0,
+            48.0
+          ],
+          "bearing_code": "608-2RS (Ø8×22×7)",
+          "pin_od_mm": 8.0,
+          "reaction_fz_n": 37.95,
+          "reaction_fy_n": -20.9,
+          "reaction_rad_n": 43.32,
+          "deflection_mm": 0.0135,
+          "slope_deg": 0.0091,
+          "safety_factors": {
+            "radial_load_n": 43.32,
+            "sf_pin_shear": 99.9,
+            "sf_lug_bearing": 99.9,
+            "sf_lug_tearout": 99.9,
+            "sf_lug_net_tension": 99.9,
+            "sf_ball_bearing_c0": 31.62,
+            "min_sf": 31.62
+          }
+        },
+        {
+          "station_id": "H3_ROOT_TE",
+          "name": "后缘机身双耳片铰链 (92%c, Bulkhead F3)",
+          "xi_root": 0.92,
+          "pos_torso_m": [
+            -0.30737,
+            0.035,
+            0.002
+          ],
+          "pos_o_boom_mm": [
+            -467.37,
+            35.0,
+            48.0
+          ],
+          "bearing_code": "625-2RS (Ø5×16×5)",
+          "pin_od_mm": 5.0,
+          "reaction_fz_n": -0.48,
+          "reaction_fy_n": -3.18,
+          "reaction_rad_n": 3.21,
+          "deflection_mm": 0.0017,
+          "slope_deg": 0.0082,
+          "safety_factors": {
+            "radial_load_n": 3.21,
+            "sf_pin_shear": 99.9,
+            "sf_lug_bearing": 99.9,
+            "sf_lug_tearout": 99.9,
+            "sf_lug_net_tension": 99.9,
+            "sf_ball_bearing_c0": 99.9,
+            "min_sf": 99.9
+          }
+        }
+      ]
+    },
+    "neg_gust_15g": {
+      "coaxiality_error_mm": 0.0,
+      "hinge_baseline_h1_h2_mm": 219.36,
+      "hinge_baseline_h1_h3_mm": 307.37,
+      "equilibrium_check": {
+        "fz_residual_n": 0.0,
+        "my_residual_nm": 0.0
+      },
+      "applied_wing_root_loads": {
+        "axial_flap_torque_mx_nm": 17.92,
+        "drag_thrust_fx_n": -5.0,
+        "vertical_shear_fz_tot_n": -31.0,
+        "lateral_shear_fy_tot_n": 0.0,
+        "pitch_overturning_my_nm": -3.32,
+        "yaw_overturning_mz_nm": 3.09,
+        "combined_nonaxial_moment_nm": 4.53
+      },
+      "baseline_v44c2_cantilever_motor": {
+        "motor_nonaxial_moment_nm": 4.53,
+        "motor_radial_shear_n": 31.0,
+        "motor_internal_bearing_couple_n": 251.9,
+        "motor_equivalent_bearing_load_n": 282.9,
+        "shaft_elastic_rock_deg": 0.382
+      },
+      "upgraded_v44c3_3pt_rigid_shaft": {
+        "motor_nonaxial_moment_nm": 0.117,
+        "motor_radial_shear_n": 20.7,
+        "motor_equivalent_bearing_load_n": 27.2,
+        "nonaxial_moment_reduction_pct": 97.4,
+        "bearing_l10_life_multiplier": 1124.6,
+        "shaft_elastic_rock_deg": 0.0099
+      },
+      "upgraded_v44c3_3pt_with_jaw_coupling": {
+        "motor_nonaxial_moment_nm": 0.0023,
+        "motor_radial_shear_n": 0.62,
+        "motor_equivalent_bearing_load_n": 0.75,
+        "nonaxial_moment_reduction_pct": 99.95,
+        "bearing_peq_reduction_pct": 99.73,
+        "bearing_l10_life_multiplier": 99999.0,
+        "shaft_elastic_rock_deg": 0.0099
+      },
+      "min_sf_all_hinge_lugs_and_bearings": 60.42,
+      "stations": [
+        {
+          "station_id": "H1_MAIN",
+          "name": "主梁外置轴承座 + 柔性联轴器 (Bulkhead F1)",
+          "xi_root": 0.0818,
+          "pos_torso_m": [
+            0.0,
+            0.035,
+            0.002
+          ],
+          "pos_o_boom_mm": [
+            -160.0,
+            35.0,
+            48.0
+          ],
+          "bearing_code": "6802-2RS (Ø15×24×5)",
+          "pin_od_mm": 15.0,
+          "reaction_fz_n": -15.79,
+          "reaction_fy_n": 13.37,
+          "reaction_rad_n": 20.69,
+          "deflection_mm": 0.0043,
+          "slope_deg": 0.0099,
+          "safety_factors": {
+            "radial_load_n": 20.69,
+            "sf_pin_shear": 99.9,
+            "sf_lug_bearing": 99.9,
+            "sf_lug_tearout": 99.9,
+            "sf_lug_net_tension": 99.9,
+            "sf_ball_bearing_c0": 60.42,
+            "min_sf": 60.42
+          }
+        },
+        {
+          "station_id": "H2_REAR_SPAR",
+          "name": "副梁机身双耳片铰链 (68%c, Bulkhead F2)",
+          "xi_root": 0.68,
+          "pos_torso_m": [
+            -0.21936,
+            0.035,
+            0.002
+          ],
+          "pos_o_boom_mm": [
+            -379.36,
+            35.0,
+            48.0
+          ],
+          "bearing_code": "608-2RS (Ø8×22×7)",
+          "pin_od_mm": 8.0,
+          "reaction_fz_n": -15.41,
+          "reaction_fy_n": -11.61,
+          "reaction_rad_n": 19.29,
+          "deflection_mm": 0.006,
+          "slope_deg": 0.0038,
+          "safety_factors": {
+            "radial_load_n": 19.29,
+            "sf_pin_shear": 99.9,
+            "sf_lug_bearing": 99.9,
+            "sf_lug_tearout": 99.9,
+            "sf_lug_net_tension": 99.9,
+            "sf_ball_bearing_c0": 71.01,
+            "min_sf": 71.01
+          }
+        },
+        {
+          "station_id": "H3_ROOT_TE",
+          "name": "后缘机身双耳片铰链 (92%c, Bulkhead F3)",
+          "xi_root": 0.92,
+          "pos_torso_m": [
+            -0.30737,
+            0.035,
+            0.002
+          ],
+          "pos_o_boom_mm": [
+            -467.37,
+            35.0,
+            48.0
+          ],
+          "bearing_code": "625-2RS (Ø5×16×5)",
+          "pin_od_mm": 5.0,
+          "reaction_fz_n": 0.2,
+          "reaction_fy_n": -1.77,
+          "reaction_rad_n": 1.78,
+          "deflection_mm": 0.0009,
+          "slope_deg": 0.0036,
+          "safety_factors": {
+            "radial_load_n": 1.78,
+            "sf_pin_shear": 99.9,
+            "sf_lug_bearing": 99.9,
+            "sf_lug_tearout": 99.9,
+            "sf_lug_net_tension": 99.9,
+            "sf_ball_bearing_c0": 99.9,
+            "min_sf": 99.9
+          }
+        }
+      ]
+    }
+  },
+  "spaceframe_3d": {
+    "v43_climb_3375g": {
+      "tip_deflection_z_mm": 50.94,
+      "tip_twist_deg": -7.91,
+      "min_sf_all_spars": 4.2,
+      "min_sf_brazier": 7.92
+    },
+    "v44_climb_3375g": {
+      "tip_deflection_z_mm": 59.47,
+      "tip_twist_deg": 4.97,
+      "min_sf_all_spars": 4.06,
+      "min_sf_brazier": 22.68,
+      "per_spar": {
+        "main_spar": {
+          "max_sigma_mpa": 96.88,
+          "max_tau_mpa": 9.41,
+          "max_M_nm": 35.1,
+          "max_N_n": 20.54,
+          "min_sf": 4.06,
+          "min_sf_brazier": 24.81
+        },
+        "oblique_rear_spar": {
+          "max_sigma_mpa": 93.83,
+          "max_tau_mpa": 6.69,
+          "max_M_nm": 5.4,
+          "max_N_n": 19.8,
+          "min_sf": 4.27,
+          "min_sf_brazier": 22.68
+        },
+        "le_carbon_rod": {
+          "max_sigma_mpa": 12.81,
+          "max_tau_mpa": 0.44,
+          "max_M_nm": 0.0,
+          "max_N_n": 1.66,
+          "min_sf": 37.87,
+          "min_sf_brazier": 999.0
+        }
+      }
+    },
+    "v44_cruise_1g": {
+      "tip_deflection_z_mm": 17.41,
+      "tip_twist_deg": 1.52,
+      "min_sf_all_spars": 13.82
+    },
+    "v44_lowgrade_t300_climb_3375g": {
+      "material_allowables": "E1=60 GPa, G12=7.5 GPa, sigma_c=350 MPa, tau=50 MPa",
+      "tip_deflection_z_mm": 69.42,
+      "tip_twist_deg": 6.25,
+      "min_sf_all_spars": 3.42,
+      "min_sf_brazier": 19.37
+    },
+    "v44_neg_gust_15g": {
+      "tip_deflection_z_mm": -26.35,
+      "tip_twist_deg": -1.94,
+      "min_sf_all_spars": 9.2,
+      "min_sf_brazier": 53.63
+    }
+  },
+  "ribs_2d_fem": {
+    "min_sf_unif_64n_30mps2": 8.19,
+    "min_sf_ellip_65n_35mps2": 7.42,
+    "per_rib": [
+      {
+        "rib_idx": 0,
+        "eta": 0.03,
+        "chord_mm": 366.7,
+        "xi_main": 0.082,
+        "xi_sec": 0.66,
+        "w_y_mm": 2.0,
+        "h_cap_mm": 2.6,
+        "h_web_mm": 1.4,
+        "solid_interspar_web": false,
+        "mass_g": 7.7,
+        "unif64N_sf": 15.16,
+        "unif64N_sf_stress": 27.37,
+        "unif64N_sf_buck": 15.16,
+        "unif64N_max_sigma_mpa": 4.93,
+        "ellip65N_sf": 12.9,
+        "ellip65N_te_defl_mm": 0.32,
+        "governing_member": "collar_arm"
+      },
+      {
+        "rib_idx": 1,
+        "eta": 0.15,
+        "chord_mm": 367.0,
+        "xi_main": 0.082,
+        "xi_sec": 0.581,
+        "w_y_mm": 2.0,
+        "h_cap_mm": 2.6,
+        "h_web_mm": 1.4,
+        "solid_interspar_web": false,
+        "mass_g": 7.77,
+        "unif64N_sf": 19.02,
+        "unif64N_sf_stress": 19.02,
+        "unif64N_sf_buck": 40.04,
+        "unif64N_max_sigma_mpa": 7.1,
+        "ellip65N_sf": 16.18,
+        "ellip65N_te_defl_mm": 0.59,
+        "governing_member": "collar_arm"
+      },
+      {
+        "rib_idx": 2,
+        "eta": 0.27,
+        "chord_mm": 367.0,
+        "xi_main": 0.086,
+        "xi_sec": 0.504,
+        "w_y_mm": 2.0,
+        "h_cap_mm": 2.6,
+        "h_web_mm": 1.4,
+        "solid_interspar_web": false,
+        "mass_g": 8.27,
+        "unif64N_sf": 11.55,
+        "unif64N_sf_stress": 14.38,
+        "unif64N_sf_buck": 11.55,
+        "unif64N_max_sigma_mpa": 9.39,
+        "ellip65N_sf": 9.51,
+        "ellip65N_te_defl_mm": 0.69,
+        "governing_member": "collar_arm"
+      },
+      {
+        "rib_idx": 3,
+        "eta": 0.39,
+        "chord_mm": 365.6,
+        "xi_main": 0.09,
+        "xi_sec": 0.43,
+        "w_y_mm": 2.0,
+        "h_cap_mm": 2.6,
+        "h_web_mm": 1.4,
+        "solid_interspar_web": false,
+        "mass_g": 8.39,
+        "unif64N_sf": 11.18,
+        "unif64N_sf_stress": 11.18,
+        "unif64N_sf_buck": 24.52,
+        "unif64N_max_sigma_mpa": 12.08,
+        "ellip65N_sf": 9.1,
+        "ellip65N_te_defl_mm": 0.91,
+        "governing_member": "collar_arm"
+      },
+      {
+        "rib_idx": 4,
+        "eta": 0.51,
+        "chord_mm": 363.4,
+        "xi_main": 0.093,
+        "xi_sec": 0.355,
+        "w_y_mm": 2.4,
+        "h_cap_mm": 3.4,
+        "h_web_mm": 1.8,
+        "solid_interspar_web": false,
+        "mass_g": 12.54,
+        "unif64N_sf": 8.2,
+        "unif64N_sf_stress": 8.2,
+        "unif64N_sf_buck": 35.91,
+        "unif64N_max_sigma_mpa": 16.47,
+        "ellip65N_sf": 7.42,
+        "ellip65N_te_defl_mm": 0.82,
+        "governing_member": "collar_arm"
+      },
+      {
+        "rib_idx": 5,
+        "eta": 0.63,
+        "chord_mm": 369.9,
+        "xi_main": 0.098,
+        "xi_sec": 0.276,
+        "w_y_mm": 2.6,
+        "h_cap_mm": 3.8,
+        "h_web_mm": 2.6,
+        "solid_interspar_web": true,
+        "mass_g": 23.11,
+        "unif64N_sf": 8.4,
+        "unif64N_sf_stress": 8.4,
+        "unif64N_sf_buck": 26.13,
+        "unif64N_max_sigma_mpa": 16.07,
+        "ellip65N_sf": 8.3,
+        "ellip65N_te_defl_mm": 0.52,
+        "governing_member": "collar_arm"
+      },
+      {
+        "rib_idx": 6,
+        "eta": 0.75,
+        "chord_mm": 359.9,
+        "xi_main": 0.107,
+        "xi_sec": 0.209,
+        "w_y_mm": 2.6,
+        "h_cap_mm": 3.8,
+        "h_web_mm": 2.2,
+        "solid_interspar_web": true,
+        "mass_g": 18.57,
+        "unif64N_sf": 8.19,
+        "unif64N_sf_stress": 8.19,
+        "unif64N_sf_buck": 10.75,
+        "unif64N_max_sigma_mpa": 16.48,
+        "ellip65N_sf": 9.84,
+        "ellip65N_te_defl_mm": 0.45,
+        "governing_member": "collar_arm"
+      },
+      {
+        "rib_idx": 7,
+        "eta": 0.86,
+        "chord_mm": 306.8,
+        "xi_main": 0.13,
+        "xi_sec": null,
+        "w_y_mm": 3.0,
+        "h_cap_mm": 4.8,
+        "h_web_mm": 2.2,
+        "solid_interspar_web": false,
+        "mass_g": 15.96,
+        "unif64N_sf": 11.49,
+        "unif64N_sf_stress": 11.49,
+        "unif64N_sf_buck": 25.91,
+        "unif64N_max_sigma_mpa": 11.75,
+        "ellip65N_sf": 18.25,
+        "ellip65N_te_defl_mm": 0.36,
+        "governing_member": "collar_arm"
+      },
+      {
+        "rib_idx": 8,
+        "eta": 0.96,
+        "chord_mm": 192.6,
+        "xi_main": 0.221,
+        "xi_sec": null,
+        "w_y_mm": 2.2,
+        "h_cap_mm": 3.0,
+        "h_web_mm": 1.6,
+        "solid_interspar_web": false,
+        "mass_g": 5.59,
+        "unif64N_sf": 13.86,
+        "unif64N_sf_stress": 13.86,
+        "unif64N_sf_buck": 52.18,
+        "unif64N_max_sigma_mpa": 9.74,
+        "ellip65N_sf": 21.89,
+        "ellip65N_te_defl_mm": 0.09,
+        "governing_member": "collar_arm"
+      }
+    ]
+  },
+  "cg_retrim_and_vlm": {
+    "x_lumos_torso_m": 0.047,
+    "x_lumos_o_boom_mm": [
+      -113.0,
+      0.0,
+      48.0
+    ],
+    "x_battery_torso_m": -0.12692,
+    "x_battery_o_boom_mm": [
+      -286.92,
+      0.0,
+      34.0
+    ],
+    "x_fc_torso_m": -0.095,
+    "x_fc_o_boom_mm": [
+      -255.0,
+      0.0,
+      26.0
+    ],
+    "x_vtx_torso_m": -0.2633645525077973,
+    "x_vtx_o_boom_mm": [
+      -423.36,
+      0.0,
+      58.0
+    ],
+    "bay_clearances_mm": {
+      "lumos_lr_centerline_gap_mm": 8.0,
+      "gimbal_to_lumos_mm": 141.0,
+      "lumos_to_h1_coupling_space_mm": 13.0,
+      "h1_pillow_to_battery_mm": 38.9,
+      "battery_to_bulkhead_f2_mm": 19.4,
+      "vtx_in_f2_f3_bay_margin_mm": 2.0
+    },
+    "x_cg_stand_torso_m": -0.055,
+    "x_cg_stand_o_boom_mm": [
+      -215.0,
+      0.0,
+      21.0
+    ],
+    "vlm_3d_stability": {
+      "CL_alpha": 5.211,
+      "Cm_alpha": -1.317,
+      "static_margin_pct": 25.3,
+      "Cm_q": -10.03,
+      "Cn_beta": 0.0417,
+      "Cl_beta": -0.0279,
+      "Cm_delta_elev": 1.4,
+      "Cn_delta_rud": 0.1154
+    }
+  },
+  "torque_and_endurance": {
+    "v43_baseline": {
+      "label": "V4.3 Baseline (k=0.55, q_eq=-12°)",
+      "k_cord_nm_rad": 0.55,
+      "q_eq_deg": -12.0,
+      "cruise_tau_pk_nm": 21.53,
+      "cruise_tau_rms_nm": 12.92,
+      "takeoff_tau_pk_nm": 54.95,
+      "stand_hold_tau_nm": 0.42,
+      "p_copper_2w_w": 54.75,
+      "p_total_elec_w": 147.64,
+      "endurance_ideal_min": 76.7,
+      "endurance_practical_min": 59.8
+    },
+    "v44_sweep": {
+      "mtow_kg": 4.217,
+      "ixx_1wing_kgm2": 0.10915,
+      "v_cruise_mps": 11.0,
+      "cl_cruise": 0.717,
+      "ld_cruise": 11.59,
+      "drag_cruise_n": 3.57,
+      "p_aero_ideal_w": 39.27,
+      "sweep": [
+        {
+          "label": "V4.3 Baseline (k=0.55, q_eq=-12°)",
+          "k_cord_nm_rad": 0.55,
+          "q_eq_deg": -12.0,
+          "cruise_tau_pk_nm": 22.95,
+          "cruise_tau_rms_nm": 13.74,
+          "takeoff_tau_pk_nm": 58.25,
+          "stand_hold_tau_nm": 0.42,
+          "p_copper_2w_w": 61.94,
+          "p_total_elec_w": 158.55,
+          "endurance_ideal_min": 71.4,
+          "endurance_practical_min": 55.7
+        },
+        {
+          "label": "Soft Tuned (k=2.5, q_eq=-35°)",
+          "k_cord_nm_rad": 2.5,
+          "q_eq_deg": -35.0,
+          "cruise_tau_pk_nm": 21.04,
+          "cruise_tau_rms_nm": 12.42,
+          "takeoff_tau_pk_nm": 56.23,
+          "stand_hold_tau_nm": 2.92,
+          "p_copper_2w_w": 50.65,
+          "p_total_elec_w": 143.84,
+          "endurance_ideal_min": 78.7,
+          "endurance_practical_min": 61.4
+        },
+        {
+          "label": "Balanced Optimal (k=4.5, q_eq=-35°)",
+          "k_cord_nm_rad": 4.5,
+          "q_eq_deg": -35.0,
+          "cruise_tau_pk_nm": 19.34,
+          "cruise_tau_rms_nm": 11.3,
+          "takeoff_tau_pk_nm": 54.41,
+          "stand_hold_tau_nm": 5.26,
+          "p_copper_2w_w": 41.88,
+          "p_total_elec_w": 132.5,
+          "endurance_ideal_min": 85.5,
+          "endurance_practical_min": 66.7
+        },
+        {
+          "label": "Cruise Optimal (k=6.5, q_eq=-38°)",
+          "k_cord_nm_rad": 6.5,
+          "q_eq_deg": -38.0,
+          "cruise_tau_pk_nm": 17.34,
+          "cruise_tau_rms_nm": 10.02,
+          "takeoff_tau_pk_nm": 52.27,
+          "stand_hold_tau_nm": 7.94,
+          "p_copper_2w_w": 32.97,
+          "p_total_elec_w": 121.19,
+          "endurance_ideal_min": 93.4,
+          "endurance_practical_min": 72.9
+        },
+        {
+          "label": "Max Unload (k=8.5, q_eq=-42°)",
+          "k_cord_nm_rad": 8.5,
+          "q_eq_deg": -42.0,
+          "cruise_tau_pk_nm": 15.02,
+          "cruise_tau_rms_nm": 8.73,
+          "takeoff_tau_pk_nm": 49.81,
+          "stand_hold_tau_nm": 10.98,
+          "p_copper_2w_w": 24.98,
+          "p_total_elec_w": 111.3,
+          "endurance_ideal_min": 101.7,
+          "endurance_practical_min": 79.3
+        }
+      ]
+    },
+    "recommended_spring": {
+      "label": "Balanced Optimal (k=4.5, q_eq=-35°)",
+      "k_cord_nm_rad": 4.5,
+      "q_eq_deg": -35.0,
+      "cruise_tau_pk_nm": 19.34,
+      "cruise_tau_rms_nm": 11.3,
+      "takeoff_tau_pk_nm": 54.41,
+      "stand_hold_tau_nm": 5.26,
+      "p_copper_2w_w": 41.88,
+      "p_total_elec_w": 132.5,
+      "endurance_ideal_min": 85.5,
+      "endurance_practical_min": 66.7
+    }
+  }
+}

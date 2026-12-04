@@ -1,0 +1,423 @@
+<mujoco model="bipedal_ornithopter_v44_coplanar30">
+  <compiler angle="degree" coordinate="local" inertiafromgeom="false"/>
+  <option timestep="0.002" gravity="0 0 -9.80665" integrator="implicitfast" iterations="55" tolerance="1e-8"/>
+  <visual>
+    <global offwidth="1280" offheight="720" elevation="-14" azimuth="118"/>
+    <map znear="0.0005" zfar="50"/>
+    <quality shadowsize="4096" offsamples="4"/>
+    <headlight ambient="0.34 0.38 0.44" diffuse="0.55 0.56 0.58" specular="0.30 0.30 0.32"/>
+    <rgba haze="0.72 0.85 0.98 1"/>
+  </visual>
+  <asset>
+    <texture name="tex_sky" type="skybox" builtin="gradient" rgb1="0.40 0.68 0.96" rgb2="0.86 0.93 0.99" width="512" height="512"/>
+    <texture name="tex_runway" type="2d" file="/home/exuber/CODE/CORE/pythonProject1/AUTORESEARCH/FLUXV_RUNS/v5m-fa8eaca/artifacts/experiment/20261130_v4_cloudowl_tailfirst/v4_textures/airfield_runway_pbr.png"/>
+    <texture name="tex_meadow" type="2d" file="/home/exuber/CODE/CORE/pythonProject1/AUTORESEARCH/FLUXV_RUNS/v5m-fa8eaca/artifacts/experiment/20261130_v4_cloudowl_tailfirst/v4_textures/airfield_meadow_pbr.png"/>
+    <texture name="tex_rip_fwd" type="2d" file="/home/exuber/CODE/CORE/pythonProject1/AUTORESEARCH/FLUXV_RUNS/v5m-fa8eaca/artifacts/experiment/20261130_v4_cloudowl_tailfirst/v4_textures/ripstop_fwd_pbr.png"/>
+    <texture name="tex_rip_te" type="2d" file="/home/exuber/CODE/CORE/pythonProject1/AUTORESEARCH/FLUXV_RUNS/v5m-fa8eaca/artifacts/experiment/20261130_v4_cloudowl_tailfirst/v4_textures/ripstop_te_pbr.png"/>
+    <material name="mat_runway" texture="tex_runway" texrepeat="18 1" texuniform="false" roughness="0.82" reflectance="0.04"/>
+    <material name="mat_meadow" texture="tex_meadow" texrepeat="45 45" texuniform="true" roughness="0.95"/>
+    <material name="mat_carbon" rgba="0.08 0.09 0.11 1" metallic="0.35" roughness="0.26"/>
+    <material name="mat_oblique_spar" rgba="0.94 0.60 0.08 1" metallic="0.45" roughness="0.24"/>
+    <material name="mat_le_rod" rgba="0.04 0.82 0.92 1" metallic="0.60" roughness="0.18"/>
+    <material name="mat_fuselage" rgba="0.93 0.95 0.98 1" metallic="0.18" roughness="0.22"/>
+    <material name="mat_motor_dark" rgba="0.18 0.21 0.26 1" metallic="0.82" roughness="0.24"/>
+    <material name="mat_motor_purple" rgba="0.30 0.20 0.44 1" metallic="0.78" roughness="0.26"/>
+    <material name="mat_battery_blue" rgba="0.14 0.48 0.88 1" metallic="0.25" roughness="0.35"/>
+    <material name="mat_gold" rgba="0.92 0.68 0.14 1" metallic="0.86" roughness="0.22"/>
+    <material name="mat_rib_ccf" rgba="0.14 0.16 0.20 1" metallic="0.28" roughness="0.32"/>
+    <material name="mat_wing_fwd" texture="tex_rip_fwd" texrepeat="3 3" rgba="0.92 0.97 1.0 0.36" metallic="0.05" roughness="0.30"/>
+    <material name="mat_wing_te" texture="tex_rip_te" texrepeat="2 2" rgba="1.0 1.0 1.0 0.48" metallic="0.04" roughness="0.34"/>
+    <material name="mat_vtail" rgba="0.08 0.68 0.50 0.86" metallic="0.10" roughness="0.28"/>
+    <material name="mat_rudv" rgba="0.96 0.58 0.12 0.95" metallic="0.12" roughness="0.26"/>
+    <material name="mat_rubber" rgba="0.10 0.10 0.11 1" roughness="0.92"/>
+    <material name="mat_cord" rgba="0.96 0.46 0.08 1" roughness="0.45"/>
+    <mesh name="fuselage_pod" file="/home/exuber/CODE/CORE/pythonProject1/AUTORESEARCH/FLUXV_RUNS/v5m-fa8eaca/artifacts/experiment/20261202_v44_wing_30mm_coplanar/v44_sim_meshes/fuselage_pod.stl"/>
+    <mesh name="rib_v44_sim_0" file="/home/exuber/CODE/CORE/pythonProject1/AUTORESEARCH/FLUXV_RUNS/v5m-fa8eaca/artifacts/experiment/20261202_v44_wing_30mm_coplanar/v44_sim_meshes/rib_v44_sim_0.stl"/>
+    <mesh name="rib_v44_sim_1" file="/home/exuber/CODE/CORE/pythonProject1/AUTORESEARCH/FLUXV_RUNS/v5m-fa8eaca/artifacts/experiment/20261202_v44_wing_30mm_coplanar/v44_sim_meshes/rib_v44_sim_1.stl"/>
+    <mesh name="rib_v44_sim_2" file="/home/exuber/CODE/CORE/pythonProject1/AUTORESEARCH/FLUXV_RUNS/v5m-fa8eaca/artifacts/experiment/20261202_v44_wing_30mm_coplanar/v44_sim_meshes/rib_v44_sim_2.stl"/>
+    <mesh name="rib_v44_sim_3" file="/home/exuber/CODE/CORE/pythonProject1/AUTORESEARCH/FLUXV_RUNS/v5m-fa8eaca/artifacts/experiment/20261202_v44_wing_30mm_coplanar/v44_sim_meshes/rib_v44_sim_3.stl"/>
+    <mesh name="rib_v44_sim_4" file="/home/exuber/CODE/CORE/pythonProject1/AUTORESEARCH/FLUXV_RUNS/v5m-fa8eaca/artifacts/experiment/20261202_v44_wing_30mm_coplanar/v44_sim_meshes/rib_v44_sim_4.stl"/>
+    <mesh name="rib_v44_sim_5" file="/home/exuber/CODE/CORE/pythonProject1/AUTORESEARCH/FLUXV_RUNS/v5m-fa8eaca/artifacts/experiment/20261202_v44_wing_30mm_coplanar/v44_sim_meshes/rib_v44_sim_5.stl"/>
+    <mesh name="rib_v44_sim_6" file="/home/exuber/CODE/CORE/pythonProject1/AUTORESEARCH/FLUXV_RUNS/v5m-fa8eaca/artifacts/experiment/20261202_v44_wing_30mm_coplanar/v44_sim_meshes/rib_v44_sim_6.stl"/>
+    <mesh name="rib_v44_sim_7" file="/home/exuber/CODE/CORE/pythonProject1/AUTORESEARCH/FLUXV_RUNS/v5m-fa8eaca/artifacts/experiment/20261202_v44_wing_30mm_coplanar/v44_sim_meshes/rib_v44_sim_7.stl"/>
+    <mesh name="rib_v44_sim_8" file="/home/exuber/CODE/CORE/pythonProject1/AUTORESEARCH/FLUXV_RUNS/v5m-fa8eaca/artifacts/experiment/20261202_v44_wing_30mm_coplanar/v44_sim_meshes/rib_v44_sim_8.stl"/>
+    <mesh name="vtail_v44_stab_l" file="/home/exuber/CODE/CORE/pythonProject1/AUTORESEARCH/FLUXV_RUNS/v5m-fa8eaca/artifacts/experiment/20261202_v44_wing_30mm_coplanar/v44_sim_meshes/vtail_v44_stab_l.stl"/>
+    <mesh name="vtail_v44_rudv_l" file="/home/exuber/CODE/CORE/pythonProject1/AUTORESEARCH/FLUXV_RUNS/v5m-fa8eaca/artifacts/experiment/20261202_v44_wing_30mm_coplanar/v44_sim_meshes/vtail_v44_rudv_l.stl"/>
+    <mesh name="skin_v44_fwd_l_0" file="/home/exuber/CODE/CORE/pythonProject1/AUTORESEARCH/FLUXV_RUNS/v5m-fa8eaca/artifacts/experiment/20261202_v44_wing_30mm_coplanar/v44_sim_meshes/skin_v44_fwd_l_0.stl"/>
+    <mesh name="skin_v44_te_l_0" file="/home/exuber/CODE/CORE/pythonProject1/AUTORESEARCH/FLUXV_RUNS/v5m-fa8eaca/artifacts/experiment/20261202_v44_wing_30mm_coplanar/v44_sim_meshes/skin_v44_te_l_0.stl"/>
+    <mesh name="skin_v44_fwd_l_1" file="/home/exuber/CODE/CORE/pythonProject1/AUTORESEARCH/FLUXV_RUNS/v5m-fa8eaca/artifacts/experiment/20261202_v44_wing_30mm_coplanar/v44_sim_meshes/skin_v44_fwd_l_1.stl"/>
+    <mesh name="skin_v44_te_l_1" file="/home/exuber/CODE/CORE/pythonProject1/AUTORESEARCH/FLUXV_RUNS/v5m-fa8eaca/artifacts/experiment/20261202_v44_wing_30mm_coplanar/v44_sim_meshes/skin_v44_te_l_1.stl"/>
+    <mesh name="skin_v44_fwd_l_2" file="/home/exuber/CODE/CORE/pythonProject1/AUTORESEARCH/FLUXV_RUNS/v5m-fa8eaca/artifacts/experiment/20261202_v44_wing_30mm_coplanar/v44_sim_meshes/skin_v44_fwd_l_2.stl"/>
+    <mesh name="skin_v44_te_l_2" file="/home/exuber/CODE/CORE/pythonProject1/AUTORESEARCH/FLUXV_RUNS/v5m-fa8eaca/artifacts/experiment/20261202_v44_wing_30mm_coplanar/v44_sim_meshes/skin_v44_te_l_2.stl"/>
+    <mesh name="skin_v44_fwd_l_3" file="/home/exuber/CODE/CORE/pythonProject1/AUTORESEARCH/FLUXV_RUNS/v5m-fa8eaca/artifacts/experiment/20261202_v44_wing_30mm_coplanar/v44_sim_meshes/skin_v44_fwd_l_3.stl"/>
+    <mesh name="skin_v44_te_l_3" file="/home/exuber/CODE/CORE/pythonProject1/AUTORESEARCH/FLUXV_RUNS/v5m-fa8eaca/artifacts/experiment/20261202_v44_wing_30mm_coplanar/v44_sim_meshes/skin_v44_te_l_3.stl"/>
+    <mesh name="vtail_v44_stab_r" file="/home/exuber/CODE/CORE/pythonProject1/AUTORESEARCH/FLUXV_RUNS/v5m-fa8eaca/artifacts/experiment/20261202_v44_wing_30mm_coplanar/v44_sim_meshes/vtail_v44_stab_r.stl"/>
+    <mesh name="vtail_v44_rudv_r" file="/home/exuber/CODE/CORE/pythonProject1/AUTORESEARCH/FLUXV_RUNS/v5m-fa8eaca/artifacts/experiment/20261202_v44_wing_30mm_coplanar/v44_sim_meshes/vtail_v44_rudv_r.stl"/>
+    <mesh name="skin_v44_fwd_r_0" file="/home/exuber/CODE/CORE/pythonProject1/AUTORESEARCH/FLUXV_RUNS/v5m-fa8eaca/artifacts/experiment/20261202_v44_wing_30mm_coplanar/v44_sim_meshes/skin_v44_fwd_r_0.stl"/>
+    <mesh name="skin_v44_te_r_0" file="/home/exuber/CODE/CORE/pythonProject1/AUTORESEARCH/FLUXV_RUNS/v5m-fa8eaca/artifacts/experiment/20261202_v44_wing_30mm_coplanar/v44_sim_meshes/skin_v44_te_r_0.stl"/>
+    <mesh name="skin_v44_fwd_r_1" file="/home/exuber/CODE/CORE/pythonProject1/AUTORESEARCH/FLUXV_RUNS/v5m-fa8eaca/artifacts/experiment/20261202_v44_wing_30mm_coplanar/v44_sim_meshes/skin_v44_fwd_r_1.stl"/>
+    <mesh name="skin_v44_te_r_1" file="/home/exuber/CODE/CORE/pythonProject1/AUTORESEARCH/FLUXV_RUNS/v5m-fa8eaca/artifacts/experiment/20261202_v44_wing_30mm_coplanar/v44_sim_meshes/skin_v44_te_r_1.stl"/>
+    <mesh name="skin_v44_fwd_r_2" file="/home/exuber/CODE/CORE/pythonProject1/AUTORESEARCH/FLUXV_RUNS/v5m-fa8eaca/artifacts/experiment/20261202_v44_wing_30mm_coplanar/v44_sim_meshes/skin_v44_fwd_r_2.stl"/>
+    <mesh name="skin_v44_te_r_2" file="/home/exuber/CODE/CORE/pythonProject1/AUTORESEARCH/FLUXV_RUNS/v5m-fa8eaca/artifacts/experiment/20261202_v44_wing_30mm_coplanar/v44_sim_meshes/skin_v44_te_r_2.stl"/>
+    <mesh name="skin_v44_fwd_r_3" file="/home/exuber/CODE/CORE/pythonProject1/AUTORESEARCH/FLUXV_RUNS/v5m-fa8eaca/artifacts/experiment/20261202_v44_wing_30mm_coplanar/v44_sim_meshes/skin_v44_fwd_r_3.stl"/>
+    <mesh name="skin_v44_te_r_3" file="/home/exuber/CODE/CORE/pythonProject1/AUTORESEARCH/FLUXV_RUNS/v5m-fa8eaca/artifacts/experiment/20261202_v44_wing_30mm_coplanar/v44_sim_meshes/skin_v44_te_r_3.stl"/>
+  </asset>
+  <worldbody>
+    <light name="sun" pos="25 -35 55" dir="-0.32 0.42 -0.85" directional="true" castshadow="true" diffuse="0.95 0.93 0.88" specular="0.45 0.45 0.45"/>
+    <light name="sky_fill" pos="-20 30 30" dir="0.3 -0.4 -0.8" directional="true" castshadow="false" diffuse="0.28 0.35 0.46"/>
+    <geom name="meadow" type="plane" pos="60 0 -0.003" size="320 200 0.1" material="mat_meadow" contype="1" conaffinity="31"/>
+    <geom name="runway" type="box" pos="65 0 -0.001" size="95 4.0 0.002" material="mat_runway" friction="1.40 0.015 0.004" contype="1" conaffinity="31"/>
+    <geom name="trunk_-6_-7" type="cylinder" pos="-6 -7.2 1.26" size="0.14 1.26" rgba="0.34 0.24 0.16 1" contype="0" conaffinity="0"/>
+<geom name="crown_-6_-7" type="ellipsoid" pos="-6 -7.2 2.95" size="1.05 1.05 1.98" rgba="0.18 0.44 0.17 1" contype="0" conaffinity="0"/><geom name="trunk_-6_7" type="cylinder" pos="-6 7.2 1.05" size="0.14 1.05" rgba="0.34 0.24 0.16 1" contype="0" conaffinity="0"/>
+<geom name="crown_-6_7" type="ellipsoid" pos="-6 7.2 2.46" size="1.05 1.05 1.65" rgba="0.18 0.44 0.17 1" contype="0" conaffinity="0"/><geom name="trunk_8_-7" type="cylinder" pos="8 -7.2 1.05" size="0.14 1.05" rgba="0.34 0.24 0.16 1" contype="0" conaffinity="0"/>
+<geom name="crown_8_-7" type="ellipsoid" pos="8 -7.2 2.46" size="1.05 1.05 1.65" rgba="0.18 0.44 0.17 1" contype="0" conaffinity="0"/><geom name="trunk_8_7" type="cylinder" pos="8 7.2 0.84" size="0.14 0.84" rgba="0.34 0.24 0.16 1" contype="0" conaffinity="0"/>
+<geom name="crown_8_7" type="ellipsoid" pos="8 7.2 1.97" size="1.05 1.05 1.32" rgba="0.18 0.44 0.17 1" contype="0" conaffinity="0"/><geom name="trunk_22_-7" type="cylinder" pos="22 -7.2 0.84" size="0.14 0.84" rgba="0.34 0.24 0.16 1" contype="0" conaffinity="0"/>
+<geom name="crown_22_-7" type="ellipsoid" pos="22 -7.2 1.97" size="1.05 1.05 1.32" rgba="0.18 0.44 0.17 1" contype="0" conaffinity="0"/><geom name="trunk_22_7" type="cylinder" pos="22 7.2 1.26" size="0.14 1.26" rgba="0.34 0.24 0.16 1" contype="0" conaffinity="0"/>
+<geom name="crown_22_7" type="ellipsoid" pos="22 7.2 2.95" size="1.05 1.05 1.98" rgba="0.18 0.44 0.17 1" contype="0" conaffinity="0"/><geom name="trunk_36_-7" type="cylinder" pos="36 -7.2 1.26" size="0.14 1.26" rgba="0.34 0.24 0.16 1" contype="0" conaffinity="0"/>
+<geom name="crown_36_-7" type="ellipsoid" pos="36 -7.2 2.95" size="1.05 1.05 1.98" rgba="0.18 0.44 0.17 1" contype="0" conaffinity="0"/><geom name="trunk_36_7" type="cylinder" pos="36 7.2 1.05" size="0.14 1.05" rgba="0.34 0.24 0.16 1" contype="0" conaffinity="0"/>
+<geom name="crown_36_7" type="ellipsoid" pos="36 7.2 2.46" size="1.05 1.05 1.65" rgba="0.18 0.44 0.17 1" contype="0" conaffinity="0"/><geom name="trunk_50_-7" type="cylinder" pos="50 -7.2 1.05" size="0.14 1.05" rgba="0.34 0.24 0.16 1" contype="0" conaffinity="0"/>
+<geom name="crown_50_-7" type="ellipsoid" pos="50 -7.2 2.46" size="1.05 1.05 1.65" rgba="0.18 0.44 0.17 1" contype="0" conaffinity="0"/><geom name="trunk_50_7" type="cylinder" pos="50 7.2 0.84" size="0.14 0.84" rgba="0.34 0.24 0.16 1" contype="0" conaffinity="0"/>
+<geom name="crown_50_7" type="ellipsoid" pos="50 7.2 1.97" size="1.05 1.05 1.32" rgba="0.18 0.44 0.17 1" contype="0" conaffinity="0"/><geom name="trunk_64_-7" type="cylinder" pos="64 -7.2 0.84" size="0.14 0.84" rgba="0.34 0.24 0.16 1" contype="0" conaffinity="0"/>
+<geom name="crown_64_-7" type="ellipsoid" pos="64 -7.2 1.97" size="1.05 1.05 1.32" rgba="0.18 0.44 0.17 1" contype="0" conaffinity="0"/><geom name="trunk_64_7" type="cylinder" pos="64 7.2 1.26" size="0.14 1.26" rgba="0.34 0.24 0.16 1" contype="0" conaffinity="0"/>
+<geom name="crown_64_7" type="ellipsoid" pos="64 7.2 2.95" size="1.05 1.05 1.98" rgba="0.18 0.44 0.17 1" contype="0" conaffinity="0"/><geom name="trunk_78_-7" type="cylinder" pos="78 -7.2 1.26" size="0.14 1.26" rgba="0.34 0.24 0.16 1" contype="0" conaffinity="0"/>
+<geom name="crown_78_-7" type="ellipsoid" pos="78 -7.2 2.95" size="1.05 1.05 1.98" rgba="0.18 0.44 0.17 1" contype="0" conaffinity="0"/><geom name="trunk_78_7" type="cylinder" pos="78 7.2 1.05" size="0.14 1.05" rgba="0.34 0.24 0.16 1" contype="0" conaffinity="0"/>
+<geom name="crown_78_7" type="ellipsoid" pos="78 7.2 2.46" size="1.05 1.05 1.65" rgba="0.18 0.44 0.17 1" contype="0" conaffinity="0"/><geom name="trunk_92_-7" type="cylinder" pos="92 -7.2 1.05" size="0.14 1.05" rgba="0.34 0.24 0.16 1" contype="0" conaffinity="0"/>
+<geom name="crown_92_-7" type="ellipsoid" pos="92 -7.2 2.46" size="1.05 1.05 1.65" rgba="0.18 0.44 0.17 1" contype="0" conaffinity="0"/><geom name="trunk_92_7" type="cylinder" pos="92 7.2 0.84" size="0.14 0.84" rgba="0.34 0.24 0.16 1" contype="0" conaffinity="0"/>
+<geom name="crown_92_7" type="ellipsoid" pos="92 7.2 1.97" size="1.05 1.05 1.32" rgba="0.18 0.44 0.17 1" contype="0" conaffinity="0"/><geom name="trunk_106_-7" type="cylinder" pos="106 -7.2 0.84" size="0.14 0.84" rgba="0.34 0.24 0.16 1" contype="0" conaffinity="0"/>
+<geom name="crown_106_-7" type="ellipsoid" pos="106 -7.2 1.97" size="1.05 1.05 1.32" rgba="0.18 0.44 0.17 1" contype="0" conaffinity="0"/><geom name="trunk_106_7" type="cylinder" pos="106 7.2 1.26" size="0.14 1.26" rgba="0.34 0.24 0.16 1" contype="0" conaffinity="0"/>
+<geom name="crown_106_7" type="ellipsoid" pos="106 7.2 2.95" size="1.05 1.05 1.98" rgba="0.18 0.44 0.17 1" contype="0" conaffinity="0"/><geom name="trunk_120_-7" type="cylinder" pos="120 -7.2 1.26" size="0.14 1.26" rgba="0.34 0.24 0.16 1" contype="0" conaffinity="0"/>
+<geom name="crown_120_-7" type="ellipsoid" pos="120 -7.2 2.95" size="1.05 1.05 1.98" rgba="0.18 0.44 0.17 1" contype="0" conaffinity="0"/><geom name="trunk_120_7" type="cylinder" pos="120 7.2 1.05" size="0.14 1.05" rgba="0.34 0.24 0.16 1" contype="0" conaffinity="0"/>
+<geom name="crown_120_7" type="ellipsoid" pos="120 7.2 2.46" size="1.05 1.05 1.65" rgba="0.18 0.44 0.17 1" contype="0" conaffinity="0"/><geom name="trunk_134_-7" type="cylinder" pos="134 -7.2 1.05" size="0.14 1.05" rgba="0.34 0.24 0.16 1" contype="0" conaffinity="0"/>
+<geom name="crown_134_-7" type="ellipsoid" pos="134 -7.2 2.46" size="1.05 1.05 1.65" rgba="0.18 0.44 0.17 1" contype="0" conaffinity="0"/><geom name="trunk_134_7" type="cylinder" pos="134 7.2 0.84" size="0.14 0.84" rgba="0.34 0.24 0.16 1" contype="0" conaffinity="0"/>
+<geom name="crown_134_7" type="ellipsoid" pos="134 7.2 1.97" size="1.05 1.05 1.32" rgba="0.18 0.44 0.17 1" contype="0" conaffinity="0"/><geom name="trunk_148_-7" type="cylinder" pos="148 -7.2 0.84" size="0.14 0.84" rgba="0.34 0.24 0.16 1" contype="0" conaffinity="0"/>
+<geom name="crown_148_-7" type="ellipsoid" pos="148 -7.2 1.97" size="1.05 1.05 1.32" rgba="0.18 0.44 0.17 1" contype="0" conaffinity="0"/><geom name="trunk_148_7" type="cylinder" pos="148 7.2 1.26" size="0.14 1.26" rgba="0.34 0.24 0.16 1" contype="0" conaffinity="0"/>
+<geom name="crown_148_7" type="ellipsoid" pos="148 7.2 2.95" size="1.05 1.05 1.98" rgba="0.18 0.44 0.17 1" contype="0" conaffinity="0"/><geom name="mk_l_0" type="cylinder" pos="0 4.2 0.16" size="0.06 0.16" rgba="0.92 0.36 0.10 1" contype="0" conaffinity="0"/>
+<geom name="mk_r_0" type="cylinder" pos="0 -4.2 0.16" size="0.06 0.16" rgba="0.92 0.36 0.10 1" contype="0" conaffinity="0"/><geom name="mk_l_20" type="cylinder" pos="20 4.2 0.16" size="0.06 0.16" rgba="0.92 0.36 0.10 1" contype="0" conaffinity="0"/>
+<geom name="mk_r_20" type="cylinder" pos="20 -4.2 0.16" size="0.06 0.16" rgba="0.92 0.36 0.10 1" contype="0" conaffinity="0"/><geom name="mk_l_40" type="cylinder" pos="40 4.2 0.16" size="0.06 0.16" rgba="0.92 0.36 0.10 1" contype="0" conaffinity="0"/>
+<geom name="mk_r_40" type="cylinder" pos="40 -4.2 0.16" size="0.06 0.16" rgba="0.92 0.36 0.10 1" contype="0" conaffinity="0"/><geom name="mk_l_60" type="cylinder" pos="60 4.2 0.16" size="0.06 0.16" rgba="0.92 0.36 0.10 1" contype="0" conaffinity="0"/>
+<geom name="mk_r_60" type="cylinder" pos="60 -4.2 0.16" size="0.06 0.16" rgba="0.92 0.36 0.10 1" contype="0" conaffinity="0"/><geom name="mk_l_80" type="cylinder" pos="80 4.2 0.16" size="0.06 0.16" rgba="0.92 0.36 0.10 1" contype="0" conaffinity="0"/>
+<geom name="mk_r_80" type="cylinder" pos="80 -4.2 0.16" size="0.06 0.16" rgba="0.92 0.36 0.10 1" contype="0" conaffinity="0"/><geom name="mk_l_100" type="cylinder" pos="100 4.2 0.16" size="0.06 0.16" rgba="0.92 0.36 0.10 1" contype="0" conaffinity="0"/>
+<geom name="mk_r_100" type="cylinder" pos="100 -4.2 0.16" size="0.06 0.16" rgba="0.92 0.36 0.10 1" contype="0" conaffinity="0"/><geom name="mk_l_120" type="cylinder" pos="120 4.2 0.16" size="0.06 0.16" rgba="0.92 0.36 0.10 1" contype="0" conaffinity="0"/>
+<geom name="mk_r_120" type="cylinder" pos="120 -4.2 0.16" size="0.06 0.16" rgba="0.92 0.36 0.10 1" contype="0" conaffinity="0"/><geom name="mk_l_140" type="cylinder" pos="140 4.2 0.16" size="0.06 0.16" rgba="0.92 0.36 0.10 1" contype="0" conaffinity="0"/>
+<geom name="mk_r_140" type="cylinder" pos="140 -4.2 0.16" size="0.06 0.16" rgba="0.92 0.36 0.10 1" contype="0" conaffinity="0"/>
+
+    <body name="torso" pos="0 0 0.50">
+      <freejoint name="root"/>
+      <inertial pos="-0.0231 0.0 -0.020" mass="2.5650" diaginertia="0.042 0.112 0.125"/>
+      <geom name="fuselage_mesh" type="mesh" mesh="fuselage_pod" material="mat_fuselage" contype="0" conaffinity="0"/>
+      <geom name="belly_skid" type="box" pos="-0.08 0 -0.100" size="0.14 0.082 0.012" material="mat_carbon"
+            friction="0.55 0.015 0.005" solref="0.022 1.0" contype="8" conaffinity="1"/>
+      <geom name="tailskid_strut_fwd" type="capsule" fromto="-0.6400 0 -0.022 -0.7800 0 -0.0830" size="0.0055" material="mat_carbon" contype="0" conaffinity="0"/>
+      <geom name="tailskid_strut_aft" type="capsule" fromto="-0.8400 0 0.008 -0.7800 0 -0.0830" size="0.0045" material="mat_carbon" contype="0" conaffinity="0"/>
+      <geom name="tailskid_pad" type="sphere" pos="-0.7800 0 -0.0950" size="0.018" material="mat_rubber"
+            friction="0.72 0.015 0.004" solref="0.055 1.5" solimp="0.80 0.94 0.006" contype="8" conaffinity="1"/>
+      <site name="tailskid_site" pos="-0.7800 0 -0.1130" size="0.007" rgba="0.1 0.9 0.4 0.9"/>
+
+      <geom name="torso_dorsal_col" type="capsule" fromto="-0.12 0 0.075 0.12 0 0.075" size="0.028" rgba="0 0 0 0" contype="4" conaffinity="1"/>
+      <geom name="gimbal_ball" type="sphere" pos="0.245 0 -0.050" size="0.032" material="mat_motor_dark" contype="4" conaffinity="1"/>
+      <geom name="gimbal_lens" type="cylinder" pos="0.273 0 -0.050" quat="0.7071 0 0.7071 0" size="0.015 0.009" material="mat_gold" contype="0" conaffinity="0"/>
+      <site name="gimbal_bottom" pos="0.245 0 -0.082" size="0.007" rgba="1 0.2 0.2 0.9"/>
+
+      <geom name="lumos_l" type="cylinder" pos="0.0470 0.035 0.0020" quat="0.7071 0 0.7071 0" size="0.031 0.025" material="mat_motor_dark" contype="0" conaffinity="0"/>
+      <geom name="lumos_r" type="cylinder" pos="0.0470 -0.035 0.0020" quat="0.7071 0 0.7071 0" size="0.031 0.025" material="mat_motor_dark" contype="0" conaffinity="0"/>
+      <geom name="jaw_cpl_l" type="cylinder" pos="0.0155 0.035 0.0020" quat="0.7071 0 0.7071 0" size="0.014 0.0065" material="mat_le_rod" contype="0" conaffinity="0"/>
+      <geom name="jaw_cpl_r" type="cylinder" pos="0.0155 -0.035 0.0020" quat="0.7071 0 0.7071 0" size="0.014 0.0065" material="mat_le_rod" contype="0" conaffinity="0"/>
+      <geom name="bulkhead_f1" type="box" pos="0.0000 0.0 -0.022" size="0.003 0.044 0.032" material="mat_carbon" contype="0" conaffinity="0"/>
+      <geom name="bulkhead_f2" type="box" pos="-0.2194 0.0 -0.022" size="0.003 0.038 0.030" material="mat_carbon" contype="0" conaffinity="0"/>
+      <geom name="bulkhead_f3" type="box" pos="-0.3074 0.0 -0.022" size="0.0025 0.036 0.028" material="mat_carbon" contype="0" conaffinity="0"/>
+      <geom name="hinge_h1_pblk_l" type="cylinder" pos="0.0000 0.035 0.0020" quat="0.7071 0 0.7071 0" size="0.0135 0.008" material="mat_gold" contype="0" conaffinity="0"/>
+      <geom name="hinge_h1_pblk_r" type="cylinder" pos="0.0000 -0.035 0.0020" quat="0.7071 0 0.7071 0" size="0.0135 0.008" material="mat_gold" contype="0" conaffinity="0"/>
+      <geom name="hinge_h2_lug_l" type="box" pos="-0.2194 0.035 0.0020" size="0.011 0.009 0.010" material="mat_oblique_spar" contype="0" conaffinity="0"/>
+      <geom name="hinge_h2_lug_r" type="box" pos="-0.2194 -0.035 0.0020" size="0.011 0.009 0.010" material="mat_oblique_spar" contype="0" conaffinity="0"/>
+      <geom name="hinge_h3_lug_l" type="box" pos="-0.3074 0.035 0.0020" size="0.009 0.008 0.0085" material="mat_vtail" contype="0" conaffinity="0"/>
+      <geom name="hinge_h3_lug_r" type="box" pos="-0.3074 -0.035 0.0020" size="0.009 0.008 0.0085" material="mat_vtail" contype="0" conaffinity="0"/>
+      <geom name="battery_48v_aft" type="box" pos="-0.1269 0.0 -0.012" size="0.070 0.032 0.024" material="mat_battery_blue" contype="0" conaffinity="0"/>
+      <geom name="fc_imu_upper" type="box" pos="-0.0950 0.0 0.028" size="0.036 0.023 0.011" material="mat_vtail" contype="0" conaffinity="0"/>
+      <geom name="vtx_nose_bay" type="box" pos="-0.2634 0.0 -0.010" size="0.039 0.024 0.009" material="mat_le_rod" contype="0" conaffinity="0"/>
+      <geom name="spine_tube_fwd" type="capsule" fromto="0.16 0 -0.046 -0.45 0 -0.046" size="0.011" material="mat_carbon" contype="0" conaffinity="0"/>
+      <geom name="spine_tube_aft" type="capsule" fromto="-0.45 0 -0.046 -1.1900 0 0.0540" size="0.0105" material="mat_carbon" contype="0" conaffinity="0"/>
+      <site name="cord_belly_l" pos="0.0000 0.020 -0.068" size="0.008" rgba="1 0.5 0.1 1"/>
+      <site name="cord_belly_r" pos="0.0000 -0.020 -0.068" size="0.008" rgba="1 0.5 0.1 1"/>
+
+      
+      <geom name="vtail_boom_collar" type="capsule" fromto="-0.9800 0 0.0290 -1.1900 0 0.0540" size="0.0150" material="mat_carbon" contype="0" conaffinity="0"/>
+      <geom name="vtail_pylon_saddle" type="box" pos="-1.0800 0 0.0520" size="0.085 0.015 0.016" material="mat_carbon" contype="0" conaffinity="0"/>
+      <geom name="vtail_servo_l" type="box" pos="-1.0700 0.017 0.0480" size="0.016 0.008 0.011" material="mat_motor_dark" contype="0" conaffinity="0"/>
+      <geom name="vtail_servo_r" type="box" pos="-1.0700 -0.017 0.0480" size="0.016 0.008 0.011" material="mat_motor_dark" contype="0" conaffinity="0"/>
+      <body name="vtail_stab_l" pos="-1.0500 0.006 0.0640" quat="0.93969 0.34202 0 0">
+        <inertial pos="-0.03 0.14 0" mass="0.014" diaginertia="0.00018 0.00006 0.00022"/>
+        <geom name="vtail_stab_l_g" type="mesh" mesh="vtail_v44_stab_l" material="mat_vtail" contype="0" conaffinity="0"/>
+        <geom name="vtail_spar_l" type="capsule" fromto="0 0 0 -0.030 0.4308 0" size="0.0045" material="mat_carbon" contype="0" conaffinity="0"/>
+        <body name="vtail_rudv_l" pos="-0.0873 0 0">
+          <inertial pos="-0.035 0.14 0" mass="0.006" diaginertia="0.00005 0.00002 0.00006"/>
+          <joint name="ruddervator_l" type="hinge" axis="0.11 0.994 0" range="-38 38" damping="0.02" stiffness="0.05"/>
+          <geom name="vtail_rudv_l_g" type="mesh" mesh="vtail_v44_rudv_l" material="mat_rudv" contype="0" conaffinity="0"/>
+        </body>
+      </body>
+      <body name="vtail_stab_r" pos="-1.0500 -0.006 0.0640" quat="0.93969 -0.34202 0 0">
+        <inertial pos="-0.03 -0.14 0" mass="0.014" diaginertia="0.00018 0.00006 0.00022"/>
+        <geom name="vtail_stab_r_g" type="mesh" mesh="vtail_v44_stab_r" material="mat_vtail" contype="0" conaffinity="0"/>
+        <geom name="vtail_spar_r" type="capsule" fromto="0 0 0 -0.030 -0.4308 0" size="0.0045" material="mat_carbon" contype="0" conaffinity="0"/>
+        <body name="vtail_rudv_r" pos="-0.0873 0 0">
+          <inertial pos="-0.035 -0.14 0" mass="0.006" diaginertia="0.00005 0.00002 0.00006"/>
+          <joint name="ruddervator_r" type="hinge" axis="-0.11 0.994 0" range="-38 38" damping="0.02" stiffness="0.05"/>
+          <geom name="vtail_rudv_r_g" type="mesh" mesh="vtail_v44_rudv_r" material="mat_rudv" contype="0" conaffinity="0"/>
+        </body>
+      </body>
+      
+      <body name="wing_seg0_l" pos="0.00000 0.03500 0.00200">
+        <inertial pos="-0.06433 0.1414 0.0" mass="0.0673" diaginertia="0.00140 0.00090 0.00180"/>
+        <joint name="wing_flap_l" type="hinge" axis="1.0 0 0" range="-54 79" damping="0.045" armature="0.025"/>
+        <geom name="main_spar_l_0" type="capsule" fromto="0 0 0 0.00000 0.28275 0.00000" size="0.0090" material="mat_carbon" contype="0" conaffinity="0"/>
+        <geom name="oblique_spar_l_0" type="capsule" fromto="-0.21936 0.00000 0.00000 -0.15843 0.28275 0.00000" size="0.0050" material="mat_oblique_spar" contype="0" conaffinity="0"/><geom name="root_hinge_rail_l" type="capsule" fromto="0 0 0 -0.30737 0 0" size="0.0052" material="mat_gold" contype="0" conaffinity="0"/>
+        <geom name="root_h2_tang_l" type="cylinder" pos="-0.21936 0 0" quat="0.7071 0 0.7071 0" size="0.0085 0.0055" material="mat_gold" contype="0" conaffinity="0"/>
+        <geom name="root_h3_tang_l" type="cylinder" pos="-0.30737 0 0" quat="0.7071 0 0.7071 0" size="0.0070 0.0045" material="mat_gold" contype="0" conaffinity="0"/>
+        <geom name="le_rod_l_0_0" type="capsule" fromto="0.02925 0.00000 0.00000 0.02925 0.07069 0.00000" size="0.0010" material="mat_le_rod" contype="0" conaffinity="0"/>
+        <geom name="le_rod_l_0_1" type="capsule" fromto="0.02925 0.07069 0.00000 0.02929 0.14138 0.00000" size="0.0010" material="mat_le_rod" contype="0" conaffinity="0"/>
+        <geom name="le_rod_l_0_2" type="capsule" fromto="0.02929 0.14138 0.00000 0.02988 0.21206 0.00000" size="0.0010" material="mat_le_rod" contype="0" conaffinity="0"/>
+        <geom name="le_rod_l_0_3" type="capsule" fromto="0.02988 0.21206 0.00000 0.03057 0.28275 0.00000" size="0.0010" material="mat_le_rod" contype="0" conaffinity="0"/>
+        <geom name="skin_fwd_g_l_0" type="mesh" mesh="skin_v44_fwd_l_0" material="mat_wing_fwd" contype="0" conaffinity="0"/>
+        <geom name="rib_l_0" type="mesh" mesh="rib_v44_sim_0" pos="0.00000 0.03393 0.00000" material="mat_rib_ccf" contype="0" conaffinity="0"/><geom name="rib_l_1" type="mesh" mesh="rib_v44_sim_1" pos="0.00000 0.16965 0.00000" material="mat_rib_ccf" contype="0" conaffinity="0"/>
+        <site name="cord_wing_l" pos="0 0.2000 -0.015" size="0.008" rgba="1 0.55 0.1 1"/>
+        
+        <body name="wing_te_l_0" pos="-0.22302 0 0.01632">
+  <inertial pos="-0.0550 0.1414 0" mass="0.0109" diaginertia="0.0014 0.0018 0.0022"/>
+  <joint name="wing_billow_l_0" type="hinge" axis="0 1 0" range="-22 25" stiffness="0.58" damping="0.095" armature="0.0020"/>
+  <geom name="skin_te_g_l_0" type="mesh" mesh="skin_v44_te_l_0" material="mat_wing_te" contype="0" conaffinity="0"/>
+  <geom name="te_bat_l_0" type="capsule" fromto="-0.00001 0.03393 -0.00000 -0.10636 0.03393 -0.01570" size="0.0016" material="mat_carbon" contype="0" conaffinity="0"/>
+  <geom name="te_bat_l_1" type="capsule" fromto="0.00007 0.16965 0.00001 -0.10635 0.16965 -0.01570" size="0.0016" material="mat_carbon" contype="0" conaffinity="0"/>
+</body>
+        
+      <body name="wing_seg1_l" pos="0.00000 0.28275 0.00000">
+        <inertial pos="-0.05834 0.1414 0.0" mass="0.0626" diaginertia="0.00140 0.00090 0.00180"/>
+        <joint name="wing_bend_l_1" type="hinge" axis="1.0 0 0" range="-18 22" stiffness="589.0" damping="1.289" armature="0.010"/>
+        <joint name="wing_tors_l_1" type="hinge" axis="0 1 0" range="-12 12" stiffness="68.00" damping="0.232" armature="0.0035"/>
+        <geom name="main_spar_l_1" type="capsule" fromto="0 0 0 0.00000 0.28275 0.00000" size="0.0080" material="mat_carbon" contype="0" conaffinity="0"/>
+        <geom name="oblique_spar_l_1" type="capsule" fromto="-0.15843 0.00000 0.00000 -0.09749 0.28275 0.00000" size="0.0050" material="mat_oblique_spar" contype="0" conaffinity="0"/>
+        <geom name="le_rod_l_1_0" type="capsule" fromto="0.03057 -0.00000 0.00000 0.03127 0.07069 0.00000" size="0.0010" material="mat_le_rod" contype="0" conaffinity="0"/>
+        <geom name="le_rod_l_1_1" type="capsule" fromto="0.03127 0.07069 0.00000 0.03190 0.14137 0.00000" size="0.0010" material="mat_le_rod" contype="0" conaffinity="0"/>
+        <geom name="le_rod_l_1_2" type="capsule" fromto="0.03190 0.14137 0.00000 0.03241 0.21206 0.00000" size="0.0010" material="mat_le_rod" contype="0" conaffinity="0"/>
+        <geom name="le_rod_l_1_3" type="capsule" fromto="0.03241 0.21206 0.00000 0.03303 0.28275 0.00000" size="0.0010" material="mat_le_rod" contype="0" conaffinity="0"/>
+        <geom name="skin_fwd_g_l_1" type="mesh" mesh="skin_v44_fwd_l_1" material="mat_wing_fwd" contype="0" conaffinity="0"/>
+        <geom name="rib_l_2" type="mesh" mesh="rib_v44_sim_2" pos="0.00000 0.02262 0.00000" material="mat_rib_ccf" contype="0" conaffinity="0"/><geom name="rib_l_3" type="mesh" mesh="rib_v44_sim_3" pos="0.00000 0.15834 0.00000" material="mat_rib_ccf" contype="0" conaffinity="0"/>
+        
+        
+        <body name="wing_te_l_1" pos="-0.21992 0 0.01629">
+  <inertial pos="-0.0549 0.1414 0" mass="0.0102" diaginertia="0.0014 0.0018 0.0022"/>
+  <joint name="wing_billow_l_1" type="hinge" axis="0 1 0" range="-22 25" stiffness="0.58" damping="0.095" armature="0.0020"/>
+  <geom name="skin_te_g_l_1" type="mesh" mesh="skin_v44_te_l_1" material="mat_wing_te" contype="0" conaffinity="0"/>
+  <geom name="te_bat_l_2" type="capsule" fromto="-0.00179 0.02262 0.00004 -0.10822 0.02262 -0.01567" size="0.0016" material="mat_carbon" contype="0" conaffinity="0"/>
+  <geom name="te_bat_l_3" type="capsule" fromto="0.00047 0.15834 -0.00002 -0.10555 0.15834 -0.01567" size="0.0016" material="mat_carbon" contype="0" conaffinity="0"/>
+</body>
+        
+      <body name="wing_seg2_l" pos="0.00000 0.28275 0.00000">
+        <inertial pos="-0.05999 0.1414 0.0" mass="0.0734" diaginertia="0.00140 0.00090 0.00180"/>
+        <joint name="wing_bend_l_2" type="hinge" axis="1.0 0 0" range="-18 22" stiffness="147.8" damping="0.646" armature="0.010"/>
+        <joint name="wing_tors_l_2" type="hinge" axis="0 1 0" range="-12 12" stiffness="48.00" damping="0.195" armature="0.0035"/>
+        <geom name="main_spar_l_2" type="capsule" fromto="0 0 0 0.00000 0.28275 0.00000" size="0.0070" material="mat_carbon" contype="0" conaffinity="0"/>
+        <geom name="oblique_spar_l_2" type="capsule" fromto="-0.09749 0.00000 0.00000 -0.03656 0.28275 0.00000" size="0.0040" material="mat_oblique_spar" contype="0" conaffinity="0"/>
+        <geom name="le_rod_l_2_0" type="capsule" fromto="0.03303 0.00000 0.00000 0.03405 0.07069 0.00000" size="0.0010" material="mat_le_rod" contype="0" conaffinity="0"/>
+        <geom name="le_rod_l_2_1" type="capsule" fromto="0.03405 0.07069 0.00000 0.03536 0.14138 0.00000" size="0.0010" material="mat_le_rod" contype="0" conaffinity="0"/>
+        <geom name="le_rod_l_2_2" type="capsule" fromto="0.03536 0.14138 0.00000 0.03664 0.21206 0.00000" size="0.0010" material="mat_le_rod" contype="0" conaffinity="0"/>
+        <geom name="le_rod_l_2_3" type="capsule" fromto="0.03664 0.21206 0.00000 0.03780 0.28275 0.00000" size="0.0010" material="mat_le_rod" contype="0" conaffinity="0"/>
+        <geom name="skin_fwd_g_l_2" type="mesh" mesh="skin_v44_fwd_l_2" material="mat_wing_fwd" contype="0" conaffinity="0"/>
+        <geom name="rib_l_4" type="mesh" mesh="rib_v44_sim_4" pos="0.00000 0.01131 0.00000" material="mat_rib_ccf" contype="0" conaffinity="0"/><geom name="rib_l_5" type="mesh" mesh="rib_v44_sim_5" pos="0.00000 0.14703 0.00000" material="mat_rib_ccf" contype="0" conaffinity="0"/><geom name="rib_l_6" type="mesh" mesh="rib_v44_sim_6" pos="0.00000 0.28275 0.00000" material="mat_rib_ccf" contype="0" conaffinity="0"/>
+        
+        
+        <body name="wing_te_l_2" pos="-0.21891 0 0.01645">
+  <inertial pos="-0.0554 0.1414 0" mass="0.0119" diaginertia="0.0014 0.0018 0.0022"/>
+  <joint name="wing_billow_l_2" type="hinge" axis="0 1 0" range="-22 25" stiffness="0.58" damping="0.095" armature="0.0020"/>
+  <geom name="skin_te_g_l_2" type="mesh" mesh="skin_v44_te_l_2" material="mat_wing_te" contype="0" conaffinity="0"/>
+  <geom name="te_bat_l_4" type="capsule" fromto="0.00209 0.01131 -0.00028 -0.10328 0.01131 -0.01583" size="0.0016" material="mat_carbon" contype="0" conaffinity="0"/>
+  <geom name="te_bat_l_5" type="capsule" fromto="-0.00011 0.14703 0.00001 -0.10738 0.14703 -0.01582" size="0.0016" material="mat_carbon" contype="0" conaffinity="0"/>
+  <geom name="te_bat_l_6" type="capsule" fromto="0.00913 0.28275 -0.00043 -0.09525 0.28275 -0.01584" size="0.0016" material="mat_carbon" contype="0" conaffinity="0"/>
+</body>
+        
+      <body name="wing_seg3_l" pos="0.00000 0.28275 0.00000">
+        <inertial pos="-0.06239 0.1188 0.0" mass="0.0523" diaginertia="0.00140 0.00090 0.00180"/>
+        <joint name="wing_bend_l_3" type="hinge" axis="1.0 0 0" range="-18 22" stiffness="167.0" damping="0.687" armature="0.010"/>
+        <joint name="wing_tors_l_3" type="hinge" axis="0 1 0" range="-12 12" stiffness="26.50" damping="0.145" armature="0.0035"/>
+        <geom name="main_spar_l_3" type="capsule" fromto="0 0 0 0.00000 0.23751 0.00000" size="0.0050" material="mat_carbon" contype="0" conaffinity="0"/>
+        <geom name="oblique_spar_l_3" type="capsule" fromto="-0.03656 0.00000 0.00000 0.00000 0.16965 0.00000" size="0.0040" material="mat_oblique_spar" contype="0" conaffinity="0"/><geom name="tri_gusset_l" type="sphere" pos="0.00000 0.16965 0.00000" size="0.0090" material="mat_oblique_spar" contype="0" conaffinity="0"/>
+        <geom name="le_rod_l_3_0" type="capsule" fromto="0.03780 0.00000 0.00000 0.03852 0.06645 0.00000" size="0.0010" material="mat_le_rod" contype="0" conaffinity="0"/>
+        <geom name="le_rod_l_3_1" type="capsule" fromto="0.03852 0.06645 0.00000 0.03913 0.13289 0.00000" size="0.0010" material="mat_le_rod" contype="0" conaffinity="0"/>
+        <geom name="le_rod_l_3_2" type="capsule" fromto="0.03913 0.13289 0.00000 0.04087 0.19934 0.00000" size="0.0010" material="mat_le_rod" contype="0" conaffinity="0"/>
+        <geom name="le_rod_l_3_3" type="capsule" fromto="0.04087 0.19934 0.00000 0.04187 0.26578 0.00000" size="0.0010" material="mat_le_rod" contype="0" conaffinity="0"/>
+        <geom name="skin_fwd_g_l_3" type="mesh" mesh="skin_v44_fwd_l_3" material="mat_wing_fwd" contype="0" conaffinity="0"/>
+        <geom name="rib_l_7" type="mesh" mesh="rib_v44_sim_7" pos="0.00000 0.12441 0.00000" material="mat_rib_ccf" contype="0" conaffinity="0"/><geom name="rib_l_8" type="mesh" mesh="rib_v44_sim_8" pos="0.00000 0.23751 0.00000" material="mat_rib_ccf" contype="0" conaffinity="0"/>
+        
+        <site name="wingtip_l" pos="0.01264 0.28275 0.00878" size="0.012" rgba="1 0.8 0.1 0.9"/>
+        <geom name="wingtip_cap_l" type="sphere" pos="0.01264 0.28275 0.00878" size="0.012" material="mat_gold" contype="2" conaffinity="1"/>
+        <body name="wing_te_l_3" pos="-0.16314 0 0.01311">
+  <inertial pos="-0.0442 0.1188 0" mass="0.0085" diaginertia="0.0014 0.0018 0.0022"/>
+  <joint name="wing_billow_l_3" type="hinge" axis="0 1 0" range="-22 25" stiffness="0.58" damping="0.095" armature="0.0020"/>
+  <geom name="skin_te_g_l_3" type="mesh" mesh="skin_v44_te_l_3" material="mat_wing_te" contype="0" conaffinity="0"/>
+  <geom name="te_bat_l_7" type="capsule" fromto="-0.00878 0.12441 0.00055 -0.09776 0.12441 -0.01259" size="0.0016" material="mat_carbon" contype="0" conaffinity="0"/>
+  <geom name="te_bat_l_8" type="capsule" fromto="0.07285 0.23751 -0.00454 0.01700 0.23751 -0.01278" size="0.0016" material="mat_carbon" contype="0" conaffinity="0"/>
+</body>
+        
+      </body>
+      </body>
+      </body>
+      </body>
+      
+      <body name="wing_seg0_r" pos="0.00000 -0.03500 0.00200">
+        <inertial pos="-0.06433 -0.1414 0.0" mass="0.0673" diaginertia="0.00140 0.00090 0.00180"/>
+        <joint name="wing_flap_r" type="hinge" axis="-1.0 0 0" range="-54 79" damping="0.045" armature="0.025"/>
+        <geom name="main_spar_r_0" type="capsule" fromto="0 0 0 0.00000 -0.28275 0.00000" size="0.0090" material="mat_carbon" contype="0" conaffinity="0"/>
+        <geom name="oblique_spar_r_0" type="capsule" fromto="-0.21936 0.00000 0.00000 -0.15843 -0.28275 0.00000" size="0.0050" material="mat_oblique_spar" contype="0" conaffinity="0"/><geom name="root_hinge_rail_r" type="capsule" fromto="0 0 0 -0.30737 0 0" size="0.0052" material="mat_gold" contype="0" conaffinity="0"/>
+        <geom name="root_h2_tang_r" type="cylinder" pos="-0.21936 0 0" quat="0.7071 0 0.7071 0" size="0.0085 0.0055" material="mat_gold" contype="0" conaffinity="0"/>
+        <geom name="root_h3_tang_r" type="cylinder" pos="-0.30737 0 0" quat="0.7071 0 0.7071 0" size="0.0070 0.0045" material="mat_gold" contype="0" conaffinity="0"/>
+        <geom name="le_rod_r_0_0" type="capsule" fromto="0.02925 0.00000 0.00000 0.02925 -0.07069 0.00000" size="0.0010" material="mat_le_rod" contype="0" conaffinity="0"/>
+        <geom name="le_rod_r_0_1" type="capsule" fromto="0.02925 -0.07069 0.00000 0.02929 -0.14138 0.00000" size="0.0010" material="mat_le_rod" contype="0" conaffinity="0"/>
+        <geom name="le_rod_r_0_2" type="capsule" fromto="0.02929 -0.14138 0.00000 0.02988 -0.21206 0.00000" size="0.0010" material="mat_le_rod" contype="0" conaffinity="0"/>
+        <geom name="le_rod_r_0_3" type="capsule" fromto="0.02988 -0.21206 0.00000 0.03057 -0.28275 0.00000" size="0.0010" material="mat_le_rod" contype="0" conaffinity="0"/>
+        <geom name="skin_fwd_g_r_0" type="mesh" mesh="skin_v44_fwd_r_0" material="mat_wing_fwd" contype="0" conaffinity="0"/>
+        <geom name="rib_r_0" type="mesh" mesh="rib_v44_sim_0" pos="0.00000 -0.03393 0.00000" material="mat_rib_ccf" contype="0" conaffinity="0"/><geom name="rib_r_1" type="mesh" mesh="rib_v44_sim_1" pos="0.00000 -0.16965 0.00000" material="mat_rib_ccf" contype="0" conaffinity="0"/>
+        <site name="cord_wing_r" pos="0 -0.2000 -0.015" size="0.008" rgba="1 0.55 0.1 1"/>
+        
+        <body name="wing_te_r_0" pos="-0.22302 0 0.01632">
+  <inertial pos="-0.0550 -0.1414 0" mass="0.0109" diaginertia="0.0014 0.0018 0.0022"/>
+  <joint name="wing_billow_r_0" type="hinge" axis="0 1 0" range="-22 25" stiffness="0.58" damping="0.095" armature="0.0020"/>
+  <geom name="skin_te_g_r_0" type="mesh" mesh="skin_v44_te_r_0" material="mat_wing_te" contype="0" conaffinity="0"/>
+  <geom name="te_bat_r_0" type="capsule" fromto="-0.00001 -0.03393 -0.00000 -0.10636 -0.03393 -0.01570" size="0.0016" material="mat_carbon" contype="0" conaffinity="0"/>
+  <geom name="te_bat_r_1" type="capsule" fromto="0.00007 -0.16965 0.00001 -0.10635 -0.16965 -0.01570" size="0.0016" material="mat_carbon" contype="0" conaffinity="0"/>
+</body>
+        
+      <body name="wing_seg1_r" pos="0.00000 -0.28275 0.00000">
+        <inertial pos="-0.05834 -0.1414 0.0" mass="0.0626" diaginertia="0.00140 0.00090 0.00180"/>
+        <joint name="wing_bend_r_1" type="hinge" axis="-1.0 0 0" range="-18 22" stiffness="589.0" damping="1.289" armature="0.010"/>
+        <joint name="wing_tors_r_1" type="hinge" axis="0 1 0" range="-12 12" stiffness="68.00" damping="0.232" armature="0.0035"/>
+        <geom name="main_spar_r_1" type="capsule" fromto="0 0 0 0.00000 -0.28275 0.00000" size="0.0080" material="mat_carbon" contype="0" conaffinity="0"/>
+        <geom name="oblique_spar_r_1" type="capsule" fromto="-0.15843 -0.00000 0.00000 -0.09749 -0.28275 0.00000" size="0.0050" material="mat_oblique_spar" contype="0" conaffinity="0"/>
+        <geom name="le_rod_r_1_0" type="capsule" fromto="0.03057 0.00000 0.00000 0.03127 -0.07069 0.00000" size="0.0010" material="mat_le_rod" contype="0" conaffinity="0"/>
+        <geom name="le_rod_r_1_1" type="capsule" fromto="0.03127 -0.07069 0.00000 0.03190 -0.14137 0.00000" size="0.0010" material="mat_le_rod" contype="0" conaffinity="0"/>
+        <geom name="le_rod_r_1_2" type="capsule" fromto="0.03190 -0.14137 0.00000 0.03241 -0.21206 0.00000" size="0.0010" material="mat_le_rod" contype="0" conaffinity="0"/>
+        <geom name="le_rod_r_1_3" type="capsule" fromto="0.03241 -0.21206 0.00000 0.03303 -0.28275 0.00000" size="0.0010" material="mat_le_rod" contype="0" conaffinity="0"/>
+        <geom name="skin_fwd_g_r_1" type="mesh" mesh="skin_v44_fwd_r_1" material="mat_wing_fwd" contype="0" conaffinity="0"/>
+        <geom name="rib_r_2" type="mesh" mesh="rib_v44_sim_2" pos="0.00000 -0.02262 0.00000" material="mat_rib_ccf" contype="0" conaffinity="0"/><geom name="rib_r_3" type="mesh" mesh="rib_v44_sim_3" pos="0.00000 -0.15834 0.00000" material="mat_rib_ccf" contype="0" conaffinity="0"/>
+        
+        
+        <body name="wing_te_r_1" pos="-0.21992 0 0.01629">
+  <inertial pos="-0.0549 -0.1414 0" mass="0.0102" diaginertia="0.0014 0.0018 0.0022"/>
+  <joint name="wing_billow_r_1" type="hinge" axis="0 1 0" range="-22 25" stiffness="0.58" damping="0.095" armature="0.0020"/>
+  <geom name="skin_te_g_r_1" type="mesh" mesh="skin_v44_te_r_1" material="mat_wing_te" contype="0" conaffinity="0"/>
+  <geom name="te_bat_r_2" type="capsule" fromto="-0.00179 -0.02262 0.00004 -0.10822 -0.02262 -0.01567" size="0.0016" material="mat_carbon" contype="0" conaffinity="0"/>
+  <geom name="te_bat_r_3" type="capsule" fromto="0.00047 -0.15834 -0.00002 -0.10555 -0.15834 -0.01567" size="0.0016" material="mat_carbon" contype="0" conaffinity="0"/>
+</body>
+        
+      <body name="wing_seg2_r" pos="0.00000 -0.28275 0.00000">
+        <inertial pos="-0.05999 -0.1414 0.0" mass="0.0734" diaginertia="0.00140 0.00090 0.00180"/>
+        <joint name="wing_bend_r_2" type="hinge" axis="-1.0 0 0" range="-18 22" stiffness="147.8" damping="0.646" armature="0.010"/>
+        <joint name="wing_tors_r_2" type="hinge" axis="0 1 0" range="-12 12" stiffness="48.00" damping="0.195" armature="0.0035"/>
+        <geom name="main_spar_r_2" type="capsule" fromto="0 0 0 0.00000 -0.28275 0.00000" size="0.0070" material="mat_carbon" contype="0" conaffinity="0"/>
+        <geom name="oblique_spar_r_2" type="capsule" fromto="-0.09749 -0.00000 0.00000 -0.03656 -0.28275 0.00000" size="0.0040" material="mat_oblique_spar" contype="0" conaffinity="0"/>
+        <geom name="le_rod_r_2_0" type="capsule" fromto="0.03303 0.00000 0.00000 0.03405 -0.07069 0.00000" size="0.0010" material="mat_le_rod" contype="0" conaffinity="0"/>
+        <geom name="le_rod_r_2_1" type="capsule" fromto="0.03405 -0.07069 0.00000 0.03536 -0.14138 0.00000" size="0.0010" material="mat_le_rod" contype="0" conaffinity="0"/>
+        <geom name="le_rod_r_2_2" type="capsule" fromto="0.03536 -0.14138 0.00000 0.03664 -0.21206 0.00000" size="0.0010" material="mat_le_rod" contype="0" conaffinity="0"/>
+        <geom name="le_rod_r_2_3" type="capsule" fromto="0.03664 -0.21206 0.00000 0.03780 -0.28275 0.00000" size="0.0010" material="mat_le_rod" contype="0" conaffinity="0"/>
+        <geom name="skin_fwd_g_r_2" type="mesh" mesh="skin_v44_fwd_r_2" material="mat_wing_fwd" contype="0" conaffinity="0"/>
+        <geom name="rib_r_4" type="mesh" mesh="rib_v44_sim_4" pos="0.00000 -0.01131 0.00000" material="mat_rib_ccf" contype="0" conaffinity="0"/><geom name="rib_r_5" type="mesh" mesh="rib_v44_sim_5" pos="0.00000 -0.14703 0.00000" material="mat_rib_ccf" contype="0" conaffinity="0"/><geom name="rib_r_6" type="mesh" mesh="rib_v44_sim_6" pos="0.00000 -0.28275 0.00000" material="mat_rib_ccf" contype="0" conaffinity="0"/>
+        
+        
+        <body name="wing_te_r_2" pos="-0.21891 0 0.01645">
+  <inertial pos="-0.0554 -0.1414 0" mass="0.0119" diaginertia="0.0014 0.0018 0.0022"/>
+  <joint name="wing_billow_r_2" type="hinge" axis="0 1 0" range="-22 25" stiffness="0.58" damping="0.095" armature="0.0020"/>
+  <geom name="skin_te_g_r_2" type="mesh" mesh="skin_v44_te_r_2" material="mat_wing_te" contype="0" conaffinity="0"/>
+  <geom name="te_bat_r_4" type="capsule" fromto="0.00209 -0.01131 -0.00028 -0.10328 -0.01131 -0.01583" size="0.0016" material="mat_carbon" contype="0" conaffinity="0"/>
+  <geom name="te_bat_r_5" type="capsule" fromto="-0.00011 -0.14703 0.00001 -0.10738 -0.14703 -0.01582" size="0.0016" material="mat_carbon" contype="0" conaffinity="0"/>
+  <geom name="te_bat_r_6" type="capsule" fromto="0.00913 -0.28275 -0.00043 -0.09525 -0.28275 -0.01584" size="0.0016" material="mat_carbon" contype="0" conaffinity="0"/>
+</body>
+        
+      <body name="wing_seg3_r" pos="0.00000 -0.28275 0.00000">
+        <inertial pos="-0.06239 -0.1188 0.0" mass="0.0523" diaginertia="0.00140 0.00090 0.00180"/>
+        <joint name="wing_bend_r_3" type="hinge" axis="-1.0 0 0" range="-18 22" stiffness="167.0" damping="0.687" armature="0.010"/>
+        <joint name="wing_tors_r_3" type="hinge" axis="0 1 0" range="-12 12" stiffness="26.50" damping="0.145" armature="0.0035"/>
+        <geom name="main_spar_r_3" type="capsule" fromto="0 0 0 0.00000 -0.23751 0.00000" size="0.0050" material="mat_carbon" contype="0" conaffinity="0"/>
+        <geom name="oblique_spar_r_3" type="capsule" fromto="-0.03656 -0.00000 0.00000 0.00000 -0.16965 0.00000" size="0.0040" material="mat_oblique_spar" contype="0" conaffinity="0"/><geom name="tri_gusset_r" type="sphere" pos="0.00000 -0.16965 0.00000" size="0.0090" material="mat_oblique_spar" contype="0" conaffinity="0"/>
+        <geom name="le_rod_r_3_0" type="capsule" fromto="0.03780 0.00000 0.00000 0.03852 -0.06645 0.00000" size="0.0010" material="mat_le_rod" contype="0" conaffinity="0"/>
+        <geom name="le_rod_r_3_1" type="capsule" fromto="0.03852 -0.06645 0.00000 0.03913 -0.13289 0.00000" size="0.0010" material="mat_le_rod" contype="0" conaffinity="0"/>
+        <geom name="le_rod_r_3_2" type="capsule" fromto="0.03913 -0.13289 0.00000 0.04087 -0.19934 0.00000" size="0.0010" material="mat_le_rod" contype="0" conaffinity="0"/>
+        <geom name="le_rod_r_3_3" type="capsule" fromto="0.04087 -0.19934 0.00000 0.04187 -0.26578 0.00000" size="0.0010" material="mat_le_rod" contype="0" conaffinity="0"/>
+        <geom name="skin_fwd_g_r_3" type="mesh" mesh="skin_v44_fwd_r_3" material="mat_wing_fwd" contype="0" conaffinity="0"/>
+        <geom name="rib_r_7" type="mesh" mesh="rib_v44_sim_7" pos="0.00000 -0.12441 0.00000" material="mat_rib_ccf" contype="0" conaffinity="0"/><geom name="rib_r_8" type="mesh" mesh="rib_v44_sim_8" pos="0.00000 -0.23751 0.00000" material="mat_rib_ccf" contype="0" conaffinity="0"/>
+        
+        <site name="wingtip_r" pos="0.01264 -0.28275 0.00878" size="0.012" rgba="1 0.8 0.1 0.9"/>
+        <geom name="wingtip_cap_r" type="sphere" pos="0.01264 -0.28275 0.00878" size="0.012" material="mat_gold" contype="2" conaffinity="1"/>
+        <body name="wing_te_r_3" pos="-0.16314 0 0.01311">
+  <inertial pos="-0.0442 -0.1188 0" mass="0.0085" diaginertia="0.0014 0.0018 0.0022"/>
+  <joint name="wing_billow_r_3" type="hinge" axis="0 1 0" range="-22 25" stiffness="0.58" damping="0.095" armature="0.0020"/>
+  <geom name="skin_te_g_r_3" type="mesh" mesh="skin_v44_te_r_3" material="mat_wing_te" contype="0" conaffinity="0"/>
+  <geom name="te_bat_r_7" type="capsule" fromto="-0.00878 -0.12441 0.00055 -0.09776 -0.12441 -0.01259" size="0.0016" material="mat_carbon" contype="0" conaffinity="0"/>
+  <geom name="te_bat_r_8" type="capsule" fromto="0.07285 -0.23751 -0.00454 0.01700 -0.23751 -0.01278" size="0.0016" material="mat_carbon" contype="0" conaffinity="0"/>
+</body>
+        
+      </body>
+      </body>
+      </body>
+      </body>
+      
+      <body name="hip_roll_b_l" pos="-0.0710 0.0783 -0.0834">
+        <inertial pos="0 0 -0.006" mass="0.4545" diaginertia="0.00028 0.00032 0.00028"/>
+        <joint name="hip_roll_l" type="hinge" axis="1 0 0" range="-32 32" damping="0.16" armature="0.003"/>
+        <geom name="j288_roll_l" type="cylinder" fromto="-0.016 0 0 0.016 0 0" size="0.015" material="mat_motor_dark" contype="0" conaffinity="0"/>
+        <geom name="lm_hip_l" type="cylinder" fromto="0 -0.022 0 0 0.022 0" size="0.021" material="mat_motor_purple" contype="0" conaffinity="0"/>
+        <geom name="lm_knee_prox_l" type="cylinder" pos="-0.036 0 -0.010" quat="0.7071 0.7071 0 0" size="0.021 0.022" material="mat_motor_purple" contype="0" conaffinity="0"/>
+        <body name="femur_l" pos="0 0 0">
+          <inertial pos="0 0 -0.0977" mass="0.0251" diaginertia="0.00010 0.00010 0.000018"/>
+          <joint name="hip_pitch_l" type="hinge" axis="0 1 0" range="-85 112" damping="0.10" armature="0.0026"/>
+          <geom name="femur_tube_l" type="capsule" fromto="0 0 0 0 0 -0.2172" size="0.0070" material="mat_carbon" contype="0" conaffinity="0"/>
+          <body name="tibia_l" pos="0 0 -0.2172">
+            <inertial pos="0 0 -0.1162" mass="0.0292" diaginertia="0.00014 0.00014 0.000018"/>
+            <joint name="knee_pitch_l" type="hinge" axis="0 1 0" range="-138 -3" damping="0.08" armature="0.0026"/>
+            <geom name="tibia_tube_l" type="capsule" fromto="0 0 0 0 0 -0.2527" size="0.0060" material="mat_carbon" contype="0" conaffinity="0"/>
+            <geom name="foot_pad_l" type="sphere" pos="0 0 -0.2527" size="0.022" material="mat_rubber"
+                  friction="1.45 0.015 0.004" solref="0.014 1.0" solimp="0.92 0.97 0.002" contype="16" conaffinity="1"/>
+            <site name="foot_site_l" pos="0 0 -0.2727" size="0.008" rgba="1 0.8 0.1 0.8"/>
+          </body>
+        </body>
+      </body>
+      
+      <body name="hip_roll_b_r" pos="-0.0710 -0.0783 -0.0834">
+        <inertial pos="0 0 -0.006" mass="0.4545" diaginertia="0.00028 0.00032 0.00028"/>
+        <joint name="hip_roll_r" type="hinge" axis="1 0 0" range="-32 32" damping="0.16" armature="0.003"/>
+        <geom name="j288_roll_r" type="cylinder" fromto="-0.016 0 0 0.016 0 0" size="0.015" material="mat_motor_dark" contype="0" conaffinity="0"/>
+        <geom name="lm_hip_r" type="cylinder" fromto="0 -0.022 0 0 0.022 0" size="0.021" material="mat_motor_purple" contype="0" conaffinity="0"/>
+        <geom name="lm_knee_prox_r" type="cylinder" pos="-0.036 0 -0.010" quat="0.7071 0.7071 0 0" size="0.021 0.022" material="mat_motor_purple" contype="0" conaffinity="0"/>
+        <body name="femur_r" pos="0 0 0">
+          <inertial pos="0 0 -0.0977" mass="0.0251" diaginertia="0.00010 0.00010 0.000018"/>
+          <joint name="hip_pitch_r" type="hinge" axis="0 1 0" range="-85 112" damping="0.10" armature="0.0026"/>
+          <geom name="femur_tube_r" type="capsule" fromto="0 0 0 0 0 -0.2172" size="0.0070" material="mat_carbon" contype="0" conaffinity="0"/>
+          <body name="tibia_r" pos="0 0 -0.2172">
+            <inertial pos="0 0 -0.1162" mass="0.0292" diaginertia="0.00014 0.00014 0.000018"/>
+            <joint name="knee_pitch_r" type="hinge" axis="0 1 0" range="-138 -3" damping="0.08" armature="0.0026"/>
+            <geom name="tibia_tube_r" type="capsule" fromto="0 0 0 0 0 -0.2527" size="0.0060" material="mat_carbon" contype="0" conaffinity="0"/>
+            <geom name="foot_pad_r" type="sphere" pos="0 0 -0.2527" size="0.022" material="mat_rubber"
+                  friction="1.45 0.015 0.004" solref="0.014 1.0" solimp="0.92 0.97 0.002" contype="16" conaffinity="1"/>
+            <site name="foot_site_r" pos="0 0 -0.2727" size="0.008" rgba="1 0.8 0.1 0.8"/>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <tendon>
+    <spatial name="ventral_cord_l" width="0.0040" material="mat_cord">
+      <site site="cord_belly_l"/><site site="cord_wing_l"/>
+    </spatial>
+    <spatial name="ventral_cord_r" width="0.0040" material="mat_cord">
+      <site site="cord_belly_r"/><site site="cord_wing_r"/>
+    </spatial>
+  </tendon>
+  <actuator>
+    <motor name="act_wing_l" joint="wing_flap_l" ctrllimited="true" ctrlrange="-60 60"/>
+    <motor name="act_wing_r" joint="wing_flap_r" ctrllimited="true" ctrlrange="-60 60"/>
+    <motor name="act_hip_roll_l" joint="hip_roll_l" ctrllimited="true" ctrlrange="-6.75 6.75"/>
+    <motor name="act_hip_pitch_l" joint="hip_pitch_l" ctrllimited="true" ctrlrange="-9.0 9.0"/>
+    <motor name="act_knee_pitch_l" joint="knee_pitch_l" ctrllimited="true" ctrlrange="-9.0 9.0"/>
+    <motor name="act_hip_roll_r" joint="hip_roll_r" ctrllimited="true" ctrlrange="-6.75 6.75"/>
+    <motor name="act_hip_pitch_r" joint="hip_pitch_r" ctrllimited="true" ctrlrange="-9.0 9.0"/>
+    <motor name="act_knee_pitch_r" joint="knee_pitch_r" ctrllimited="true" ctrlrange="-9.0 9.0"/>
+    <position name="act_rudv_l" joint="ruddervator_l" kp="4.5" kv="0.18" ctrllimited="true" ctrlrange="-0.65 0.65"/>
+    <position name="act_rudv_r" joint="ruddervator_r" kp="4.5" kv="0.18" ctrllimited="true" ctrlrange="-0.65 0.65"/>
+  </actuator>
+</mujoco>
