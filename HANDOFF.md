@@ -1,11 +1,53 @@
-# FLUXVortex 通用 CAE 内核与 V4.3 Cloud-Owl 四梁前缘优化 36-DOF 双足扑翼飞行器工程交接手册 (`HANDOFF.md`)
+# FLUXVortex 通用 CAE 内核与 V4.4-C3 三点同轴铰链 + 普通 T300 30 mm 共面扑翼 36-DOF 飞行器工程交接手册 (`HANDOFF.md`)
 
-> **当前最新版本**：`V4.3 LE-Opt 4-Spar Cloud-Owl + Graded Mylar + 9/10 Strict PASS RL`（2026-11-30）
-> **仓库地址**：`https://github.com/ExuberantWitness/FLUXVortex`（分支 `run/q16-lev-tev-pc-fsi-20260821`）
+> **当前最新版本**：`V4.4-C3 3-Point Coaxial Hinge (H1+H2+H3) + Commercial-T300 30 mm Coplanar Wing + 9/10 Strict PASS RL`（2026-12-04）  
+> **仓库地址**：`https://github.com/ExuberantWitness/FLUXVortex`（分支 `run/q16-lev-tev-pc-fsi-20260821`）  
+> **最新科研开发计划（*Physics of Fluids* `fi2027` 专刊）**：[`paper/POF_FI2027_DEVELOPMENT_PLAN.md`](paper/POF_FI2027_DEVELOPMENT_PLAN.md)（围绕 **FLUXVortex 多保真数字孪生 × 物理校验型代码即协同设计策略 PV-CaCP** 的 5 工作包 / 8 周投稿计划）
 
 ---
 
-## 0. V4.3 最新工程进展总览（前缘加强帕累托优化 + `9/10` 全任务 RL 突破）
+## 0A. V4.4-C3 最新全机协同进展总览（30 mm 共面普通 T300 翼 + 三点同轴铰链解耦 + 500 Hz 全任务 RL 复验）
+
+在 V4.3 基础上，V4.4-C3 完成了**水平对称共面 30 mm 普通市售 T300 直插翼**与**三点同轴铰链支承体系（`F1/F2/F3` 隔框 + `H1 6802-2RS` + 柔性联轴器 + `H2 608-2RS` 副梁双耳片 + `H3 625-2RS` 后缘双耳片）**的全机级硬件–气动–结构–控制协同演化：
+
+* **机翼结构重构（`make_v44_coplanar30_cloudowl_wing()`）**：
+  * 主梁前移至 `30 mm`（`8.2%c`），沿机翼水平面对称布置（不强求“下零凸出”，上翼面保持零凸出 `≥ +2.69 mm` 2D 法向净空），采用普通市售 T300 碳管直接插接（**零定制衬套**：`Ø18×14 → Ø14×10 → Ø10×8 mm`）+ `68%c → η=0.90` 斜副梁（`Ø10×8 → Ø8×6 mm`）+ `Ø1.5 mm` 前缘圆杆 + 9 级配肋（梢肋实心腹板）。
+  * `3.375g` 极限静载 3D FEM：普通 T300 **`Min SF = 4.06`**（主梁 `4.06` / 副梁 `4.27` / Brazier **`22.68`**）；即便降级至低标 T300（`E1=60 GPa, σ_c=350 MPa`）仍保持 **`Min SF = 3.42`**。
+* **三点同轴铰链支承与扑动电机非轴向载荷去耦（`src/fluxvortex/kernel/hinge_line.py`）**：
+  * 根部 `307.4 mm` 轴线上 `H1 (-160.0) / H2 (-379.36) / H3 (-467.37) mm` 严格共线于 `(Y=±35.0, Z=+48.0) mm`（同轴误差 **`0.000 mm`**）。
+  * **`3.375g` 静载**：电机非轴向弯矩 **`9.89 → 0.29 N·m`（`-97.1%` 刚性轴）/ `0.0058 N·m`（`-99.94%` 联轴器）**，主轴弹性摇摆角 `0.833° → 0.0244°`（刚度提升 `34×`），静载最小耳片/轴承 `SF = 33.16`。
+  * **500 Hz 实测全 10 工况瞬态冲击**：单点悬臂起跳峰值非轴向弯矩高达 **`55.20 N·m`**，经 V4.4-C3 降为 **`4.44 N·m`（`-92.0%` 刚性）/ `0.089 N·m`（`-99.84%` 联轴器）**；升级 `H1 6802 / H2 608 / H3 625` 后全 10 工况 500 Hz 最劣耳片/轴承 **`Min SF = 4.13`**（`4.13..4.72`）。
+* **全机身零干涉 3D 舱段重排与无配重配平（`O_boom` 基准）**：
+  * 整机审计起飞重 **`4.217 kg`**（单翼 `297.55 g` + 隔框铰链/背脊整流罩 `+118.0 g`）；`2× LUMOS-P-60-30` 前置 `(-113.0, ±35.0, +48.0) mm`（**左右中心净空 `+8.0 mm` 零干涉**，距 `H1` 留 `+13.0 mm` 联轴器空间），`48V 222Wh` 电池居中 `(-286.9, 0, +34.0) mm`，`FC+IMU` 置重心上方减振甲板 `(-255.0, 0, +74.0) mm`，`VTX` 嵌于 `F2–F3` 后舱 `(-423.4, 0, +36.0) mm` → **零配重锁定 3D VLM `SM = 25.3% MAC`**（MuJoCo 惯性树 `25.00% MAC`）。
+* **36-DOF 全任务 RL 控制协同重训（`755,323` PPO 步 + 8 代 CEM）与续航**：
+  * 零样本直接迁移 V4.4-C2 策略跌至 `3/10` → 协同重训后恢复 **`9/10 Strict PASS`**（`9/10 Zero-Crash`、`9/10 Tail-First`、全 10 工况 **`0` 次翼尖/云台触地**；通过 9 工况 `Wingtip Z = +0.358..+0.513 m`, `Gimbal Z = +0.141..+0.290 m`，仅 `#4 Tailwind +1.2 m/s` 待 WP3 收口至 `10/10`）。
+  * 500 Hz 18 翼肋最劣 `Min SF = 2.92`（通过 9 工况 `2.96..3.05`，疲劳寿命 `≥ 8.25×10⁶ h`）；调谐乳胶卸载绳（`k=4.5 N·m/rad, q_eq=-35°`）下巡航 LUMOS 转矩降至 **`12.80–13.88 N·m RMS / 27.33–28.50 N·m Peak`**（解析实用续航 `66.7 min` / 理想 `85.5 min`；36-DOF 仿真全功率续航 `50.8 min` @ `222.7 W`）。
+
+![V4.4-C3 Co-Design Structural, Hinge Isolation & Endurance Audit](artifacts/experiment/20261202_v44_wing_30mm_coplanar/v44_coplanar30_structural_and_aero_audit.png)
+
+![V4.4-C3 Full-Mission 10-Scenario PPO RL Audit Dashboard](artifacts/experiment/20261202_v44_wing_30mm_coplanar/v44_rl_mission_grandslam_dashboard.png)
+
+![V4.4-C3 Live FSI & 3-Point Coaxial Hinge Macro Showcase](artifacts/experiment/20261202_v44_wing_30mm_coplanar/v44_fsi_and_30mm_wing_4panel.png)
+
+### V4.4-C3 关键资产与复现命令
+* **开发计划（PoF `fi2027` 专刊）**：[`paper/POF_FI2027_DEVELOPMENT_PLAN.md`](paper/POF_FI2027_DEVELOPMENT_PLAN.md)
+* **完整审计与 BOM JSON**：[`v44_coplanar30_codesign_audit.json`](artifacts/experiment/20261202_v44_wing_30mm_coplanar/v44_coplanar30_codesign_audit.json) | [`v44_rl_mission_grandslam_summary.json`](artifacts/experiment/20261202_v44_wing_30mm_coplanar/v44_rl_mission_grandslam_summary.json) | [`v44_boom_datum_coordinates_and_bom.json`](artifacts/experiment/20261202_v44_wing_30mm_coplanar/v44_boom_datum_coordinates_and_bom.json)
+* **可制造 AP214 `.stp` CAD**：[`v44_c2_left_wing_structure_30mm_coplanar.stp`](artifacts/experiment/20261202_v44_wing_30mm_coplanar/v44_c2_left_wing_structure_30mm_coplanar.stp) | [`v44_c2_left_wing_full_with_e378_skin.stp`](artifacts/experiment/20261202_v44_wing_30mm_coplanar/v44_c2_left_wing_full_with_e378_skin.stp)
+* **100% 离线 Three.js 数字孪生浏览器**：[`v44_full_aircraft_threejs_viewer.html`](artifacts/experiment/20261202_v44_wing_30mm_coplanar/v44_full_aircraft_threejs_viewer.html) | [`v44_c2_wing_threejs_viewer.html`](artifacts/experiment/20261202_v44_wing_30mm_coplanar/v44_c2_wing_threejs_viewer.html)
+* **高清 Filament PBR 飞行视频（1280×720, 50 FPS）**：[`full_mission_v44_coplanar30_filament_hd.mp4`](artifacts/experiment/20261202_v44_wing_30mm_coplanar/full_mission_v44_coplanar30_filament_hd.mp4) | [`v44_coplanar30_fsi_slowmo_hd.mp4`](artifacts/experiment/20261202_v44_wing_30mm_coplanar/v44_coplanar30_fsi_slowmo_hd.mp4)
+* **一键复现命令**：
+  ```bash
+  PYTHONPATH=src pytest -p no:launch_testing tests/test_ansys_cae_kernel.py -v   # 8 passed
+  PYTHONPATH=src python platform/codesign/audit_v44_coplanar30_codesign.py
+  PYTHONPATH=src python platform/codesign/export_v44_c2_wing_step.py
+  PYTHONPATH=src python platform/codesign/build_v44_full_aircraft_threejs_and_bom.py
+  PYTHONPATH=src python platform/codesign/train_v44_coplanar30_rl.py
+  PYTHONPATH=src python platform/codesign/render_v44_coplanar30_filament.py
+  ```
+
+---
+
+## 0B. V4.3 历史基准进展总览（前缘加强帕累托优化 + `9/10` 全任务 RL 突破）
 
 在 V4.2（`36%c` 下沉主梁 + `76%c→36%c` 斜副梁）的基础上，V4.3 针对 **`0..36%c` 前缘抗鼓包加强** 完成了轻质发泡壳（Bambu PLA-Aero / ASA-Aero）与碳管/定型膜（思路 1a/1b/1c）的定量气弹权衡，并锁定了**天然乳胶管卸载 + 双 `Ø3.0×2.0 mm` 空心碳管 + 分区 `75/50 µm` Mylar 前缘膜**的 V4.3 最优构型：
 
